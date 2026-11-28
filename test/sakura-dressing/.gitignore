@@ -1,0 +1,9 @@
+# Ne jamais versionner de données personnelles
+*.zip
+sakura-dressing-*.json
+sakura-dressing-*.csv
+backups/
+photos/
+node_modules/
+tests/e2e/out/
+.DS_Store

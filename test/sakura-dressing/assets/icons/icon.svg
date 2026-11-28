@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#F8F4ED"/>
+  <g transform="translate(256 236)">
+    <g fill="#D9A7B0">
+      <path id="p" d="M0 -18 C -34 -60 -58 -110 -30 -140 C -14 -156 0 -146 0 -132 C 0 -146 14 -156 30 -140 C 58 -110 34 -60 0 -18 Z"/>
+      <use href="#p" transform="rotate(72)"/>
+      <use href="#p" transform="rotate(144)"/>
+      <use href="#p" transform="rotate(216)"/>
+      <use href="#p" transform="rotate(288)"/>
+    </g>
+    <circle r="22" fill="#B76E79"/>
+  </g>
+  <path d="M176 410 q80 -36 160 0" fill="none" stroke="#783B4C" stroke-width="14" stroke-linecap="round"/>
+</svg>

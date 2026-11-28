@@ -1,0 +1,64 @@
+/* Jetons de design — Sakura Dressing */
+:root {
+  --ecru: #F8F4ED;
+  --rose-poudre: #D9A7B0;
+  --bois-de-rose: #B76E79;
+  --bordeaux: #783B4C;
+  --sauge: #A4B49A;
+  --camel: #B99470;
+  --chocolat: #594237;
+
+  --bg: var(--ecru);
+  --surface: #FFFDF9;
+  --surface-2: #F2EBE0;
+  --ink: #3B2B26;
+  --ink-soft: #7A675E;
+  --line: #E6DCCD;
+  --accent: var(--bois-de-rose);
+  --accent-strong: var(--bordeaux);
+  --accent-soft: #F3E1E3;
+  --ok: #6E8B63;
+  --warn: #B4813F;
+  --danger: #A53F4B;
+
+  --font-display: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(89, 66, 55, .06), 0 6px 18px rgba(89, 66, 55, .07);
+  --shadow-lg: 0 10px 40px rgba(89, 66, 55, .18);
+  --nav-h: 64px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #1E1817;
+  --surface: #2A2120;
+  --surface-2: #342927;
+  --ink: #F3E9E1;
+  --ink-soft: #BFAEA5;
+  --line: #453936;
+  --accent: #D9A7B0;
+  --accent-strong: #EBC3C9;
+  --accent-soft: #3F2C2F;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 18px rgba(0, 0, 0, .25);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --bg: #1E1817;
+    --surface: #2A2120;
+    --surface-2: #342927;
+    --ink: #F3E9E1;
+    --ink-soft: #BFAEA5;
+    --line: #453936;
+    --accent: #D9A7B0;
+    --accent-strong: #EBC3C9;
+    --accent-soft: #3F2C2F;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 18px rgba(0, 0, 0, .25);
+    color-scheme: dark;
+  }
+}
