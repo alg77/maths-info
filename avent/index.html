@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendrier de l'Avent des maths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tendre, joueur, kawaii, pour des collégiens de 5e et 4e.
+   IDEA: une vraie boîte de calendrier de l'Avent en carton, cases de tailles variées, numéros dans le désordre.
+   PICTURE: la grille des 24 portes elle-même, sous un petit sapin kawaii qui sourit, neige qui tombe.
+   COLOUR and TYPE: rose pastel dominant, menthe en support, framboise en accent, étoile dorée ; Fredoka + Nunito.
+   LAYOUT: titre + sapin en bandeau compact, choix du niveau, puis la grille pleine largeur ; fenêtre modale pour l'énigme. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffe3ec,#2a1830);--box:light-dark(#ffc4d6,#4a2a4f);--door:light-dark(#fff6f9,#3a2140);
+--mint:light-dark(#bfead9,#2f5a4d);--rasp:light-dark(#e2457a,#ff7aa6);--gold:#ffcf5c;
+--ink:light-dark(#4a1f33,#ffe9f1);--soft:light-dark(#8a5470,#d9b3c6);--line:light-dark(#f3a3bd,#6d4472)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-12px;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,105vh)}}
+header,main,footer{position:relative;z-index:1}
+header{display:flex;align-items:center;gap:clamp(14px,3vw,32px);padding:clamp(20px,4vw,40px) max(5vw,16px) 8px;max-width:1240px;margin:auto}
+header svg{width:clamp(84px,14vw,130px);flex:none}
+h1{font:700 clamp(30px,5vw,50px)/1.05 Fredoka,sans-serif;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--soft);font-weight:600}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;max-width:1240px;margin:auto;padding:14px max(5vw,16px)}
+.lvl{display:inline-flex;background:var(--door);border:2px solid var(--line);border-radius:99px;padding:4px}
+.lvl button{font:600 16px Fredoka,sans-serif;border:0;background:none;color:var(--ink);padding:9px 20px;border-radius:99px;cursor:pointer;min-height:44px}
+.lvl button[aria-pressed=true]{background:var(--rasp);color:#fff}
+.count{color:var(--soft);font-weight:700}
+.box{max-width:1240px;margin:0 auto 28px;padding:0 max(5vw,16px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));grid-auto-rows:112px;grid-auto-flow:dense;gap:12px;background:var(--box);padding:clamp(12px,2vw,22px);border-radius:28px;box-shadow:0 10px 0 var(--line)}
+.w2{grid-column:span 2}.h2{grid-row:span 2}
+.door{position:relative;perspective:700px;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit;border-radius:18px}
+.door:focus-visible{outline:4px solid var(--rasp);outline-offset:3px}
+.in,.lid{position:absolute;inset:0;border-radius:18px;display:grid;place-items:center}
+.in{background:var(--mint);box-shadow:inset 0 4px 0 rgba(0,0,0,.08)}
+.in svg{width:58%;max-width:84px;height:auto}
+.lid{background:var(--door);border:2px dashed var(--line);transform-origin:left center;transition:transform .7s cubic-bezier(.3,1.3,.5,1);backface-visibility:hidden}
+.lid b{font:700 clamp(30px,4vw,42px)/1 Fredoka,sans-serif;color:var(--rasp)}
+.lid small{position:absolute;bottom:8px;font-size:13px;color:var(--soft);font-weight:700}
+.open .lid{transform:rotateY(-105deg)}
+.today .lid{border:3px solid var(--gold);box-shadow:0 0 0 5px rgba(255,207,92,.35)}
+.today .lid small{color:var(--ink)}
+.locked .lid{opacity:.82}
+.done::after{content:"";position:absolute;top:-8px;right:-8px;width:30px;height:30px;background:var(--gold);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);z-index:2}
+dialog{border:0;border-radius:26px;padding:0;max-width:min(640px,92vw);width:100%;background:var(--door);color:var(--ink);box-shadow:0 12px 0 var(--line)}
+dialog::backdrop{background:rgba(74,31,51,.45)}
+.dh{background:var(--rasp);color:#fff;padding:18px 22px;display:flex;align-items:center;gap:14px}
+.dh svg{width:54px;flex:none}
+.dh p{margin:0;font-weight:700;opacity:.9}
+.dh h2{margin:0;font:700 clamp(22px,3.4vw,30px)/1.1 Fredoka,sans-serif}
+.db{padding:18px 22px 22px;max-height:65vh;overflow:auto}
+.tag{display:inline-block;font:600 14px Fredoka,sans-serif;background:var(--mint);border-radius:99px;padding:3px 12px;margin-bottom:4px}
+.q{font-size:17px;margin:0 0 16px}
+.magic{border-collapse:collapse;margin:6px 0 14px}.magic td{width:48px;height:48px;border:2px solid var(--line);text-align:center;font:700 20px Fredoka,sans-serif}
+.sol{background:var(--bg);border-radius:16px;padding:12px 16px;margin-top:6px}
+.sol summary{cursor:pointer;font:600 16px Fredoka,sans-serif;min-height:32px}
+.hint{color:var(--soft);font-size:14px;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{font:600 16px Fredoka,sans-serif;border:2px solid var(--rasp);background:none;color:var(--rasp);border-radius:99px;padding:9px 18px;min-height:44px;cursor:pointer}
+.btn.on,.btn.main{background:var(--rasp);color:#fff}
+.btn:focus-visible,.lvl button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;font-weight:700;transition:transform .3s;z-index:9;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.ans{margin-top:16px;border-top:2px dashed var(--line);padding-top:14px}
+.ans h3{margin:0 0 4px;font:600 18px Fredoka,sans-serif}
+.ans form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.ans label{display:grid;gap:4px;font-weight:700;font-size:14px}
+.ans .full{grid-column:1/-1}
+.ans input,.ans textarea{font:16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-height:44px;width:100%}
+.ans textarea{min-height:90px;resize:vertical}
+.ans input:focus-visible,.ans textarea:focus-visible{outline:3px solid var(--rasp);outline-offset:1px}
+.out{grid-column:1/-1;margin:0;font-weight:700;color:var(--rasp)}
+.out a{color:var(--rasp)}
+.prof{background:var(--gold);color:#4a1f33;border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 32px}
+@media(max-width:600px){header{flex-direction:row}.grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:78px;gap:8px}.w2,.h2{grid-column:auto;grid-row:auto}.d24{grid-column:span 2;grid-row:span 2}.lid small{display:none}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.lid{transition:none}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="face"><circle cx="-7" cy="0" r="2.6" fill="#4a1f33"/><circle cx="7" cy="0" r="2.6" fill="#4a1f33"/><path d="M-4 5q4 4 8 0" stroke="#4a1f33" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="-12" cy="5" r="3" fill="#ff8fb0" opacity=".7"/><circle cx="12" cy="5" r="3" fill="#ff8fb0" opacity=".7"/></g>
+<symbol id="i0" viewBox="0 0 100 100"><path d="M50 8l12 26 28 3-21 19 6 28-25-15-25 15 6-28-21-19 28-3z" fill="#ffcf5c" stroke="#e6a92e" stroke-width="3" stroke-linejoin="round"/><use href="#face" x="50" y="52"/></symbol>
+<symbol id="i1" viewBox="0 0 100 100"><path d="M50 10L20 50h12L14 78h72L68 50h12z" fill="#5fbf8f" stroke="#3f9a6f" stroke-width="3" stroke-linejoin="round"/><rect x="43" y="78" width="14" height="12" rx="3" fill="#b07a55"/><use href="#face" x="50" y="58"/></symbol>
+<symbol id="i2" viewBox="0 0 100 100"><rect x="16" y="38" width="68" height="50" rx="8" fill="#ff8fb0" stroke="#e2457a" stroke-width="3"/><rect x="12" y="28" width="76" height="16" rx="6" fill="#ffb3c9" stroke="#e2457a" stroke-width="3"/><rect x="45" y="28" width="10" height="60" fill="#ffcf5c"/><path d="M50 28q-18-20-22-4q10 6 22 4q18-20 22-4q-10 6-22 4" fill="#ffcf5c" stroke="#e6a92e" stroke-width="2"/><use href="#face" x="50" y="64"/></symbol>
+<symbol id="i3" viewBox="0 0 100 100"><circle cx="50" cy="56" r="32" fill="#9ad0ff" stroke="#5aa6e6" stroke-width="3"/><rect x="42" y="14" width="16" height="12" rx="3" fill="#ffcf5c" stroke="#e6a92e" stroke-width="2"/><path d="M24 50q26 10 52 0" stroke="#fff" stroke-width="4" fill="none" opacity=".8"/><use href="#face" x="50" y="62"/></symbol>
+<symbol id="i4" viewBox="0 0 100 100"><circle cx="50" cy="66" r="26" fill="#fff" stroke="#c9d6e8" stroke-width="3"/><circle cx="50" cy="32" r="18" fill="#fff" stroke="#c9d6e8" stroke-width="3"/><path d="M33 22h34l-4-12H37z" fill="#e2457a"/><path d="M50 36l8 3-8 2z" fill="#ff9d3c"/><use href="#face" x="50" y="31"/></symbol>
+<symbol id="i5" viewBox="0 0 100 100"><g stroke="#7fc4f0" stroke-width="6" stroke-linecap="round"><path d="M50 10v80M15 30l70 40M15 70l70-40"/></g><circle cx="50" cy="50" r="17" fill="#fff" stroke="#7fc4f0" stroke-width="3"/><use href="#face" x="50" y="50"/></symbol>
+</defs>
+</svg>
+<header>
+<svg viewBox="0 0 120 130" aria-hidden="true"><path d="M60 6l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1z" fill="#ffcf5c"/><path d="M60 30L28 70h14L18 104h84L78 70h14z" fill="#5fbf8f"/><rect x="51" y="104" width="18" height="18" rx="4" fill="#b07a55"/><circle cx="40" cy="92" r="5" fill="#ff8fb0"/><circle cx="82" cy="96" r="5" fill="#ffcf5c"/><circle cx="66" cy="62" r="4" fill="#9ad0ff"/><use href="#face" x="60" y="84"/></svg>
+<div>
+<h1>Calendrier de l'Avent des maths</h1>
+<p class="sub">Une énigme drôle chaque jour de décembre, pour les 5e et les 4e. Une case s'ouvre seulement le jour J !</p>
+</div>
+</header>
+<div class="bar">
+<div class="lvl" role="group" aria-label="Choisis ton niveau">
+<button type="button" id="b5" aria-pressed="true">Je suis en 5e</button>
+<button type="button" id="b4" aria-pressed="false">Je suis en 4e</button>
+</div>
+<span class="count" id="count"></span>
+<span class="prof" id="prof" hidden>Mode prof : tout est ouvert</span>
+</div>
+<main class="box"><div class="grid" id="grid"></div></main>
+<footer>Réponds en message privé sur Classroom (ou directement dans la case). La solution de chaque énigme apparaît le lendemain. Mme Le Guern</footer>
+<dialog id="dlg" aria-labelledby="dt">
+<div class="dh"><svg viewBox="0 0 100 100" aria-hidden="true"><use id="dicon" href="#i0"/></svg><div><p id="dd"></p><h2 id="dt"></h2></div></div>
+<div class="db" id="db"></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+/* À REMPLIR pour la version de ton site (laisser vide = réponse sur Classroom seulement) */
+const SCRIPT_URL=''; /* adresse de l'application Web Apps Script : envoi direct sur ton mail */
+const EMAIL='';      /* ou ton adresse mail de l'école : ouvre la messagerie de l'élève */
+const YEAR=2026;
+const JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+const C=[
+{t:"La file des rennes",c:"« Il y a 2 rennes devant un renne, 2 rennes derrière un renne et 1 renne au milieu. Combien y a-t-il de rennes au minimum ? »",s:"3 rennes en file ! Le premier a 2 rennes derrière lui, le dernier a 2 rennes devant lui, et celui du milieu est… au milieu."},
+{t:"Les lutins emballeurs",n1:"« Le 20 décembre, les lutins ont emballé les 3/4 des cadeaux. Le lendemain, ils emballent la moitié de ce qui reste. Il reste alors 30 cadeaux. Combien y en avait-il au départ ? »",n2:"« Le lutin Gédéon emballe 1/3 des cadeaux le lundi, puis 1/4 de ce qui reste le mardi, puis la moitié de ce qui reste le mercredi. Il en reste 45. Combien y avait-il de cadeaux au départ ? »",s1:"Il reste 1/4, puis la moitié de 1/4, soit 1/8 du total. 1/8 du total = 30, donc 240 cadeaux.",s2:"Il reste 2/3, puis 3/4 × 2/3 = 1/2, puis 1/2 × 1/2 = 1/4 du total. 1/4 du total = 45, donc 180 cadeaux."},
+{t:"L'ardoise de Rudolph",n1:"« Rudolph a écrit 2 + 3 × 4 = 20 sur son ardoise. Le lutin dit qu'il s'est trompé. Qui a raison ? Ajoute des parenthèses pour que Rudolph ait raison. »",n2:"« Le lutin a calculé −2 × 3 − 4 × (−5) et trouvé 50. Quel est le bon résultat ? Quelle erreur a-t-il faite ? »",s1:"Le lutin a raison : 2 + 3 × 4 = 14. Avec des parenthèses, (2 + 3) × 4 = 20.",s2:"−6 − (−20) = −6 + 20 = 14. Le lutin a calculé de gauche à droite sans les priorités : (−6 − 4) × (−5) = 50."},
+{t:"Sur le toit",n1:"« Vu de face, le toit de la maison forme un triangle isocèle. L'angle au sommet, là où le Père Noël atterrit, mesure 40°. Combien mesurent les deux autres angles ? »",n2:"« Pour monter sur le toit, un lutin pose une échelle de 2,6 m contre le mur, avec le pied à 1 m du mur. À quelle hauteur arrive le haut de l'échelle ? »",s1:"(180 − 40) ÷ 2 = 70° chacun.",s2:"h² = 2,6² − 1² = 6,76 − 1 = 5,76, donc h = 2,4 m."},
+{t:"Le sac de papillotes",c:"Énigme du week-end ! « Pendant la nuit, 3 lutins se servent dans le sac de papillotes. Le 1er prend la moitié du sac, plus une papillote. Le 2e prend la moitié de ce qui reste, plus une. Le 3e prend la moitié de ce qui reste, plus une. Le sac est maintenant vide. Combien y avait-il de papillotes au départ ? »",s:"On remonte le temps : avant le 3e lutin, il y en avait 2 ; avant le 2e, 6 ; avant le 1er, 14. Vérification : 14 → 6 → 2 → 0."},
+{t:"Le renne en papier",c:"Bricolage du dimanche : fabrique un renne en papier ! Trace au compas un cercle de 8 cm de diamètre pour la tête (attention, quel rayon ?), ajoute des bois découpés, un nez rouge, des yeux… Envoie la photo sur Classroom !",b:"« Reprends l'énigme des papillotes d'hier : et s'il y avait eu 4 lutins ? Et 10 lutins ? »",s:"Le rayon est de 4 cm.",sb:"4 lutins : 30 papillotes. La suite 2, 6, 14, 30… vaut 2^(n+1) − 2, donc avec 10 lutins : 2^11 − 2 = 2 046 papillotes."},
+{t:"Le calendrier gourmand",n1:"« Dans le calendrier de Léo, la case n contient n chocolats : 1 le 1er décembre, 2 le 2, et ainsi de suite jusqu'au 24. Combien de chocolats en tout ? Astuce : regroupe le 1er avec le 24, le 2 avec le 23… »",n2:"« Dans le calendrier du lutin Gaspard, la case n contient 2n − 1 chocolats : 1, 3, 5… Combien de chocolats en tout au 24 ? Compare avec 24 × 24. »",s1:"12 paires qui valent chacune 25 : 12 × 25 = 300 chocolats.",s2:"La case 24 contient 47 chocolats. 12 paires de 48 (1 + 47, 3 + 45…) : 576 = 24². La somme des n premiers nombres impairs vaut toujours n² !"},
+{t:"Le papier cadeau plié",n1:"« Un lutin plie une feuille de papier cadeau de 0,1 mm d'épaisseur en deux, puis encore en deux, 5 fois de suite. Combien de couches obtient-il ? Quelle est l'épaisseur du paquet ? »",n2:"« Même question avec 10 pliages. Et s'il pouvait plier la feuille 42 fois, le paquet dépasserait-il la Lune (environ 384 400 km) ? »",s1:"2 × 2 × 2 × 2 × 2 = 32 couches, soit 3,2 mm.",s2:"2^10 = 1 024 couches, soit 102,4 mm (environ 10 cm). Avec 42 pliages : 2^42 × 0,1 mm ≈ 4,4 × 10^11 mm ≈ 440 000 km. On dépasse la Lune !"},
+{t:"Les sablés de Mamie Lutine",c:"Recette pour 24 sablés : 300 g de farine, 150 g de beurre, 100 g de sucre, 1 œuf.",n1:"« Quelles quantités faut-il pour faire 36 sablés ? »",n2:"« Il ne reste que 200 g de beurre. Combien de sablés peut-on faire au maximum, et avec quelles quantités des autres ingrédients ? »",s1:"On multiplie tout par 1,5 : 450 g de farine, 225 g de beurre, 150 g de sucre et… un œuf et demi !",s2:"200 ÷ 150 = 4/3, donc 32 sablés, avec 400 g de farine, environ 133 g de sucre et un œuf et un tiers."},
+{t:"Les lettres symétriques",n1:"« Écris JOYEUX NOEL en majuscules bâton. Quelles lettres restent identiques si on les tourne d'un demi-tour (symétrie centrale) ? »",n2:"« Dans JOYEUX NOEL écrit en majuscules bâton, quelles lettres ont au moins un axe de symétrie ? Lesquelles en ont deux ? »",s1:"O, X et N.",s2:"O, Y, E, U et X ont au moins un axe. O et X en ont deux. J, N et L n'en ont aucun."},
+{t:"L'âge du Père Noël",n1:"« La Mère Noël pense à un nombre. Elle le multiplie par 3, ajoute 7 et obtient 100. À quel nombre a-t-elle pensé ? »",n2:"« Le Père Noël dit : \"Dans 100 ans, j'aurai le triple de l'âge que j'avais il y a 100 ans.\" Quel âge a-t-il ? »",s1:"On défait le programme : (100 − 7) ÷ 3 = 31.",s2:"x + 100 = 3(x − 100), donc 2x = 400 et x = 200 ans. Vérification : 300 = 3 × 100."},
+{t:"Enquête au pôle Nord",c:"Énigme du week-end ! « Quelqu'un a mangé les biscuits du Père Noël. Pip dit : \"C'est Zia.\" Zia dit : \"Ce n'est pas moi.\" Tom dit : \"Ce n'est pas moi.\" Un seul des trois lutins dit la vérité. Qui est le coupable ? »",s:"Si c'est Pip ou Zia, deux lutins disent vrai. Si c'est Tom, seule Zia dit vrai. Le coupable est Tom !"},
+{t:"Flocons et course de rennes",c:"Bricolage du dimanche : plie et découpe un flocon de neige en papier. Combien d'axes de symétrie a-t-il ? Envoie la photo sur Classroom !",b:"« Quatre rennes font la course : Furie, Comète, Danseur et Tornade. Furie arrive avant Comète. Danseur arrive juste après Comète. Tornade n'est pas première. Danseur n'est pas dernier. Donne l'ordre d'arrivée. »",sb:"Comète et Danseur se suivent et Danseur n'est pas dernier, donc ils sont 1-2 ou 2-3. Furie est devant Comète, donc Comète est 2e et Danseur 3e. Furie 1re, Tornade 4e."},
+{t:"La tournée express",n1:"« Le Père Noël doit livrer 2 milliards d'enfants en 24 heures. Combien d'enfants doit-il livrer par seconde ? Calculatrice autorisée ! »",n2:"« Même question, avec un résultat en notation scientifique, en partant de 2 × 10^9 enfants et de 8,64 × 10^4 secondes. »",s1:"24 h = 86 400 s. 2 000 000 000 ÷ 86 400 ≈ 23 148 enfants par seconde.",s2:"(2 ÷ 8,64) × 10^(9−4) ≈ 0,23 × 10^5 ≈ 2,3 × 10^4 enfants par seconde."},
+{t:"Le sapin et les paquets",n1:"« Pour emballer une boîte cubique de 20 cm d'arête, quelle est l'aire minimale de papier cadeau nécessaire ? »",n2:"« Le fond de la camionnette des lutins est un rectangle de 2 m sur 1,5 m. Peut-on y coucher à plat un sapin de 2,5 m ? »",s1:"6 faces de 20 × 20 = 400 cm², soit 2 400 cm² (sans les rabats).",s2:"La diagonale vaut √(2² + 1,5²) = √6,25 = 2,5 m. Le sapin rentre en diagonale, pile poil !"},
+{t:"Le coffre à cadeaux",c:"« Le code du coffre est un nombre à 3 chiffres, tous différents. Il est divisible par 5 et par 9. Son chiffre des centaines est le double de son chiffre des dizaines. Quel est le code ? »",b:"« Par quels nombres entre 1 et 10 ce code est-il divisible ? »",s:"Il finit par 0 ou 5 et la somme de ses chiffres est un multiple de 9. Seul 630 marche (6 + 3 + 0 = 9).",sb:"630 = 2 × 3² × 5 × 7 : divisible par 1, 2, 3, 5, 6, 7, 9 et 10, mais pas par 4 ni 8."},
+{t:"La pioche aux papillotes",c:"Dans un sac, il y a 5 papillotes au chocolat noir, 3 au chocolat au lait et 2 pralinées.",n1:"« On en tire une au hasard. Quelle est la probabilité qu'elle soit pralinée ? »",n2:"« On a tiré une pralinée et on l'a mangée. Quelle est la probabilité que la suivante soit aussi pralinée ? »",s1:"2/10 = 1/5.",s2:"Il reste 1 pralinée sur 9 papillotes : 1/9."},
+{t:"Le carré magique de Noël",c:"Complète la grille pour que chaque ligne, chaque colonne et chaque diagonale ait la même somme.",n1:"Nombres de 1 à 9, somme 15.<table class='magic'><tr><td>2</td><td></td><td>6</td></tr><tr><td></td><td>5</td><td></td></tr><tr><td></td><td></td><td>8</td></tr></table>",n2:"Nombres de −4 à 4, somme 0.<table class='magic'><tr><td>−3</td><td></td><td>1</td></tr><tr><td></td><td>0</td><td></td></tr><tr><td></td><td></td><td>3</td></tr></table>",s1:"2 7 6 / 9 5 1 / 4 3 8.",s2:"−3 2 1 / 4 0 −4 / −1 −2 3. C'est la grille des 5e avec 5 retiré à chaque case !"},
+{t:"Le piège du sapin",c:"Énigme du week-end ! « Un sapin et ses boules coûtent 110 € en tout. Le sapin coûte 100 € de plus que les boules. Combien coûtent les boules ? Attention, la première réponse qui vient est souvent fausse… »",s:"5 € ! Le sapin coûte 105 €. Avec 10 € de boules, le sapin coûterait 110 € et le tout 120 €."},
+{t:"Bonnes vacances !",c:"Les vacances commencent : repose-toi bien ! Petit défi si tu t'ennuies…",b:"« Résous l'énigme du sapin d'hier avec une équation. »",sb:"x + (x + 100) = 110, donc 2x = 10 et x = 5."},
+{t:"L'étoile au compas",c:"« Trace un cercle. Avec ton rapporteur, place 5 points sur le cercle, séparés par des angles au centre égaux. Relie les points un sur deux : voilà une étoile à accrocher au sapin ! Quelle est la mesure de chaque angle ? »",s:"360 ÷ 5 = 72°."},
+{t:"Défi pour ta famille",c:"« Un lutin veut atteindre l'étoile au sommet d'un sapin de 10 m. Chaque jour, il grimpe de 3 m. Chaque nuit, il glisse de 2 m. Au bout de combien de jours atteint-il l'étoile ? » Pose la question à tes parents avant de leur donner la réponse !",s:"Le 8e jour (pas le 10e !). Après 7 jours et 7 nuits, il est à 7 m. Le 8e jour, il grimpe jusqu'à 10 m et touche l'étoile."},
+{t:"Pause écrans",c:"Aujourd'hui, pas d'énigme : un film de Noël en famille ! Ta prof a mis sa sélection de dessins animés sur Classroom."},
+{t:"Joyeux Noël !",c:"Blague du jour : « Qu'est-ce que le 0 dit au 8 le soir du réveillon ? — Jolie ceinture ! »<br><br>Merci d'avoir joué tout le mois. Les solutions de toutes les énigmes sont maintenant visibles. Joyeux Noël à toi et à ta famille ! — Mme Le Guern"}
+];
+const ORDER=[13,2,21,7,18,1,10,24,5,16,9,22,3,12,19,6,15,8,20,11,4,23,14,17];
+const SPAN={24:'h2 w2 d24',1:'w2',12:'h2',7:'w2',19:'h2',16:'w2'};
+const prof=location.hash==='#prof';
+const st=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let lvl=st('avent-lvl')==='4e'?'4e':'5e';
+const opened=new Set(st('avent-open')||[]),done=new Set(st('avent-done')||[]),sent=new Set(st('avent-sent')||[]);
+const $=id=>document.getElementById(id);
+const now=new Date();
+const day=n=>new Date(YEAR,11,n);
+const isOpen=n=>prof||now>=day(n);
+const solOpen=n=>prof||now>=day(n+1)||now>=day(25);
+const dateTxt=n=>JOURS[day(n).getDay()]+' '+(n===1?'1er':n)+' décembre';
+const today=(now.getFullYear()===YEAR&&now.getMonth()===11)?now.getDate():0;
+function render(){
+ $('grid').innerHTML=ORDER.map(n=>{
+  const cls=['door',SPAN[n]||'',opened.has(n)?'open':'',isOpen(n)?'':'locked',n===today?'today':'',done.has(n)?'done':''].join(' ');
+  const lab=isOpen(n)?'Case '+n+(opened.has(n)?', '+C[n-1].t:', à ouvrir'):'Case '+n+', verrouillée jusqu’au '+dateTxt(n);
+  return `<button type="button" class="${cls}" data-n="${n}" aria-label="${lab}"><span class="in"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i${n%6}"/></svg></span><span class="lid"><b>${n}</b><small>${n===today?'Aujourd’hui !':(isOpen(n)?'Ouvre-moi':'Patience…')}</small></span></button>`}).join('');
+ const nb=C.filter((_,i)=>isOpen(i+1)).length;
+ $('count').textContent=done.size+' énigme'+(done.size>1?'s':'')+' trouvée'+(done.size>1?'s':'')+' · '+nb+' case'+(nb>1?'s':'')+' disponible'+(nb>1?'s':'');
+ $('b5').setAttribute('aria-pressed',lvl==='5e');$('b4').setAttribute('aria-pressed',lvl==='4e');
+ $('prof').hidden=!prof;
+}
+function sol(title,txt,n){return solOpen(n)?`<details class="sol"><summary>${title}</summary><p>${txt}</p></details>`:''}
+function show(n){
+ const d=C[n-1],k=lvl==='5e'?1:2;
+ let h='';
+ if(d.c)h+=`<p class="q">${d.c}</p>`;
+ if(d['n'+k])h+=`<span class="tag">Niveau ${lvl}</span><p class="q">${d['n'+k]}</p>`;
+ if(d.b)h+=`<span class="tag">Bonus ★★ (4e, ou 5e qui aiment les défis)</span><p class="q">${d.b}</p>`;
+ if(d.s)h+=sol('Voir la solution',d.s,n);
+ if(d['s'+k])h+=sol('Voir la solution',d['s'+k],n);
+ if(d.sb)h+=sol('Voir la solution du bonus',d.sb,n);
+ const has=d.s||d.s1||d.sb;
+ if(has&&!solOpen(n))h+=`<p class="hint">La solution apparaîtra ici demain. En attendant, envoie-moi ta réponse !</p>`;
+ if(has&&!solOpen(n)||has&&prof){
+  const me=st('avent-me')||{};
+  h+=`<div class="ans"><h3>Envoie ta réponse</h3><p class="hint">En message privé sur Classroom${(SCRIPT_URL||EMAIL)?', ou directement ici :':'.'}</p>`;
+  if(SCRIPT_URL||EMAIL)h+=`<form id="fa" novalidate><label>Prénom<input id="fp" autocomplete="given-name" maxlength="40"></label><label>Classe<input id="fc" placeholder="ex. 4C" maxlength="10"></label><label class="full">Ta réponse et ton explication<textarea id="fr" maxlength="2000"></textarea></label><button class="btn main" id="fs">${sent.has(n)?'Renvoyer':'Envoyer'}</button><p class="out" id="fo" role="status">${sent.has(n)?'Tu as déjà envoyé une réponse pour cette case.':''}</p></form>`;
+  h+=`</div>`;
+ }
+ h+=`<div class="acts">`;
+ if(has)h+=`<button type="button" class="btn ${done.has(n)?'on':''}" id="ok">${done.has(n)?'★ Trouvée !':'J’ai trouvé !'}</button>`;
+ if(d.n1)h+=`<button type="button" class="btn" id="sw">Voir le niveau ${lvl==='5e'?'4e':'5e'}</button>`;
+ h+=`<button type="button" class="btn main" id="cl">Fermer</button></div>`;
+ $('dd').textContent='Case '+n+' · '+dateTxt(n);$('dt').textContent=d.t;
+ $('dicon').setAttribute('href','#i'+(n%6));$('db').innerHTML=h;
+ const ok=$('ok');if(ok)ok.onclick=()=>{done.has(n)?done.delete(n):done.add(n);sv('avent-done',[...done]);render();show(n)};
+ const sw=$('sw');if(sw)sw.onclick=()=>{setLvl(lvl==='5e'?'4e':'5e');show(n)};
+ $('cl').onclick=()=>$('dlg').close();
+ const fa=$('fa');
+ if(fa){const me=st('avent-me')||{};$('fp').value=me.pr||'';$('fc').value=me.cl||'';
+  fa.onsubmit=async e=>{e.preventDefault();
+   const pr=$('fp').value.trim(),cl=$('fc').value.trim(),rep=$('fr').value.trim(),out=$('fo');
+   if(!pr||!rep){out.textContent='Indique ton prénom et ta réponse.';return}
+   sv('avent-me',{pr,cl});
+   if(SCRIPT_URL){$('fs').disabled=true;out.textContent='Envoi…';
+    try{await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({cas:n,niveau:lvl,prenom:pr,classe:cl,reponse:rep})});
+     sent.add(n);sv('avent-sent',[...sent]);$('fr').value='';out.textContent='Réponse envoyée à Mme Le Guern !'}
+    catch(err){out.textContent='L\u2019envoi n\u2019a pas marché. Envoie ta réponse en message privé sur Classroom.'}
+    $('fs').disabled=false}
+   else{const sub='[Avent maths] Case '+n+' – '+(cl||'?')+' – '+pr,body='Niveau : '+lvl+'\nRéponse :\n'+rep;
+    out.textContent='';const a=document.createElement('a');a.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);a.textContent='Ouvrir ma messagerie';
+    out.append(a,document.createTextNode(' : vérifie le message, puis clique sur Envoyer. Adresse : '+EMAIL))}
+  }}
+ if(!$('dlg').open){try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}}
+}
+function setLvl(v){lvl=v;sv('avent-lvl',v);render()}
+let tt;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+$('grid').addEventListener('click',e=>{
+ const b=e.target.closest('.door');if(!b)return;const n=+b.dataset.n;
+ if(!isOpen(n)){toast('Patience ! Cette case s’ouvre le '+dateTxt(n)+'.');return}
+ if(!opened.has(n)){opened.add(n);sv('avent-open',[...opened]);b.classList.add('open');setTimeout(()=>show(n),650)}else show(n);
+});
+$('b5').onclick=()=>setLvl('5e');$('b4').onclick=()=>setLvl('4e');
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('dlg').addEventListener('close',render);
+window.addEventListener('hashchange',()=>location.reload());
+$('snow').innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${8+(i*7)%9}s;animation-delay:-${(i*13)%17}s;width:${4+i%5*2}px;height:${4+i%5*2}px"></i>`).join('');
+render();
+}
+</script>
+</body>
+</html>
