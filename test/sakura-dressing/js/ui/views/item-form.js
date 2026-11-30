@@ -8,6 +8,8 @@ import {
   STYLE_SUGGESTIONS, OCCASION_SUGGESTIONS, MATERIAL_SUGGESTIONS,
 } from '../../domain/schema.js';
 import { normalizeItem, validateItem } from '../../domain/item.js';
+import { parseFileName } from '../../domain/naming.js';
+import { CATEGORY_BY_KEY } from '../../domain/schema.js';
 import { processImage } from '../../services/images.js';
 import { pageHead, btn, iconBtn, toast, toastError, objectUrl, pickFiles, confirmDialog } from '../components/ui.js';
 import { navigate } from '../../core/router.js';
@@ -18,7 +20,7 @@ function field(label, control, hint) {
 }
 
 function textInput(state, key, attrs = {}) {
-  const el = h('input.input', { type: 'text', value: state[key] ?? '', ...attrs });
+  const el = h('input.input', { type: 'text', value: state[key] ?? '', dataset: { key }, ...attrs });
   el.addEventListener('input', () => { state[key] = el.value; });
   return el;
 }
@@ -30,7 +32,7 @@ function numberInput(state, key, attrs = {}) {
 }
 
 function selectInput(state, key, options, emptyLabel = '—') {
-  const el = h('select.input', emptyLabel !== null ? h('option', { value: '' }, emptyLabel) : null,
+  const el = h('select.input', { dataset: { key } }, emptyLabel !== null ? h('option', { value: '' }, emptyLabel) : null,
     options.map((o) => h('option', { value: o.key }, o.label)));
   el.value = state[key] ?? '';
   el.addEventListener('change', () => { state[key] = el.value || null; });
@@ -86,9 +88,10 @@ function levelInput(state, key) {
 
 /** Couleurs : 1er appui = principale, 2e = secondaire, 3e = aucune. */
 function colorPicker(state) {
-  const primary = new Set(state.colors.primary);
-  const secondary = new Set(state.colors.secondary);
-  const wrap = h('div.chips');
+  let primary = new Set(state.colors.primary);
+  let secondary = new Set(state.colors.secondary);
+  const wrap = h('div.chips.color-picker');
+  wrap.refresh = () => { primary = new Set(state.colors.primary); secondary = new Set(state.colors.secondary); render(); };
   const render = () => {
     clear(wrap);
     for (const c of COLORS) {
@@ -135,17 +138,18 @@ function compositionEditor(state) {
 }
 
 /* ---------- Photos ---------- */
-export function photoManager(photoState) {
+export function photoManager(photoState, { kinds = PHOTO_KINDS, defaultKind = 'perso', onAdded = null } = {}) {
   const strip = h('div.photo-strip');
   const status = h('div.hint');
   const addFiles = async (capture) => {
     const files = await pickFiles({ accept: 'image/*', multiple: !capture, capture });
+    if (files.length && onAdded) onAdded(files);
     for (const f of files) {
       status.textContent = `Traitement de ${f.name || 'la photo'}…`;
       try {
         const processed = await processImage(f);
         const tempId = 'tmp-' + Math.random().toString(36).slice(2);
-        photoState.entries.push({ id: tempId, kind: 'perso', url: objectUrl(processed.thumb), pending: processed });
+        photoState.entries.push({ id: tempId, kind: defaultKind, url: objectUrl(processed.thumb), pending: processed });
         if (!photoState.cover) photoState.cover = tempId;
       } catch (e) { toastError(e); }
     }
@@ -155,7 +159,7 @@ export function photoManager(photoState) {
   const render = () => {
     clear(strip);
     photoState.entries.forEach((p, i) => {
-      const kind = h('select', { 'aria-label': 'Type de photo' }, PHOTO_KINDS.map((k) => h('option', { value: k.key }, k.label)));
+      const kind = h('select', { 'aria-label': 'Type de photo' }, kinds.map((k) => h('option', { value: k.key }, k.label)));
       kind.value = p.kind;
       kind.addEventListener('change', () => { p.kind = kind.value; p.kindChanged = true; });
       strip.append(h('div.photo-tile', { class: photoState.cover === p.id ? 'cover' : '' },
@@ -217,7 +221,9 @@ export async function itemFormView({ id } = {}) {
 
   const form = h('form', { novalidate: true },
     errorsBox,
-    group('Photos', true, photoManager(photoState)),
+    group('Photos', true,
+      h('p.hint', { style: { marginTop: 0 } }, 'Astuce : nomme tes photos marque_type_modèle_couleur (ex. sézane_jupe_peter_taupe.png) pour pré-remplir la fiche. Pour le mannequin, préfère une photo « seule » sur fond uni.'),
+      photoManager(photoState, { onAdded: prefillFromFile })),
     group('Essentiel', true,
       field('Nom du modèle *', textInput(state, 'name', { placeholder: 'ex. Othello', autocomplete: 'off', required: true })),
       h('div.row2',
@@ -263,6 +269,29 @@ export async function itemFormView({ id } = {}) {
     h('div.form-actions',
       btn('Annuler', () => cancel()),
       btn(existing ? 'Enregistrer' : 'Ajouter au dressing', null, { variant: 'primary', type: 'submit', iconName: 'check' })));
+
+  function prefillFromFile(files) {
+    const parsed = files.map((f) => parseFileName(f.name)).find(Boolean);
+    if (!parsed) return;
+    const filled = [];
+    const set = (key, value, label) => {
+      if (!value || (state[key] && String(state[key]).trim())) return;
+      state[key] = value;
+      const el = form.querySelector(`[data-key="${key}"]`);
+      if (el) el.value = value;
+      filled.push(label);
+    };
+    set('brand', parsed.brand, 'marque');
+    set('category', parsed.category, 'catégorie');
+    set('name', parsed.name || (parsed.category ? CATEGORY_BY_KEY[parsed.category].label.replace(/s$/, '') : ''), 'modèle');
+    set('colorName', parsed.colorName, 'couleur');
+    if (!state.colors.primary.length && !state.colors.secondary.length && parsed.colors.primary.length) {
+      state.colors = parsed.colors;
+      form.querySelector('.color-picker')?.refresh();
+      filled.push('famille de couleur');
+    }
+    if (filled.length) { dirty = true; toast(`Pré-rempli depuis le nom du fichier : ${filled.join(', ')}.`); }
+  }
 
   form.addEventListener('input', () => { dirty = true; });
   form.addEventListener('click', (e) => { if (e.target.closest('.chip, .level button, .photo-tile button')) dirty = true; });

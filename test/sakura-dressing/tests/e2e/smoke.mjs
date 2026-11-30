@@ -12,6 +12,7 @@ page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + 
 page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
 page.on('dialog', (d) => d.dismiss());
 const step = (s) => console.log('▶', s);
+const go = (path) => page.evaluate((p) => { location.hash = p; }, path);
 const shot = (n) => page.screenshot({ path: OUT + `shot-${n}.png` });
 
 step('accueil vide');
@@ -41,6 +42,7 @@ await shot('03-dressing');
 
 step('ajout vêtement avec photos');
 await page.click('a[data-path="/ajouter"]');
+await page.getByRole('button', { name: 'Un vêtement', exact: true }).click();
 await page.getByText('Ajouter un vêtement').first().waitFor();
 // enregistrement sans nom -> erreur
 await page.getByRole('button', { name: 'Ajouter au dressing' }).click();
@@ -90,7 +92,7 @@ await page.getByRole('button', { name: 'Enregistrer' }).click();
 await page.getByRole('button', { name: "Porté aujourd'hui" }).waitFor();
 
 step('wishlist + achat');
-await page.click('a[data-path="/envies"]');
+await go('/envies');
 await page.locator('.name', { hasText: 'Solène bois de rose strass' }).waitFor();
 const total = await page.locator('.page-head .sub').innerText();
 console.log('  ', total);
@@ -103,7 +105,7 @@ await page.getByText('Modifier « Othello écru »').waitFor();
 await shot('06-envie-achetee');
 
 step('export ZIP');
-await page.click('a[data-path="/reglages"]');
+await go('/reglages');
 const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Sauvegarde complète (ZIP)' }).click()]);
 const zipPath = OUT + 'backup.zip';
 await dl.saveAs(zipPath);
@@ -118,7 +120,7 @@ await page.getByRole('button', { name: 'Tout effacer', exact: true }).click();
 await page.getByText('Données effacées').waitFor();
 await page.click('a[data-path="/dressing"]');
 await page.getByText('Ton dressing est vide').waitFor();
-await page.click('a[data-path="/reglages"]');
+await go('/reglages');
 const [fc2] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('button', { name: 'Restaurer une sauvegarde…' }).click()]);
 await fc2.setFiles(zipPath);
 await page.getByText('Restaurer cette sauvegarde ?').waitFor();
@@ -133,7 +135,7 @@ await page.locator('.gallery-main img').waitFor();
 await page.getByText('1 port').first().waitFor();
 
 step('mode sombre + bureau');
-await page.click('a[data-path="/reglages"]');
+await go('/reglages');
 await page.getByRole('button', { name: 'Sombre' }).click();
 await page.click('a[data-path="/"]');
 await page.getByText('Peu portés').waitFor();

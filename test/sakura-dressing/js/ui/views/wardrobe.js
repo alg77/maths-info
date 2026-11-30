@@ -9,7 +9,8 @@ import { buildWearIndex } from '../../domain/stats.js';
 import { missingFields } from '../../domain/item.js';
 import { itemCard, pageHead, btn } from '../components/ui.js';
 import { navigate, queryParams, refresh } from '../../core/router.js';
-import { bulkImportPhotos } from '../actions.js';
+import { bulkImportPhotos, exportDressingAction, importDressingAction } from '../actions.js';
+import { sheet } from '../components/ui.js';
 
 // État conservé pendant la session (retour depuis une fiche).
 const state = { filters: { ...DEFAULT_FILTERS }, sort: 'recent' };
@@ -81,6 +82,14 @@ export async function wardrobeView() {
 
   const view = h('div.view',
     pageHead('Mon dressing', count,
+      btn('Exporter / importer', () => sheet((close) => [
+        h('h2', 'Exporter ou importer le dressing'),
+        h('p.small.muted', 'Export lisible : un ZIP avec le tableau des vêtements (CSV) et les photos nommées marque_type_modèle_couleur. Il se réimporte ici ou sur un autre appareil. Pour tout sauvegarder (tenues, looks, ports), utilise la sauvegarde complète des réglages.'),
+        h('div.action-list',
+          btn('Exporter le dressing (ZIP)', () => { close(); exportDressingAction(); }, { variant: 'primary', iconName: 'download' }),
+          btn('Importer un dressing ou un ZIP de photos', async () => { close(); await importDressingAction(); }, { iconName: 'upload' }),
+          btn('Importer des photos (une fiche par photo)', async () => { close(); const n = await bulkImportPhotos(); if (n) navigate('/dressing?incomplete=1', { replace: true }); }, { iconName: 'images' })),
+      ]), { iconName: 'download', small: true }),
       btn('Importer des photos', () => bulkImportPhotos().then((n) => { if (n) { state.filters = { ...DEFAULT_FILTERS, incomplete: true }; navigate('/dressing?incomplete=1', { replace: true }); } }), { iconName: 'images', small: true })),
     h('div', { style: { position: 'relative', marginBottom: '10px' } }, search),
     h('div.filters',

@@ -5,16 +5,17 @@
 //   data.json       { items, wears, wishlist, settings, photos (métadonnées sans binaire) }
 //   photos/<id>.full.<ext>   photo compressée
 //   photos/<id>.thumb.<ext>  miniature
+//   photos/<id>.cutout.<ext> version détourée (fond transparent), si elle existe
 // Export JSON seul = même contenu que data.json + manifest, sans les photos.
 
 import { createZip, readZip, zipText } from './zip.js';
-import { migrateRecord, DB_VERSION } from '../data/migrations.js';
+import { migrateRecord, DB_VERSION, DATA_STORES } from '../data/migrations.js';
 import { SCHEMA_VERSION } from '../domain/schema.js';
 
 export const BACKUP_FORMAT = 'sakura-dressing-backup';
 export const BACKUP_FORMAT_VERSION = 1;
 
-const EXT = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png' };
+export const EXT = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png' };
 const MIME = { webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png' };
 
 export function manifest(data, withPhotos) {
@@ -27,29 +28,34 @@ export function manifest(data, withPhotos) {
     exportedAt: new Date().toISOString(),
     withPhotos,
     counts: {
-      items: data.items.length, wears: data.wears.length,
-      wishlist: data.wishlist.length, photos: (data.photos || []).length,
+      ...Object.fromEntries(DATA_STORES.filter((s) => s !== 'settings').map((s) => [s, (data[s] || []).length])),
+      photos: (data.photos || []).length,
     },
   };
 }
 
-const photoMeta = ({ blob, thumb, ...meta }) => ({
+const VARIANTS = ['blob', 'thumb', 'cutout'];
+const FILE_VARIANT = { blob: 'full', thumb: 'thumb', cutout: 'cutout' };
+const photoMeta = ({ blob, thumb, cutout, ...meta }) => ({
   ...meta,
   blobType: blob?.type || null,
   thumbType: thumb?.type || null,
+  cutoutType: cutout?.type || null,
 });
+const pickStores = (data) => Object.fromEntries(DATA_STORES.map((s) => [s, data[s] || []]));
 
 /** data = { items, wears, wishlist, settings, photos: [{...meta, blob, thumb}] } */
 export async function buildZipBackup(data) {
   const photos = data.photos || [];
-  const json = { items: data.items, wears: data.wears, wishlist: data.wishlist, settings: data.settings, photos: photos.map(photoMeta) };
+  const json = { ...pickStores(data), photos: photos.map(photoMeta) };
   const files = [
     { name: 'manifest.json', data: JSON.stringify(manifest(data, true), null, 2) },
     { name: 'data.json', data: JSON.stringify(json, null, 1) },
   ];
   for (const p of photos) {
-    if (p.blob) files.push({ name: `photos/${p.id}.full.${EXT[p.blob.type] || 'bin'}`, data: p.blob });
-    if (p.thumb) files.push({ name: `photos/${p.id}.thumb.${EXT[p.thumb.type] || 'bin'}`, data: p.thumb });
+    for (const v of VARIANTS) {
+      if (p[v]) files.push({ name: `photos/${p.id}.${FILE_VARIANT[v]}.${EXT[p[v].type] || 'bin'}`, data: p[v] });
+    }
   }
   return createZip(files);
 }
@@ -58,7 +64,7 @@ export function buildJsonBackup(data) {
   const photos = (data.photos || []).map(photoMeta);
   return JSON.stringify({
     manifest: manifest({ ...data, photos }, false),
-    data: { items: data.items, wears: data.wears, wishlist: data.wishlist, settings: data.settings, photos: [] },
+    data: { ...pickStores(data), photos: [] },
   }, null, 1);
 }
 
@@ -68,13 +74,11 @@ function checkManifest(m) {
 }
 
 function migrateData(d) {
-  return {
-    items: (d.items || []).map((r) => migrateRecord('items', r)),
-    wears: d.wears || [],
-    wishlist: (d.wishlist || []).map((r) => migrateRecord('wishlist', r)),
-    settings: d.settings || [],
-    photos: d.photos || [],
-  };
+  const out = Object.fromEntries(DATA_STORES.map((s) => [s, (d[s] || []).map((r) => migrateRecord(s, r))]));
+  // Ports d'une sauvegarde antérieure au lot 2 : saisis à la main.
+  out.wears = out.wears.map((w) => (w.source && w.source !== 'manuel' ? w : { ...w, source: 'manuel', lookId: w.lookId || null }));
+  out.photos = d.photos || [];
+  return out;
 }
 
 /** Lit une sauvegarde ZIP ou JSON. Renvoie { manifest, data } où data.photos contient les Blobs. */
@@ -96,24 +100,26 @@ export async function parseBackup(file) {
   const data = migrateData(JSON.parse(zipText(entries.get('data.json'))));
   const byName = new Map([...entries.keys()].map((k) => [k, k]));
   const findFile = (id, variant) => [...byName.keys()].find((k) => k.startsWith(`photos/${id}.${variant}.`));
-  data.photos = data.photos.map(({ blobType, thumbType, ...meta }) => {
-    const full = findFile(meta.id, 'full');
-    const th = findFile(meta.id, 'thumb');
+  data.photos = data.photos.map(({ blobType, thumbType, cutoutType, ...meta }) => {
+    const types = { blob: blobType, thumb: thumbType, cutout: cutoutType };
     const mime = (f, t) => t || MIME[f?.split('.').pop()] || 'application/octet-stream';
-    return {
-      ...meta,
-      blob: full ? new Blob([entries.get(full)], { type: mime(full, blobType) }) : null,
-      thumb: th ? new Blob([entries.get(th)], { type: mime(th, thumbType) }) : null,
-    };
+    const out = { ...meta };
+    for (const v of VARIANTS) {
+      const f = findFile(meta.id, FILE_VARIANT[v]);
+      if (f) out[v] = new Blob([entries.get(f)], { type: mime(f, types[v]) });
+      else if (v !== 'cutout') out[v] = null;
+    }
+    return out;
   }).filter((p) => p.blob || p.thumb);
   return { manifest: m, data };
 }
 
 /** Fusion : conserve la version la plus récente (updatedAt) de chaque enregistrement. */
 export function mergeRecords(current, incoming) {
-  const map = new Map(current.map((r) => [r.id ?? r.key, r]));
+  const keyOf = (r) => r.id ?? r.key ?? r.date;
+  const map = new Map(current.map((r) => [keyOf(r), r]));
   for (const r of incoming) {
-    const k = r.id ?? r.key;
+    const k = keyOf(r);
     const cur = map.get(k);
     if (!cur || !cur.updatedAt || (r.updatedAt && r.updatedAt > cur.updatedAt)) map.set(k, r);
   }

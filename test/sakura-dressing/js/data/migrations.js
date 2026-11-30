@@ -31,14 +31,30 @@ export const SCHEMA_MIGRATIONS = [
 
     db.createObjectStore('settings', { keyPath: 'key' });
   },
-  // Exemple pour la suite (lot 2) :
-  // (db) => { const o = db.createObjectStore('outfits', { keyPath: 'id' }); … },
+  // v1 -> v2 : lot 2 (tenues, looks / OOTD, journées du calendrier)
+  (db, tx) => {
+    const outfits = db.createObjectStore('outfits', { keyPath: 'id' });
+    outfits.createIndex('updatedAt', 'updatedAt');
+    const looks = db.createObjectStore('looks', { keyPath: 'id' });
+    looks.createIndex('date', 'date');
+    looks.createIndex('outfitId', 'outfitId');
+    db.createObjectStore('days', { keyPath: 'date' });
+    // Les ports existants deviennent des ports « manuels » explicites.
+    const wears = tx.objectStore('wears');
+    wears.openCursor().onsuccess = (e) => {
+      const c = e.target.result;
+      if (!c) return;
+      if (!c.value.source || c.value.source === 'manuel') c.update({ ...c.value, source: 'manuel', lookId: null });
+      c.continue();
+    };
+  },
+  // Pour la suite : ajouter ici (db, tx) => { … } sans jamais modifier les précédentes.
 ];
 
 export const DB_VERSION = SCHEMA_MIGRATIONS.length;
 
 // Stores sauvegardés dans les exports (les photos sont traitées à part).
-export const DATA_STORES = ['items', 'wears', 'wishlist', 'settings'];
+export const DATA_STORES = ['items', 'wears', 'wishlist', 'settings', 'outfits', 'looks', 'days'];
 
 export const RECORD_MIGRATIONS = {
   items: [

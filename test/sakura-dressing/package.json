@@ -1,13 +1,13 @@
 {
   "name": "sakura-dressing",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Assistant vestimentaire personnel — PWA locale (IndexedDB), sans dépendance d'exécution.",
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.js",
     "serve": "python3 -m http.server 8080",
-    "test:e2e": "node tests/e2e/smoke.mjs"
+    "test:e2e": "node tests/e2e/smoke.mjs && node tests/e2e/lot2.mjs"
   },
   "engines": {
     "node": ">=18"

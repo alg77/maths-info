@@ -7,9 +7,9 @@ import { itemsToCsv, csvToItems } from '../services/csv.js';
 import { emit } from '../core/events.js';
 
 async function collect(withPhotos) {
-  const [items, wears, wishlist, settings] = await Promise.all(DATA_STORES.map((s) => db.getAll(s)));
+  const lists = await Promise.all(DATA_STORES.map((s) => db.getAll(s)));
   const photos = withPhotos ? await db.getAll('photos') : [];
-  return { items, wears, wishlist, settings, photos };
+  return { ...Object.fromEntries(DATA_STORES.map((s, i) => [s, lists[i]])), photos };
 }
 
 const stamp = (d = new Date()) => {

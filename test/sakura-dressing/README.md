@@ -14,7 +14,7 @@ Les modules ES ne fonctionnent pas en `file://` : il faut un petit serveur. Le s
 
 ```bash
 npm test            # tests unitaires (node --test), aucune installation requise
-npm i && npm run test:e2e   # parcours complet dans Chrome (Playwright), serveur lancé sur :8080
+npm i && npm run test:e2e   # parcours lot 1 + lot 2 dans Chrome (Playwright), serveur lancé sur :8080
 ```
 
 ## Déploiement GitHub Pages
@@ -47,6 +47,12 @@ Règles : l'interface ne parle qu'à `data/repo.js` ; `domain/` ne touche jamais
 - Sauvegarde ZIP complète (manifest + data.json + photos) depuis Réglages. À ranger dans un espace privé, jamais dans un dépôt public.
 - Seul appel réseau : Open-Meteo (coordonnées de la ville choisie), sans clé API.
 
+## Convention de nommage des photos
+
+`<marque>_<type>_<modèle>_<couleur>.<ext>` — ex. `sézane_jupe_peter_taupe.png`. Espaces d'un champ → tirets (`bois-de-rose`). À l'import (formulaire, import multiple, ZIP), la fiche est pré-remplie ; un nom non conforme (`IMG_1234.jpg`) ne pré-remplit rien. L'export lisible du dressing utilise la même convention.
+
 ## État d'avancement
 
-Lot 1 (MVP) livré. Voir le document d'analyse pour la roadmap des lots 2 à 6.
+- Lot 1 (MVP) : livré (v0.1.0).
+- Lot 2 (tenues, mannequin, détourage, journal OOTD, calendrier, export lisible) : livré (v0.2.0). Base IndexedDB v2 (magasins `outfits`, `looks`, `days`).
+- Suite : lot 3 (assistant, emploi du temps A/B, retours thermiques).

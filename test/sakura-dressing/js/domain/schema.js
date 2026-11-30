@@ -61,11 +61,83 @@ export const LEVELS = [
 ];
 
 export const PHOTO_KINDS = [
+  { key: 'seule', label: 'Seule (pour le mannequin)' },
   { key: 'officielle', label: 'Photo officielle' },
   { key: 'perso', label: 'Ma photo' },
   { key: 'portee', label: 'Portée' },
   { key: 'detail', label: 'Détail' },
 ];
+
+// Photos d'un look (OOTD) : plusieurs vues d'une même tenue = un seul port.
+export const LOOK_PHOTO_KINDS = [
+  { key: 'ensemble', label: "Vue d'ensemble" },
+  { key: 'avec-manteau', label: 'Avec manteau' },
+  { key: 'sans-manteau', label: 'Sans manteau' },
+  { key: 'echarpe', label: 'Avec écharpe' },
+  { key: 'detail-maille', label: 'Détail maille' },
+  { key: 'detail-boutons', label: 'Détail boutons / broderies' },
+  { key: 'autre', label: 'Autre' },
+];
+
+export const COMFORT = [
+  { key: -2, label: 'Trop froid' },
+  { key: -1, label: 'Légèrement froid' },
+  { key: 0, label: 'Idéal' },
+  { key: 1, label: 'Légèrement chaud' },
+  { key: 2, label: 'Trop chaud' },
+];
+
+// Couches d'une tenue, de la plus proche du corps à la plus extérieure.
+export const LAYERS = [
+  { key: 'base', label: 'Sous-vêtement thermique' },
+  { key: 'haut', label: 'Blouse ou chemise' },
+  { key: 'maille', label: 'Pull ou gilet' },
+  { key: 'bas', label: 'Jupe ou pantalon' },
+  { key: 'robe', label: 'Robe' },
+  { key: 'collants', label: 'Collants' },
+  { key: 'chaussettes', label: 'Chaussettes' },
+  { key: 'chaussures', label: 'Chaussures' },
+  { key: 'manteau', label: 'Manteau' },
+  { key: 'echarpe', label: 'Écharpe' },
+  { key: 'sac', label: 'Sac' },
+  { key: 'accessoire', label: 'Accessoires' },
+];
+
+// Mot utilisé dans les noms de fichiers (marque_type_modèle_couleur).
+export const CATEGORY_WORD = {
+  pulls: 'pull', gilets: 'gilet', blouses: 'blouse', chemises: 'chemise', 'sous-pulls': 'sous-pull',
+  'tee-shirts': 'tee-shirt', jupes: 'jupe', pantalons: 'pantalon', jeans: 'jean', robes: 'robe',
+  'robes-chasubles': 'robe-chasuble', vestes: 'veste', manteaux: 'manteau', chaussures: 'chaussures',
+  bottes: 'bottes', collants: 'collants', chaussettes: 'chaussettes', echarpes: 'écharpe', sacs: 'sac',
+  bijoux: 'bijou', accessoires: 'accessoire',
+};
+
+// Synonymes reconnus à la lecture d'un nom de fichier (comparaison sans accents).
+export const CATEGORY_SYNONYMS = {
+  pulls: ['pull', 'pulls', 'sweater', 'sweat', 'jumper', 'col-roule'],
+  gilets: ['gilet', 'gilets', 'cardigan', 'cardi'],
+  blouses: ['blouse', 'blouses', 'top'],
+  chemises: ['chemise', 'chemises', 'chemisier', 'shirt'],
+  'sous-pulls': ['sous-pull', 'souspull', 'sous-pulls', 'heattech', 'thermique', 'sous-vetement'],
+  'tee-shirts': ['tee-shirt', 'teeshirt', 'tshirt', 't-shirt', 'tee', 'debardeur'],
+  jupes: ['jupe', 'jupes', 'skirt'],
+  pantalons: ['pantalon', 'pantalons', 'pants', 'trousers'],
+  jeans: ['jean', 'jeans'],
+  robes: ['robe', 'robes', 'dress'],
+  'robes-chasubles': ['robe-chasuble', 'chasuble', 'chasubles', 'pinafore'],
+  vestes: ['veste', 'vestes', 'blazer', 'jacket'],
+  manteaux: ['manteau', 'manteaux', 'coat', 'trench', 'caban', 'doudoune'],
+  chaussures: ['chaussure', 'chaussures', 'ballerines', 'mocassins', 'derbies', 'babies', 'baskets', 'escarpins', 'shoes'],
+  bottes: ['botte', 'bottes', 'bottines', 'boots'],
+  collants: ['collant', 'collants', 'tights'],
+  chaussettes: ['chaussette', 'chaussettes', 'socks', 'mi-bas'],
+  echarpes: ['echarpe', 'echarpes', 'foulard', 'scarf', 'etole', 'snood'],
+  sacs: ['sac', 'sacs', 'bag', 'pochette', 'cabas'],
+  bijoux: ['bijou', 'bijoux', 'collier', 'boucles', 'bague', 'bracelet', 'broche'],
+  accessoires: ['accessoire', 'accessoires', 'ceinture', 'bonnet', 'gants', 'beret', 'serre-tete', 'barrette'],
+};
+
+export const KNOWN_BRANDS = ['Sézane', 'Uniqlo', 'Monoprix', 'Maison 123', 'Balzac Paris', 'Mango', 'Sœur', 'Calzedonia', 'Rouje', 'Petit Bateau', 'Zara', 'COS', 'Des Petits Hauts', 'Comptoir des Cotonniers', 'Ba&sh', 'Sessùn'];
 
 // Palette de couleurs « familles » utilisée pour les filtres et les futures
 // harmonies. La couleur commerciale exacte reste un champ texte libre.
@@ -76,6 +148,7 @@ export const COLORS = [
   { key: 'camel', label: 'Camel', hex: '#B99470' },
   { key: 'rouille', label: 'Rouille', hex: '#A4532F' },
   { key: 'chocolat', label: 'Chocolat', hex: '#594237' },
+  { key: 'taupe', label: 'Taupe', hex: '#8B7B6E' },
   { key: 'rose-blush', label: 'Rose blush', hex: '#E8B9B5' },
   { key: 'bois-de-rose', label: 'Bois de rose', hex: '#B76E79' },
   { key: 'rose-grenat', label: 'Rose grenat', hex: '#9E3B54' },

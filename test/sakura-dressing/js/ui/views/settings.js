@@ -1,6 +1,6 @@
 // Réglages : profil, apparence, météo, sauvegardes, imports, démo, stockage.
 
-import { h, clear, fmtDate, fmtBytes, plural } from '../../core/dom.js';
+import { h, clear, append, fmtDate, fmtBytes, plural } from '../../core/dom.js';
 import { settings } from '../../data/repo.js';
 import { storageEstimate, requestPersistence } from '../../data/db.js';
 import { exportZip, exportJson, exportCsv, inspectBackup, restoreBackup, importCsv, wipeAll } from '../../data/backup-store.js';
@@ -10,6 +10,7 @@ import { pageHead, btn, toast, toastError, confirmDialog, sheet, pickFiles, save
 import { applyTheme } from '../theme.js';
 import { APP_VERSION } from '../../version.js';
 import { refresh } from '../../core/router.js';
+import { exportDressingAction, importDressingAction } from '../actions.js';
 
 function card(title, ...children) {
   return h('section.card', h('h2', { style: { marginBottom: '12px' } }, title), children);
@@ -33,9 +34,10 @@ async function doRestore() {
   let parsed;
   try { parsed = await inspectBackup(file); } catch (e) { toastError(e); return; }
   const c = parsed.manifest.counts || {};
+  const extra = [c.outfits ? plural(c.outfits, 'tenue') : null, c.looks ? plural(c.looks, 'look') : null].filter(Boolean).join(', ');
   const mode = await sheet((close) => [
     h('h2', 'Restaurer cette sauvegarde ?'),
-    h('p', `Sauvegarde du ${fmtDate(parsed.manifest.exportedAt)} : ${plural(c.items || 0, 'vêtement')}, ${plural(c.wears || 0, 'port')}, ${plural(c.wishlist || 0, 'envie')}, ${plural(parsed.data.photos.length, 'photo')}.`),
+    h('p', `Sauvegarde du ${fmtDate(parsed.manifest.exportedAt)} : ${plural(c.items || 0, 'vêtement')}, ${plural(c.wears || 0, 'port')}, ${plural(c.wishlist || 0, 'envie')}, ${plural(parsed.data.photos.length, 'photo')}${extra ? ', ' + extra : ''}.`),
     parsed.manifest.withPhotos === false ? h('p.notice.small', 'Ce fichier JSON ne contient pas les photos.') : null,
     h('p.small.muted', '« Fusionner » garde, pour chaque fiche, la version la plus récente. « Remplacer » efface d\'abord toutes les données de cet appareil.'),
     h('div.btn-row', { style: { justifyContent: 'flex-end' } },
@@ -77,8 +79,8 @@ function locationPicker(current) {
     } catch (e) { clear(results).append(h('span.small', `Recherche impossible : ${e.message}`)); }
   };
   input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
-  out.append(status, h('div', { style: { display: 'flex', gap: '8px' } }, input, btn('Chercher', go)), results,
-    current ? btn('Retirer la ville', async () => { await settings.set('location', null); refresh(); }, { variant: 'ghost', small: true }) : null);
+  append(out, [status, h('div', { style: { display: 'flex', gap: '8px' } }, input, btn('Chercher', go)), results,
+    current ? btn('Retirer la ville', async () => { await settings.set('location', null); refresh(); }, { variant: 'ghost', small: true }) : null]);
   return out;
 }
 
@@ -125,6 +127,11 @@ export async function settingsView() {
           } catch (e) { toastError(e); }
         }, { iconName: 'upload' })),
       h('p.small.muted', 'Astuce : exporte le CSV pour voir les colonnes attendues ; seule la colonne « nom » est obligatoire. Listes séparées par « | ».')),
+    card('Dressing : export lisible',
+      h('p.small.muted', 'ZIP avec vetements.csv et les photos nommées marque_type_modèle_couleur (ex. sézane_jupe_peter_taupe.webp), plus les versions détourées. À l\'import, un simple ZIP de photos nommées selon cette convention crée les fiches pré-remplies.'),
+      h('div.btn-row',
+        btn('Exporter le dressing', exportDressingAction, { iconName: 'download' }),
+        btn('Importer un dressing / des photos (ZIP)', importDressingAction, { iconName: 'upload' }))),
     card('Données d\'exemple',
       h('p.small.muted', 'Vingt vêtements et neuf envies issus du cahier des charges, sans prix ni taille inventés. Ils portent le tag « démo ».'),
       h('div.btn-row',
@@ -143,7 +150,7 @@ export async function settingsView() {
         await wipeAll(); await applyTheme(); toast('Données effacées.'); refresh();
       }, { variant: 'danger', small: true })),
     card('À propos',
-      h('p.small', 'Application personnelle, locale et hors ligne. Lot 1 (MVP) : tableau de bord, dressing, fiches, photos, ports, wishlist simple, sauvegardes.'),
-      h('p.small.muted', 'À venir : créateur de tenues et journal photo (lot 2), assistant et emploi du temps A/B (lot 3), shopping intelligent (lot 4), statistiques avancées et entretien (lot 5).')),
+      h('p.small', 'Application personnelle, locale et hors ligne. Lot 1 : tableau de bord, dressing, fiches, photos, ports, wishlist, sauvegardes. Lot 2 : atelier de tenues (mannequin, flat lay), détourage, journal OOTD, calendrier, export lisible du dressing.'),
+      h('p.small.muted', 'À venir : assistant, météo dans les suggestions et emploi du temps A/B (lot 3), shopping intelligent (lot 4), statistiques avancées et entretien (lot 5).')),
   );
 }

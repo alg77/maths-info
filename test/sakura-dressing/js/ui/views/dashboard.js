@@ -1,8 +1,11 @@
 // Tableau de bord.
 
-import { h, fmtPrice, fmtDayShort, plural, fmtDate } from '../../core/dom.js';
+import { h, append, fmtPrice, fmtDayShort, plural, fmtDate } from '../../core/dom.js';
 import { icon } from '../../core/icons.js';
-import { items as itemRepo, wears as wearRepo, settings } from '../../data/repo.js';
+import { items as itemRepo, wears as wearRepo, settings, looks as lookRepo, outfits as outfitRepo, days as dayRepo } from '../../data/repo.js';
+import { lookCard } from './journal.js';
+import { fillPhoto, iconBtn } from '../components/ui.js';
+import { newOutfitSheet } from './outfits.js';
 import { buildWearIndex, summary, leastWorn, toRediscover, recentPurchases, favorites } from '../../domain/stats.js';
 import { missingFields, todayIso, daysBetween } from '../../domain/item.js';
 import { fetchForecast, WMO } from '../../services/weather.js';
@@ -82,17 +85,32 @@ function welcome() {
       btn('Restaurer une sauvegarde', () => navigate('/reglages'), { iconName: 'upload' })));
 }
 
+function plannedCard(outfit, today, wornToday) {
+  if (!outfit) return null;
+  const ph = h('a.mini-outfit', { href: `#/tenues/${encodeURIComponent(outfit.id)}` });
+  if (outfit.previewPhotoId) fillPhoto(ph, outfit.previewPhotoId);
+  return h('section.card.planned', { style: { marginBottom: '14px' } }, ph,
+    h('div', h('div.small.muted', 'Prévu aujourd\'hui'), h('h3', outfit.name),
+      wornToday ? h('p.small.muted', 'Look du jour enregistré ✓')
+        : btn('Je la porte', () => navigate(`/looks/nouveau?outfit=${encodeURIComponent(outfit.id)}&date=${today}`), { small: true, variant: 'primary', iconName: 'check' })));
+}
+
 export async function dashboardView() {
-  const [all, wears, userName, lastBackup] = await Promise.all([
+  const [all, wears, userName, lastBackup, allLooks, allOutfits, todayDay] = await Promise.all([
     itemRepo.list(), wearRepo.list(), settings.get('userName', ''), settings.get('lastBackupAt'),
+    lookRepo.list(), outfitRepo.list(), dayRepo.get(todayIso()),
   ]);
+  const outfitsById = new Map(allOutfits.map((o) => [o.id, o]));
   const idx = buildWearIndex(all, wears);
   const s = summary(all, idx);
   const toComplete = all.filter((it) => missingFields(it).length >= 4).length;
   const today = todayIso();
 
   const view = h('div.view',
-    pageHead(greeting(userName), fmtDayShort(today)));
+    pageHead(greeting(userName), fmtDayShort(today),
+      iconBtn('calendar', 'Calendrier', () => navigate('/calendrier'), { class: 'mobile-only' }),
+      iconBtn('bag', 'Mes envies', () => navigate('/envies'), { class: 'mobile-only' }),
+      iconBtn('settings', 'Réglages', () => navigate('/reglages'), { class: 'mobile-only' })));
 
   if (!all.length) {
     view.append(welcome(), h('div', { style: { marginTop: '18px' } }, await weatherCard()));
@@ -106,7 +124,7 @@ export async function dashboardView() {
       h('a', { href: '#/reglages' }, 'Sauvegarder maintenant')));
   }
 
-  view.append(
+  append(view, [
     await weatherCard(),
     h('section.section',
       h('div.stat-tiles',
@@ -116,13 +134,18 @@ export async function dashboardView() {
         h('a.tile', { href: '#/dressing?incomplete=1', style: { textDecoration: 'none', color: 'inherit' } }, h('div.v', toComplete), h('div.l', 'fiches à compléter')),
         h('div.tile', h('div.v', s.pricedCount ? fmtPrice(s.totalPaid) : '—'),
           h('div.l', s.pricedCount ? `valeur payée (${plural(s.pricedCount, 'pièce renseignée', 'pièces renseignées')})` : 'valeur : prix à renseigner')))),
+    plannedCard(outfitsById.get(todayDay?.plannedOutfitId), today, allLooks.some((l) => l.date === today)),
     h('div.btn-row',
-      btn('Ajouter un vêtement', () => navigate('/ajouter'), { variant: 'primary', iconName: 'plus' }),
-      btn('Importer des photos', () => navigate('/dressing?import=1'), { iconName: 'images' })),
+      btn('Mon look du jour', () => navigate('/looks/nouveau'), { variant: 'primary', iconName: 'camera' }),
+      btn('Composer une tenue', newOutfitSheet, { iconName: 'shirt' }),
+      btn('Ajouter un vêtement', () => navigate('/ajouter'), { iconName: 'plus' })),
+    allLooks.length ? h('section.section',
+      h('div.section-head', h('h2', 'Derniers looks'), h('a', { href: '#/journal' }, 'Journal')),
+      h('div.scroller', [...allLooks].sort((a, b) => b.date.localeCompare(a.date) || String(b.createdAt).localeCompare(String(a.createdAt))).slice(0, 8).map((l) => lookCard(l, { outfitsById })))) : null,
     section('Peu portés', leastWorn(all, idx), idx, { href: '#/dressing?sort=least-worn', label: 'Tout voir' }),
     section('À redécouvrir', toRediscover(all, idx, { today }), idx, { href: '#/dressing?sort=last-worn', label: 'Tout voir' }),
     section('Achats récents', recentPurchases(all), idx),
     section('Favoris', favorites(all), idx, { href: '#/dressing?favorite=1', label: 'Tout voir' }),
-  );
+  ]);
   return view;
 }

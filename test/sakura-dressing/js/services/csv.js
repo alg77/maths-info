@@ -28,10 +28,14 @@ function cell(v) {
   return /[;"\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
-export function itemsToCsv(items) {
-  const header = CSV_COLUMNS.map(([, h]) => h).join(';');
-  const rows = items.map((it) => CSV_COLUMNS.map(([path]) =>
-    cell(path === 'composition' ? compositionToString(it.composition) : get(it, path))).join(';'));
+/** @param extra colonnes supplémentaires { entête: (item) => valeur } (ex. photos) */
+export function itemsToCsv(items, extra = {}) {
+  const extraCols = Object.entries(extra);
+  const header = [...CSV_COLUMNS.map(([, h]) => h), ...extraCols.map(([h]) => h)].join(';');
+  const rows = items.map((it) => [
+    ...CSV_COLUMNS.map(([path]) => cell(path === 'composition' ? compositionToString(it.composition) : get(it, path))),
+    ...extraCols.map(([, fn]) => cell(fn(it))),
+  ].join(';'));
   return '﻿' + [header, ...rows].join('\r\n') + '\r\n';
 }
 
@@ -61,20 +65,25 @@ export function parseCsv(text) {
 
 const truthy = (s) => /^(oui|true|1|x|yes)$/i.test(String(s).trim());
 
+const KNOWN_EXTRA = new Set(['photos']);
+
+/** @returns {{ items, errors, extras }} extras[i] = colonnes non standard de la ligne de items[i] */
 export function csvToItems(text) {
   const rows = parseCsv(text);
-  if (rows.length < 2) return { items: [], errors: ['Le fichier ne contient aucune ligne de données.'] };
+  if (rows.length < 2) return { items: [], errors: ['Le fichier ne contient aucune ligne de données.'], extras: [] };
   const header = rows[0].map((h) => h.trim().toLowerCase());
   const pathFor = Object.fromEntries(CSV_COLUMNS.map(([path, h]) => [h, path]));
-  const unknown = header.filter((h) => !pathFor[h]);
-  if (!header.includes('nom')) return { items: [], errors: ['Colonne « nom » introuvable.'] };
+  const unknown = header.filter((h) => !pathFor[h] && !KNOWN_EXTRA.has(h));
+  if (!header.includes('nom')) return { items: [], errors: ['Colonne « nom » introuvable.'], extras: [] };
   const items = [];
+  const extras = [];
   const errors = unknown.length ? [`Colonnes ignorées : ${unknown.join(', ')}`] : [];
   rows.slice(1).forEach((r, i) => {
     const raw = { colors: {} };
+    const extra = {};
     header.forEach((h, j) => {
       const path = pathFor[h];
-      if (!path) return;
+      if (!path) { if (KNOWN_EXTRA.has(h)) extra[h] = (r[j] ?? '').trim(); return; }
       const v = (r[j] ?? '').trim();
       if (path.startsWith('colors.')) raw.colors[path.split('.')[1]] = v;
       else if (path === 'favorite' || path === 'wearHistoryComplete') raw[path] = truthy(v);
@@ -82,6 +91,7 @@ export function csvToItems(text) {
     });
     if (!raw.name) { errors.push(`Ligne ${i + 2} ignorée : nom vide.`); return; }
     items.push(normalizeItem(raw));
+    extras.push(extra);
   });
-  return { items, errors };
+  return { items, errors, extras };
 }

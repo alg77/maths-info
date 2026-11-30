@@ -2,7 +2,11 @@
 
 import { h, clear, fmtPrice, fmtDate, plural } from '../../core/dom.js';
 import { icon } from '../../core/icons.js';
-import { items as itemRepo, wears as wearRepo, photos as photoRepo } from '../../data/repo.js';
+import { items as itemRepo, wears as wearRepo, photos as photoRepo, looks as lookRepo, outfits as outfitRepo } from '../../data/repo.js';
+import { openCutoutEditor } from '../components/cutout-editor.js';
+import { lookCard } from './journal.js';
+import { outfitCard } from './outfits.js';
+import { itemIdsOf } from '../../domain/outfit.js';
 import {
   CATEGORY_BY_KEY, STATUSES, SEASON_BY_KEY, CONDITION_BY_KEY, LEVELS, PHOTO_KINDS, COLORS, labelOf,
 } from '../../domain/schema.js';
@@ -14,7 +18,7 @@ import { navigate } from '../../core/router.js';
 
 const KIND_LABEL = Object.fromEntries(PHOTO_KINDS.map((k) => [k.key, k.label]));
 
-async function gallery(item) {
+async function gallery(item, reload) {
   const all = await photoRepo.forOwner(item.id);
   const ordered = item.photoIds.map((id) => all.find((p) => p.id === id)).filter(Boolean);
   const main = h('div.gallery-main');
@@ -25,16 +29,19 @@ async function gallery(item) {
   const show = (p) => {
     current = p;
     clear(main).append(h('img', { src: objectUrl(p.blob || p.thumb), alt: item.name }));
-    caption.textContent = KIND_LABEL[p.kind] || '';
+    caption.textContent = [KIND_LABEL[p.kind], p.cutout ? 'détourée ✓' : ''].filter(Boolean).join(' · ');
+    refreshCut();
     [...thumbs.children].forEach((b) => b.classList.toggle('on', b.dataset.id === p.id));
   };
-  main.addEventListener('click', () => lightbox(objectUrl(current.blob || current.thumb)));
+  main.addEventListener('click', () => lightbox(objectUrl(current.cutout || current.blob || current.thumb)));
+  const cutBtn = btn('', async () => { if (await openCutoutEditor(current.id)) reload(); }, { small: true, iconName: 'scissors' });
+  const refreshCut = () => { cutBtn.lastChild.textContent = current.cutout ? 'Modifier le détourage' : 'Détourer pour le mannequin'; };
   if (ordered.length > 1) {
     thumbs.append(...ordered.map((p) => h('button', { type: 'button', dataset: { id: p.id }, 'aria-label': KIND_LABEL[p.kind] || 'Photo', onclick: () => show(p) },
       h('img', { src: objectUrl(p.thumb || p.blob), alt: '' }))));
   }
   show(current);
-  return h('div', main, caption, thumbs);
+  return h('div', main, h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' } }, caption, cutBtn), thumbs);
 }
 
 function levelStars(n) {
@@ -102,6 +109,10 @@ export async function itemDetailView({ id }) {
   const item = await itemRepo.get(id);
   if (!item) return h('div.view.empty', h('h2', 'Vêtement introuvable'), h('a', { href: '#/dressing' }, 'Retour au dressing'));
   const wears = (await wearRepo.forItem(id)).sort((a, b) => b.date.localeCompare(a.date));
+  const [itemLooks, allOutfits] = await Promise.all([lookRepo.list(), outfitRepo.list()]);
+  const looksWith = itemLooks.filter((l) => l.itemIds.includes(id)).sort((a, b) => b.date.localeCompare(a.date));
+  const outfitsWith = allOutfits.filter((o) => itemIdsOf(o).includes(id));
+  const outfitsById = new Map(allOutfits.map((o) => [o.id, o]));
   const st = wearStats(item, wears);
   const missing = missingFields(item);
   const reload = () => itemDetailView({ id }).then((v) => document.querySelector('.view')?.replaceWith(v));
@@ -129,9 +140,11 @@ export async function itemDetailView({ id }) {
 
   const wearList = h('ul.list', wears.slice(0, 30).map((w) => h('li',
     h('span', fmtDate(w.date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })),
-    iconBtn('trash', 'Supprimer ce port', async () => {
-      if (await confirmDialog('Supprimer ce port ?', fmtDate(w.date), { ok: 'Supprimer', danger: true })) { await wearRepo.remove(w.id); reload(); }
-    }))));
+    w.source === 'look' && w.lookId
+      ? h('a.small', { href: `#/looks/${encodeURIComponent(w.lookId)}` }, 'via un look')
+      : iconBtn('trash', 'Supprimer ce port', async () => {
+        if (await confirmDialog('Supprimer ce port ?', fmtDate(w.date), { ok: 'Supprimer', danger: true })) { await wearRepo.remove(w.id); reload(); }
+      }))));
 
   return h('div.view',
     h('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' } },
@@ -140,7 +153,7 @@ export async function itemDetailView({ id }) {
       favBtn,
       iconBtn('edit', 'Modifier', () => navigate(`/vetement/${encodeURIComponent(id)}/modifier`))),
     h('div.detail',
-      await gallery(item),
+      await gallery(item, reload),
       h('div',
         h('div.btn-row', { style: { marginBottom: '14px' } },
           btn("Porté aujourd'hui", () => addWear(todayIso()), { variant: 'primary', iconName: 'check' }),
@@ -151,7 +164,15 @@ export async function itemDetailView({ id }) {
           h('div.tile', h('div.v', { style: { fontSize: '1.15rem' } }, st.lastWorn ? fmtDate(st.lastWorn, { day: 'numeric', month: 'short' }) : '—'), h('div.l', 'dernier port')),
           h('div.tile', h('div.v', { style: { fontSize: '1.15rem' } }, cpw), h('div.l', st.costPerWear !== null ? 'coût par port' : `coût par port : ${st.cpwReason}`))),
         missing.length ? h('p.small.muted', `À compléter : ${missing.join(', ')}. `, h('a', { href: `#/vetement/${encodeURIComponent(id)}/modifier` }, 'Compléter')) : null,
+        h('div.btn-row', { style: { marginBottom: '14px' } },
+          btn('Créer une tenue avec cette pièce', () => navigate(`/tenues/nouvelle?item=${encodeURIComponent(id)}`), { iconName: 'shirt', small: true })),
         h('section.card', kvRows(item)),
+        looksWith.length ? h('section.section',
+          h('div.section-head', h('h3', `Vue dans ${plural(looksWith.length, 'look')}`), h('a', { href: `#/journal?item=${encodeURIComponent(id)}` }, 'Tout voir')),
+          h('div.scroller', looksWith.slice(0, 12).map((l) => lookCard(l, { outfitsById })))) : null,
+        outfitsWith.length ? h('section.section',
+          h('div.section-head', h('h3', `Dans ${plural(outfitsWith.length, 'tenue')}`)),
+          h('div.scroller', outfitsWith.slice(0, 12).map((o) => outfitCard(o, new Map([[item.id, item]]))))) : null,
         h('section.section',
           h('div.section-head', h('h3', 'Historique de port'), h('span.small.muted', st.logged ? plural(st.logged, 'jour enregistré', 'jours enregistrés') : '')),
           wears.length ? wearList : h('p.muted.small', 'Aucun port enregistré dans l\'application.')),
