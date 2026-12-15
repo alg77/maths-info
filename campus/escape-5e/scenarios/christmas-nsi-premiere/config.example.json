@@ -1,0 +1,12 @@
+{
+  "scenario": "christmas-nsi-premiere",
+  "scenarioVersion": "0.1.0-exemple",
+  "seed": "1NSI-noel",
+  "profile": "standard",
+  "missions": { "P1": { "enabled": true, "mandatory": true } },
+  "subskills": {},
+  "timer": { "enabled": true, "minutes": 40, "showOnClock": true },
+  "hints": { "enabled": true, "maxLevel": 4 },
+  "cooldown": { "afterWrong": 3, "seconds": 5 },
+  "attractions": { "enabled": true, "skating": true, "train": true, "wheel": true }
+}
