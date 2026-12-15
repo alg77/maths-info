@@ -1,0 +1,25 @@
+{
+  "browser": "158.0.8127.0",
+  "village": {
+    "frames": 307,
+    "elapsed_ms": 12524,
+    "fps": 24.52,
+    "ms": 40.8,
+    "p95_ms": 48.1,
+    "calls": 138,
+    "triangles": 90096,
+    "geometries": 21,
+    "textures": 0,
+    "cpu_submit_ms": 0.87,
+    "width": 1065,
+    "height": 599
+  },
+  "carte": {
+    "frames": 0,
+    "elapsed_ms": 5505
+  },
+  "menu": {
+    "frames": 0,
+    "elapsed_ms": 5509
+  }
+}

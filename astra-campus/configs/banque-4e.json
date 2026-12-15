@@ -1,0 +1,256 @@
+{
+  "level": "4e",
+  "title": "Le mystère de la machine à cadeaux",
+  "active": [
+    "N1",
+    "G1",
+    "N2",
+    "G2",
+    "D1",
+    "G3"
+  ],
+  "story": [
+    "Le thermostat passe sous le seuil.",
+    "Le givre bloque la machine.",
+    "Le convoyeur s’arrête."
+  ],
+  "intro": "Le convoyeur est gelé ! Répare la machine à cadeaux et reconstitue la panne.",
+  "bank": {
+    "N1": [
+      {
+        "title": "Le thermostat",
+        "q": "Le réservoir est à −8 °C. La température monte de 13 °C puis baisse de 9 °C. De combien faut-il la faire varier ensuite pour atteindre −11 °C ?",
+        "type": "values",
+        "labels": [
+          "Après la hausse",
+          "Après la baisse",
+          "Variation signée"
+        ],
+        "answer": [
+          5,
+          -4,
+          -7
+        ],
+        "hint": "Calcule la température après chaque changement.",
+        "why": "−8 + 13 = 5, puis 5 − 9 = −4. La dernière variation vaut −11 − (−4) = −7.",
+        "flex": true,
+        "id": "N1-0"
+      }
+    ],
+    "G1": [
+      {
+        "title": "Les deux ailes",
+        "q": "AB = EF = 5 cm, AC = ED = 7 cm et les angles BAC et FED mesurent 60°. BC = 6 cm sur le gabarit (valeur arrondie au cm). L’angle ABC mesure environ 76°. Donne les homologues de A et B, puis FD et l’angle EFD avec les mêmes arrondis. Justifie l’égalité des triangles.",
+        "type": "values",
+        "labels": [
+          "Homologue de A",
+          "Homologue de B",
+          "FD (cm)",
+          "EFD (°)"
+        ],
+        "answer": [
+          "E",
+          "F",
+          6,
+          76
+        ],
+        "hint": "Repère l’angle entre les deux longueurs connues.",
+        "why": "Deux côtés et leur angle compris sont égaux. A correspond à E, B à F et C à D. Les éléments homologues ont même mesure.",
+        "diagram": "wings",
+        "flex": true,
+        "id": "G1-0"
+      }
+    ],
+    "N2": [
+      {
+        "title": "Les trois moteurs",
+        "q": "Calcule les codes dans l’ordre. Le deuxième moteur divise le résultat du premier par −6. Le troisième multiplie ce quotient par −4.",
+        "type": "values",
+        "labels": [
+          "(−8) × (+9)",
+          "Quotient",
+          "Dernier code"
+        ],
+        "answer": [
+          -72,
+          12,
+          -48
+        ],
+        "hint": "Commence par le signe de chaque résultat.",
+        "why": "Un seul facteur négatif donne un produit négatif. Le quotient de deux nombres négatifs est positif.",
+        "flex": true,
+        "id": "N2-0"
+      }
+    ],
+    "G2": [
+      {
+        "title": "Les fanions",
+        "q": "ABC et RST sont semblables, dans cet ordre. AB = 4 cm, BC = 5 cm et AC = 6 cm. RS mesure 6 cm. Quel côté correspond à BC ? Donne le coefficient du petit au grand, puis les deux longueurs manquantes. Justifie.",
+        "type": "values",
+        "labels": [
+          "Côté",
+          "Coefficient",
+          "ST (cm)",
+          "RT (cm)"
+        ],
+        "answer": [
+          "ST",
+          1.5,
+          7.5,
+          9
+        ],
+        "hint": "Compare les longueurs homologues RS et AB.",
+        "why": "RS / AB = 6 / 4 = 1,5. Les côtés homologues sont proportionnels. ST = 5 × 1,5 et RT = 6 × 1,5.",
+        "diagram": "scale",
+        "flex": true,
+        "id": "G2-0"
+      }
+    ],
+    "N3": [
+      {
+        "title": "L’équerre",
+        "q": "Un support a des côtés de 7, 24 et 25 cm. Compare le carré du grand côté à la somme des deux autres carrés. Est-il rectangle ? Justifie.",
+        "type": "values",
+        "labels": [
+          "Carré",
+          "Somme",
+          "Oui ou non"
+        ],
+        "answer": [
+          625,
+          625,
+          "oui"
+        ],
+        "hint": "Commence par le plus long côté.",
+        "why": "25² = 625 et 7² + 24² = 49 + 576 = 625. La réciproque du théorème de Pythagore s’applique.",
+        "flex": true,
+        "id": "N3-0"
+      }
+    ],
+    "D1": [
+      {
+        "title": "Sachets d’épices",
+        "q": "Pour 8 sachets, il faut 120 g de mélange. On prépare 22 sachets identiques. La cannelle représente 30 % du mélange. Calcule les deux masses.",
+        "type": "values",
+        "labels": [
+          "Mélange (g)",
+          "Cannelle (g)"
+        ],
+        "answer": [
+          330,
+          99
+        ],
+        "hint": "Cherche la masse d’un sachet.",
+        "why": "120 ÷ 8 = 15 et 22 × 15 = 330. On prend 30 % de 330, soit 99 g.",
+        "flex": true,
+        "id": "D1-0"
+      }
+    ],
+    "G3": [
+      {
+        "title": "La rampe",
+        "q": "ABC est rectangle en B. AB = 1,2 m et BC = 1,6 m. Identifie l’hypoténuse et calcule le carré de sa longueur puis sa longueur. Rédige le raisonnement.",
+        "type": "values",
+        "labels": [
+          "Hypoténuse",
+          "Carré (m²)",
+          "Longueur (m)"
+        ],
+        "answer": [
+          "AC",
+          4,
+          2
+        ],
+        "hint": "L’hypoténuse est le côté opposé à l’angle droit.",
+        "why": "D’après le théorème de Pythagore, AC² = 1,2² + 1,6² = 4. AC = √4 = 2 m.",
+        "diagram": "ramp",
+        "flex": true,
+        "id": "G3-0"
+      },
+      {
+        "title": "La poutre",
+        "q": "Un cadre rectangulaire a une diagonale de 13 dm et une largeur de 5 dm. Quelle longueur de poutre faut-il pour le grand côté ?",
+        "type": "values",
+        "labels": [
+          "Carré (dm²)",
+          "Longueur (dm)"
+        ],
+        "answer": [
+          144,
+          12
+        ],
+        "hint": "La diagonale est l’hypoténuse.",
+        "why": "La diagonale partage le cadre en triangles rectangles. L² = 13² − 5² = 144 et L = 12 dm.",
+        "flex": true,
+        "id": "G3-1"
+      }
+    ]
+  },
+  "rooms": {
+    "N1": [
+      "Chambre froide",
+      "Additions et soustractions",
+      "18 h 00 · Le thermostat passe sous le seuil."
+    ],
+    "G1": [
+      "Décorations",
+      "Triangles égaux",
+      "18 h 03 · Le givre bloque la machine."
+    ],
+    "N2": [
+      "Réglage des moteurs",
+      "Produits et quotients de relatifs",
+      "18 h 05 · Le convoyeur s’arrête."
+    ],
+    "G2": [
+      "Fab Lab des étoiles",
+      "Triangles semblables",
+      "18 h 00 · Le thermostat passe sous le seuil."
+    ],
+    "N3": [
+      "Contrôle des angles",
+      "Réciproque de Pythagore",
+      "18 h 03 · Le givre bloque la machine."
+    ],
+    "D1": [
+      "Atelier des biscuits",
+      "Proportions et pourcentages",
+      "18 h 05 · Le convoyeur s’arrête."
+    ],
+    "G3": [
+      "Charpente",
+      "Pythagore et racines carrées",
+      "18 h 00 · Le thermostat passe sous le seuil."
+    ]
+  },
+  "gems": {
+    "N1": [
+      "−8 + 3",
+      -5
+    ],
+    "G1": [
+      "12 ÷ 4",
+      3
+    ],
+    "N2": [
+      "(−2) × (−4)",
+      8
+    ],
+    "G2": [
+      "6 ÷ 4",
+      1.5
+    ],
+    "N3": [
+      "−3 × 3",
+      -9
+    ],
+    "D1": [
+      "30 % de 40",
+      12
+    ],
+    "G3": [
+      "√25",
+      5
+    ]
+  }
+}

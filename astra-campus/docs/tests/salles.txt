@@ -1,0 +1,104 @@
+{
+  "roundTrips": 41,
+  "previews": 32,
+  "snapshots": [
+    {
+      "frames": 38,
+      "geometries": 24,
+      "textures": 0,
+      "raf": 1,
+      "listeners": 17
+    },
+    {
+      "frames": 129,
+      "geometries": 24,
+      "textures": 0,
+      "raf": 1,
+      "listeners": 17
+    },
+    {
+      "frames": 229,
+      "geometries": 24,
+      "textures": 0,
+      "raf": 1,
+      "listeners": 17
+    },
+    {
+      "frames": 300,
+      "geometries": 26,
+      "textures": 0,
+      "raf": 1,
+      "listeners": 17
+    },
+    {
+      "frames": 373,
+      "geometries": 26,
+      "textures": 0,
+      "raf": 1,
+      "listeners": 17
+    },
+    {
+      "frames": 443,
+      "geometries": 26,
+      "textures": 0,
+      "raf": 1,
+      "listeners": 17
+    }
+  ],
+  "errors": [],
+  "diagnostic": {
+    "timestamp": "2026-12-15T23:03:56.973Z",
+    "scene": "D1",
+    "paused": true,
+    "suspended": [
+      "D1"
+    ],
+    "mode": "Automatique",
+    "quality": "Scolaire",
+    "fps": 0,
+    "avgFPS": 27,
+    "meanMs": 37.04,
+    "cpuRenderMs": 0.7,
+    "gpuMs": null,
+    "estimatedRGBA8Bytes": 1673280,
+    "devicePixelRatio": 1,
+    "frames": 652,
+    "drawCalls": 93,
+    "triangles": 41458,
+    "geometries": 26,
+    "textures": 0,
+    "resolution": [
+      747,
+      560
+    ],
+    "pixelRatio": 0.73,
+    "objectsAtLoad": 160,
+    "materialsAtLoad": 4,
+    "activeNPC": 0,
+    "animationGroups": 0,
+    "loadMs": {
+      "Village": 92.3,
+      "D1": 2,
+      "N1": 2.1,
+      "G1": 2.2,
+      "N2": 2.2,
+      "G2": 4,
+      "N3": 2.1,
+      "G3": 1.9,
+      "F": 2.2
+    },
+    "longTasks": 79,
+    "webglErrors": [],
+    "recentFPS": [
+      30,
+      15,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30,
+      30
+    ]
+  }
+}

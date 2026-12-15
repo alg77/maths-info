@@ -1,0 +1,53 @@
+{
+  "level": "5e",
+  "seed": "SAKURA",
+  "profile": "Complet",
+  "recreation": "Après les missions",
+  "locked": false,
+  "graphics": "Automatique",
+  "fixedQuality": false,
+  "density": "Normale",
+  "workers": 4,
+  "diagnostic": false,
+  "teamSize": 0,
+  "rotate": true,
+  "mini": true,
+  "miniRooms": [
+    "N1",
+    "G1",
+    "N2",
+    "G2",
+    "N3",
+    "D1",
+    "G3",
+    "F"
+  ],
+  "printBonus": [],
+  "writing": "Essentielle",
+  "theme": "SakuraMaths",
+  "mono": false,
+  "active": [
+    "N1",
+    "G1",
+    "N2",
+    "G2",
+    "N3",
+    "D1",
+    "G3"
+  ],
+  "timer": true,
+  "hints": 4,
+  "delay": 5,
+  "tri": [
+    0,
+    4
+  ],
+  "midtool": false,
+  "reduced": false,
+  "bonus": true,
+  "attractions": true,
+  "counts": {},
+  "difficulty": "Progressive",
+  "circuits": 0,
+  "recipes": 0
+}

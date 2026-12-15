@@ -1,0 +1,1380 @@
+{
+  "id": "christmas-5e",
+  "version": "noel-5e.4",
+  "title": "Le mystère de l’étoile brisée",
+  "level": "5e",
+  "subject": "Mathématiques",
+  "theme": "christmas",
+  "profiles": {
+    "Collège": 40,
+    "Express": 23,
+    "Standard": 40,
+    "Complet": 55,
+    "Libre": 0
+  },
+  "config": {
+    "level": "5e",
+    "seed": "SAKURA",
+    "profile": "Collège",
+    "recreation": "Après les missions",
+    "locked": false,
+    "graphics": "Automatique",
+    "fixedQuality": false,
+    "density": "Normale",
+    "workers": 4,
+    "diagnostic": false,
+    "teamSize": 0,
+    "rotate": true,
+    "mini": true,
+    "miniRooms": [
+      "N1",
+      "G1",
+      "N2",
+      "G2",
+      "N3",
+      "D1",
+      "G3",
+      "F"
+    ],
+    "printBonus": [],
+    "writing": "Essentielle",
+    "theme": "SakuraMaths",
+    "mono": false,
+    "active": [
+      "N1",
+      "G1",
+      "N2",
+      "G2",
+      "N3",
+      "D1",
+      "G3"
+    ],
+    "timer": true,
+    "hints": 4,
+    "delay": 5,
+    "tri": [
+      0,
+      4
+    ],
+    "midtool": false,
+    "reduced": false,
+    "bonus": true,
+    "attractions": true,
+    "counts": {},
+    "difficulty": "Progressive",
+    "circuits": 0,
+    "recipes": 0
+  },
+  "map": {
+    "N1": [
+      "Fabrique de jouets",
+      "Boulon",
+      -10,
+      -5,
+      "#c64749",
+      "Un engrenage violet porte une étoile dorée.",
+      "Calculs et priorités"
+    ],
+    "G1": [
+      "Palais des glaces",
+      "Cristaline",
+      0,
+      -12,
+      "#488dc7",
+      "J’ai vu une petite empreinte violette juste avant l’explosion.",
+      "Symétries"
+    ],
+    "N2": [
+      "Laboratoire",
+      "Pistache",
+      10,
+      -6,
+      "#9364bc",
+      "Mon journal confirme que mon amplificateur tournait déjà. La fiole vide porte une étoile dorée !",
+      "Calcul littéral"
+    ],
+    "G2": [
+      "Emballages",
+      "Ruban",
+      12,
+      5,
+      "#df7936",
+      "Du papier violet couvert de poussière magique enveloppait la fiole.",
+      "Solides et patrons"
+    ],
+    "N3": [
+      "Chocolaterie",
+      "Praline",
+      -12,
+      6,
+      "#d45388",
+      "Une petite créature a dessiné l’étoile et une fiole sur sa commande.",
+      "Fractions"
+    ],
+    "D1": [
+      "Cuisine",
+      "Biscotte",
+      -6,
+      15,
+      "#338561",
+      "Étincelle voulait offrir de l’énergie à l’étoile pour aider les lutins.",
+      "Proportionnalité"
+    ],
+    "G3": [
+      "Étable",
+      "Noisette",
+      6,
+      15,
+      "#bc9132",
+      "Le cristal doré révèle les traces d’Étincelle au pied du traîneau.",
+      "Triangles"
+    ],
+    "F": [
+      "Hangar",
+      "Père Noël",
+      17,
+      -16,
+      "#2e7166"
+    ],
+    "T": [
+      "Hall de l’Étoile",
+      "Cannelle",
+      -3,
+      2,
+      "#b73748"
+    ],
+    "A": [
+      "Arcade des neiges",
+      "Pixel",
+      -28,
+      -26,
+      "#7043a0",
+      "Choisis une borne. Chaque jeu possède ses propres commandes.",
+      "Bornes"
+    ],
+    "L": [
+      "Fab Lab",
+      "Filament",
+      27,
+      -28,
+      "#328684",
+      "Les bobines sont prêtes. Chaque mission restaurée autorise la fabrication.",
+      "Impression 3D"
+    ],
+    "Q": [
+      "Maison des énigmes",
+      "Boussole",
+      30,
+      3,
+      "#477cb5",
+      "Une solution peut se trouver sans calculatrice. Essaie les défis !",
+      "Logique"
+    ],
+    "V": [
+      "Vestiaire",
+      "Velours",
+      -29,
+      4,
+      "#be4778",
+      "Retrouve les récompenses gagnées auprès des lutins.",
+      "Collection"
+    ],
+    "M": [
+      "Marché de Noël",
+      "Sucre d’orge",
+      -26,
+      27,
+      "#bc5442",
+      "Les commerçants ont besoin de ton aide pour organiser leurs tournées.",
+      "Livraisons"
+    ],
+    "B": [
+      "Arène de givre",
+      "Opaline",
+      26,
+      26,
+      "#6070c4",
+      "Choisis tes cristaux pour le tournoi des gardiens polaires.",
+      "Tournoi"
+    ],
+    "P": [
+      "Centre logistique",
+      "Triage",
+      0,
+      30,
+      "#357880",
+      "Empile les cadeaux sur trois supports sans les écraser.",
+      "Hanoï"
+    ]
+  },
+  "characters": [
+    "Boulon",
+    "Cristaline",
+    "Pistache",
+    "Ruban",
+    "Praline",
+    "Biscotte",
+    "Noisette",
+    "Père Noël",
+    "Cannelle",
+    "Pixel",
+    "Filament",
+    "Boussole",
+    "Velours",
+    "Sucre d’orge",
+    "Opaline",
+    "Triage",
+    "Étincelle"
+  ],
+  "dialogues": {
+    "N1": [
+      "Les automates font la grève. Même le canard à roulettes !",
+      "Sur la chaîne, chaque roue entraîne la suivante. Note chaque résultat.",
+      "Un écrou gravé d’une étoile… étrange.",
+      "La chaîne tourne enfin. Le canard s’est échappé."
+    ],
+    "G1": [
+      "Les vitraux ont perdu leur reflet. Moi aussi, mais je reste splendide.",
+      "Sur le plan du palais, chaque carreau représente un bloc de glace.",
+      "Une trace violette s’arrête devant le miroir.",
+      "Les vitraux brillent. La glace a gardé une empreinte."
+    ],
+    "N2": [
+      "J’ai voulu économiser de la magie. Le résultat est… spectaculaire.",
+      "Chaque module de la guirlande répète le même motif.",
+      "La page de 18 h manque dans le journal.",
+      "La machine refonctionne. Regarde ce que j’ai retrouvé dans mon journal."
+    ],
+    "G2": [
+      "Mes colis arrivent tout plats. Les rennes appellent ça des crêpes.",
+      "Un patron bien découpé referme la boîte sans trou ni chevauchement.",
+      "Un bout de papier violet colle à mes ciseaux.",
+      "Les cadeaux sont emballés. Ton dernier colis brille un peu trop."
+    ],
+    "N3": [
+      "La pompe confond les doses. Hier, on a eu du chocolat à l’air.",
+      "Les tablettes ont toutes la même taille avant découpe.",
+      "Une commande porte une petite étoile dessinée à la main.",
+      "Le chocolat coule de nouveau. Une commande m’intrigue."
+    ],
+    "D1": [
+      "J’ai les moules et la commande. Où ai-je rangé mon grimoire ?",
+      "La balance se règle en grammes. Regarde le nombre de biscuits demandé.",
+      "Des miettes violettes ? Quelle drôle de recette.",
+      "Les biscuits sortent du four. J’ai trouvé un mot sous la plaque."
+    ],
+    "G3": [
+      "Les rennes ont grignoté mon plan. On reconstruit ensemble ?",
+      "Les poutres doivent se rejoindre aux trois sommets.",
+      "Un cristal doré brille dans la paille.",
+      "La charpente est réparée. Les rennes t’offrent un cristal doré."
+    ]
+  },
+  "types": [
+    "values",
+    "steps",
+    "tiles",
+    "grid",
+    "lab"
+  ],
+  "objects": [
+    "Engrenage doré",
+    "Clé mécanique",
+    "Générateur assemblé",
+    "Grelot"
+  ],
+  "discoveries": {
+    "X1": [
+      "Grotte des cristaux",
+      -17,
+      -12,
+      "La glace chante quand tu t’approches. Un coffre brille entre deux stalagmites.",
+      "Couronne"
+    ],
+    "X2": [
+      "Sentier enchanté",
+      0,
+      15,
+      "Un chemin sous la neige rejoint la place. Des grelots pendent aux branches.",
+      "Écharpe"
+    ],
+    "X3": [
+      "Laboratoire secret",
+      16,
+      -2,
+      "Le carnet secret porte une annotation de Pistache. « Surtout, ne pas ajouter de magie quand le voyant est allumé ! »",
+      "Lunettes"
+    ],
+    "X4": [
+      "Jardin des bonshommes",
+      -17,
+      14,
+      "« Il fait un froid de canard », se réjouit le plus grand des bonshommes.",
+      "Bonnet"
+    ]
+  },
+  "rides": {
+    "R1": [
+      "Patinoire",
+      -6,
+      -14
+    ],
+    "R2": [
+      "Gare Nord",
+      0,
+      -36
+    ],
+    "W": [
+      "Gare du Marché",
+      -36,
+      0
+    ],
+    "S": [
+      "Gare des cadeaux",
+      0,
+      36
+    ],
+    "E": [
+      "Gare des énigmes",
+      36,
+      0
+    ],
+    "R3": [
+      "Grande roue",
+      16,
+      12
+    ]
+  },
+  "bonus": {
+    "X1": {
+      "title": "Les facettes du cristal",
+      "q": "Un cristal en forme de cube a perdu ses étiquettes. Retrouve les trois nombres.",
+      "labels": [
+        "Faces",
+        "Sommets",
+        "Arêtes"
+      ],
+      "answer": [
+        6,
+        8,
+        12
+      ],
+      "shape": "cube",
+      "hint": "Deux carrés superposés, reliés par quatre arêtes.",
+      "type": "values"
+    },
+    "X2": {
+      "title": "Le papillon des neiges",
+      "q": "Place A′, B′ et C′ par symétrie par rapport à la diagonale rouge.",
+      "type": "grid",
+      "axis": "diag",
+      "v": [
+        [
+          2,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          5
+        ]
+      ],
+      "answer": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "hint": "Compte les carreaux à l’horizontale puis à la verticale depuis le coin supérieur gauche. Inverse les deux nombres."
+    },
+    "X3": {
+      "title": "Le verrou de Pistache",
+      "q": "Un carré de 81 petites lampes éclaire la porte. Combien de lampes par côté ?",
+      "labels": [
+        "Lampes par côté"
+      ],
+      "answer": [
+        9
+      ],
+      "type": "values",
+      "hint": "Quel entier multiplié par lui-même donne 81 ?"
+    },
+    "X4": {
+      "title": "Le ruban de Givrou",
+      "q": "Givrou veut border une carte rectangulaire de 8 cm sur 5 cm. Quelle longueur de ruban faut-il, sans superposition ?",
+      "labels": [
+        "Longueur en cm"
+      ],
+      "answer": [
+        26
+      ],
+      "type": "values",
+      "hint": "Additionne les longueurs des quatre côtés."
+    },
+    "IceA": {
+      "title": "Pas de deux",
+      "q": "Reproduis les trois pas A, B, C par symétrie d’axe rouge. Place A′, B′ et C′.",
+      "axis": "x",
+      "type": "grid",
+      "v": [
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          2,
+          8
+        ]
+      ],
+      "answer": [
+        [
+          9,
+          2
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "hint": "Conserve la ligne et compte les carreaux de part et d’autre de l’axe."
+    },
+    "IceB": {
+      "title": "Pirouette",
+      "q": "Place A′, B′ et C′ pour reproduire les pas par un demi-tour de centre O.",
+      "axis": "O",
+      "type": "grid",
+      "v": [
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "answer": [
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "hint": "O est le milieu du segment qui relie chaque pas à son image."
+    },
+    "Caval": {
+      "title": "Le cube invisible",
+      "type": "tiles",
+      "q": "Perspective cavalière. Les trois arêtes manquantes arrivent au sommet caché H. Choisis leur tracé.",
+      "tiles": [
+        "Traits pleins",
+        "Pointillés"
+      ],
+      "answer": [
+        "Pointillés"
+      ],
+      "hint": "On distingue les arêtes visibles des arêtes cachées.",
+      "caval": true
+    },
+    "Medal": {
+      "title": "Médaillon",
+      "q": "O est à l’intérieur du triangle. Place les images A′, B′ et C′ par symétrie de centre O, puis trace les trois côtés.",
+      "axis": "O",
+      "type": "grid",
+      "v": [
+        [
+          1,
+          2
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          4,
+          9
+        ]
+      ],
+      "answer": [
+        [
+          9,
+          8
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          6,
+          1
+        ]
+      ],
+      "lines": true,
+      "hint": "Pour chaque sommet, prolonge le trajet jusqu’à O de la même distance."
+    }
+  },
+  "missions": [
+    {
+      "id": "N1",
+      "chapter": "Calculs et priorités",
+      "npc": "Boulon",
+      "scene": "N1",
+      "required": true,
+      "requires": [],
+      "reward": "Cristal N1",
+      "clue": "Un engrenage violet porte une étoile dorée.",
+      "states": [
+        "en panne",
+        "en cours",
+        "restauré"
+      ],
+      "tasks": [
+        {
+          "type": "steps",
+          "title": "Engrenages",
+          "q": "25 − 3 × 5",
+          "answer": [
+            15,
+            10
+          ],
+          "hint": "La multiplication passe avant la soustraction.",
+          "ops": [
+            [
+              "−",
+              "×"
+            ],
+            [
+              "−"
+            ]
+          ],
+          "order": [
+            1,
+            0
+          ],
+          "id": "N1-0",
+          "required": true,
+          "minutes": 1.5,
+          "forms": [
+            "25 − 3 × 5",
+            "25 − 15"
+          ],
+          "difficulty": "Progressive",
+          "trace": "Engrenages",
+          "validator": "steps",
+          "correction": "25 − 3 × 5 = 25 − 15 = 10"
+        },
+        {
+          "type": "tiles",
+          "title": "Manuel • premier chiffre",
+          "q": "Traduis le texte du fragment I, dans son ordre, puis calcule.",
+          "answer": [
+            "3",
+            "+",
+            "2",
+            "×",
+            "2"
+          ],
+          "hint": "Le produit doit être effectué avant la somme.",
+          "tiles": [
+            ")",
+            "2",
+            "3",
+            "+",
+            "2",
+            "(",
+            "×"
+          ],
+          "result": 7,
+          "doc": [
+            "Fragment I",
+            "La somme de 3 et du produit de 2 par 2."
+          ],
+          "id": "N1-1",
+          "required": true,
+          "minutes": 1,
+          "difficulty": "Progressive",
+          "trace": "Manuel • premier chiffre",
+          "validator": "tiles",
+          "correction": "3  +  2  ×  2 = 7"
+        },
+        {
+          "type": "values",
+          "title": "Coffre à outils",
+          "q": "Le résultat du fragment I donne le code.",
+          "answer": [
+            7
+          ],
+          "hint": "Recopie le chiffre du premier fragment.",
+          "labels": [
+            "Code"
+          ],
+          "why": "Un seul chiffre.",
+          "reward": "Clé mécanique",
+          "id": "N1-2",
+          "required": true,
+          "minutes": 1,
+          "difficulty": "Progressive",
+          "trace": [
+            "Code"
+          ],
+          "validator": "values",
+          "correction": "Un seul chiffre. 7"
+        },
+        {
+          "type": "tiles",
+          "title": "Générateur",
+          "q": "38 × 102 • Assemble le développement en commençant par 38 × 100, puis calcule.",
+          "answer": [
+            "38 × 100",
+            "+",
+            "38 × 2"
+          ],
+          "hint": "Décompose 102 en 100 + 2. Distribue le facteur sur les deux termes.",
+          "tiles": [
+            "38 × 10",
+            "38 × 2",
+            "+",
+            "38 × 100",
+            "−"
+          ],
+          "result": 3876,
+          "combine": true,
+          "id": "N1-3",
+          "required": true,
+          "minutes": 1,
+          "why": "3800 + 76 = 3876.",
+          "difficulty": "Progressive",
+          "trace": "Générateur",
+          "validator": "tiles",
+          "correction": "38 × 100 + 38 × 2 = 3800 + 76 = 3876."
+        }
+      ]
+    },
+    {
+      "id": "G1",
+      "chapter": "Symétries",
+      "npc": "Cristaline",
+      "scene": "G1",
+      "required": true,
+      "requires": [],
+      "reward": "Cristal G1",
+      "clue": "J’ai vu une petite empreinte violette juste avant l’explosion.",
+      "states": [
+        "en panne",
+        "en cours",
+        "restauré"
+      ],
+      "tasks": [
+        {
+          "type": "tiles",
+          "title": "Miroir ou portail ?",
+          "q": "Quelle transformation envoie ABC sur A′B′C′, selon l’axe en pointillés ou le centre O ?",
+          "answer": [
+            "Centrale"
+          ],
+          "hint": "Un demi-tour utilise un point. Un pliage utilise une droite.",
+          "tiles": [
+            "Axiale",
+            "Centrale"
+          ],
+          "figure": true,
+          "v": [
+            [
+              1,
+              2
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "axis": "O",
+          "ghost": [
+            [
+              9,
+              8
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              8,
+              6
+            ]
+          ],
+          "id": "G1-0",
+          "required": true,
+          "minutes": 1,
+          "difficulty": "Progressive",
+          "trace": "Miroir ou portail ?",
+          "validator": "tiles",
+          "correction": "Centrale"
+        },
+        {
+          "type": "grid",
+          "title": "Vitrail • reflet",
+          "q": "Place les images des points dans l’ordre A′, B′, C′ par rapport à l’axe en pointillés.",
+          "answer": [
+            [
+              2,
+              8
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          "hint": "Compte les carreaux. Garde la même distance perpendiculaire de chaque côté de l’axe.",
+          "v": [
+            [
+              2,
+              2
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          "axis": "y",
+          "lines": false,
+          "id": "G1-1",
+          "required": true,
+          "minutes": 2,
+          "difficulty": "Progressive",
+          "trace": "Vitrail • reflet",
+          "validator": "grid",
+          "correction": "A′ (2 , 8) • B′ (5 , 6) • C′ (8 , 9) depuis le coin supérieur gauche, vers la droite puis vers le bas."
+        },
+        {
+          "type": "grid",
+          "title": "Sceau magique",
+          "q": "Place les images des points dans l’ordre A′, B′, C′ par demi-tour autour de O. Relie-les ensuite par trois segments.",
+          "answer": [
+            [
+              9,
+              8
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              8,
+              6
+            ]
+          ],
+          "hint": "Compte les carreaux. O est le milieu entre un sommet et son image.",
+          "v": [
+            [
+              1,
+              2
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "axis": "O",
+          "lines": true,
+          "id": "G1-2",
+          "required": true,
+          "minutes": 2,
+          "difficulty": "Progressive",
+          "trace": "Sceau magique",
+          "validator": "grid",
+          "correction": "A′ (9 , 8) • B′ (6 , 9) • C′ (8 , 6) depuis le coin supérieur gauche, vers la droite puis vers le bas."
+        }
+      ]
+    },
+    {
+      "id": "N2",
+      "chapter": "Calcul littéral",
+      "npc": "Pistache",
+      "scene": "N2",
+      "required": true,
+      "requires": [],
+      "reward": "Cristal N2",
+      "clue": "Mon journal confirme que mon amplificateur tournait déjà. La fiole vide porte une étoile dorée !",
+      "states": [
+        "en panne",
+        "en cours",
+        "restauré"
+      ],
+      "tasks": [
+        {
+          "type": "values",
+          "title": "Guirlandes",
+          "q": "Chaque section porte 4 étoiles. Deux étoiles supplémentaires décorent l’ensemble. x désigne le nombre de sections.",
+          "answer": [
+            "4x+2",
+            22
+          ],
+          "hint": "Multiplie le nombre de sections par la taille du motif, puis ajoute les deux étoiles.",
+          "labels": [
+            "Total en fonction de x",
+            "Total pour x = 5"
+          ],
+          "algebra": true,
+          "why": "4 × 5 + 2 = 22",
+          "id": "N2-0",
+          "required": true,
+          "minutes": 1,
+          "difficulty": "Progressive",
+          "trace": [
+            "Total en fonction de x",
+            "Total pour x = 5"
+          ],
+          "validator": "values",
+          "correction": "Pour x sections, 4x+2. Pour la commande, 4 × 5 + 2 = 22."
+        },
+        {
+          "type": "tiles",
+          "title": "Circuits littéraux",
+          "q": "Simplifie au maximum sans développer • 4 × a × 5",
+          "answer": [
+            "2",
+            "0",
+            "a"
+          ],
+          "hint": "Regroupe les facteurs numériques et remplace les produits répétés par des puissances.",
+          "tiles": [
+            "a",
+            "×",
+            "1",
+            "2",
+            "0",
+            "+",
+            "a",
+            "²"
+          ],
+          "simple": true,
+          "id": "N2-1",
+          "required": true,
+          "minutes": 1,
+          "difficulty": "Progressive",
+          "trace": "Circuits littéraux",
+          "validator": "tiles",
+          "correction": "20a"
+        },
+        {
+          "type": "values",
+          "title": "Synchronisation",
+          "q": "Teste 4x + 2 = 2x + 12 pour x = 3.",
+          "answer": [
+            14,
+            18,
+            "Fausse"
+          ],
+          "hint": "Remplace chaque x par 3. Compare les deux résultats.",
+          "labels": [
+            "Gauche",
+            "Droite",
+            "Égalité"
+          ],
+          "balance": true,
+          "why": "4 × 3 + 2 et 2 × 3 + 12",
+          "id": "N2-2",
+          "required": true,
+          "minutes": 1,
+          "difficulty": "Progressive",
+          "trace": [
+            "Gauche",
+            "Droite",
+            "Égalité"
+          ],
+          "validator": "values",
+          "correction": "4 × 3 + 2 = 14 et 2 × 3 + 12 = 18. Égalité fausse."
+        },
+        {
+          "type": "values",
+          "title": "Synchronisation",
+          "q": "Teste 4x + 2 = 2x + 12 pour x = 5.",
+          "answer": [
+            22,
+            22,
+            "Vraie"
+          ],
+          "hint": "Remplace chaque x par 5. Compare les deux résultats.",
+          "labels": [
+            "Gauche",
+            "Droite",
+            "Égalité"
+          ],
+          "balance": true,
+          "why": "4 × 5 + 2 et 2 × 5 + 12",
+          "id": "N2-3",
+          "required": true,
+          "minutes": 1,
+          "difficulty": "Progressive",
+          "trace": [
+            "Gauche",
+            "Droite",
+            "Égalité"
+          ],
+          "validator": "values",
+          "correction": "4 × 5 + 2 = 22 et 2 × 5 + 12 = 22. Égalité vraie."
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "chapter": "Solides et patrons",
+      "npc": "Ruban",
+      "scene": "G2",
+      "required": true,
+      "requires": [],
+      "reward": "Cristal G2",
+      "clue": "Du papier violet couvert de poussière magique enveloppait la fiole.",
+      "states": [
+        "en panne",
+        "en cours",
+        "restauré"
+      ],
+      "tasks": [
+        {
+          "type": "values",
+          "title": "Le cadeau mystère",
+          "q": "Fais tourner le cadeau. Identifie-le et complète sa fiche.",
+          "answer": [
+            "Prisme triangulaire",
+            5,
+            6,
+            9,
+            3
+          ],
+          "hint": "Deux bases identiques, une face latérale par côté. Compte les arêtes des deux bases puis les arêtes qui les relient.",
+          "labels": [
+            "Solide",
+            "Faces",
+            "Sommets",
+            "Arêtes",
+            "Côtés par base"
+          ],
+          "shape": "tri",
+          "id": "G2-0",
+          "required": true,
+          "minutes": 1,
+          "why": "Avec n côtés par base, il y a n + 2 faces, 2n sommets et 3n arêtes.",
+          "difficulty": "Progressive",
+          "trace": [
+            "Solide",
+            "Faces",
+            "Sommets",
+            "Arêtes",
+            "Côtés par base"
+          ],
+          "validator": "values",
+          "correction": "Avec n côtés par base, il y a n + 2 faces, 2n sommets et 3n arêtes. Prisme triangulaire • 5 • 6 • 9 • 3"
+        },
+        {
+          "type": "tiles",
+          "title": "Papier cylindrique",
+          "q": "Cylindre de rayon 3 et de hauteur 8 cm. Choisis les pièces dans l’ordre : base du haut, bande latérale, base du bas. Donne aussi la longueur du rectangle au dixième de cm (π ≈ 3,1416).",
+          "answer": [
+            "Disque r3",
+            "Rectangle 8 × 6π",
+            "Disque r3"
+          ],
+          "hint": "Déroule le contour du disque. Sa longueur est 2 × π × rayon.",
+          "tiles": [
+            "Disque r3",
+            "Rectangle 8 × 6π",
+            "Disque r3",
+            "Rectangle 8 × 3π",
+            "Disque r6"
+          ],
+          "net": "cyl",
+          "result": 18.8,
+          "why": "2 × π × 3 = 6π ≈ 18,8 cm.",
+          "id": "G2-1",
+          "required": true,
+          "minutes": 2,
+          "difficulty": "Progressive",
+          "trace": "Papier cylindrique",
+          "validator": "tiles",
+          "correction": "2 × π × 3 = 6π ≈ 18,8 cm. Patron retenu · Disque r3 / Rectangle 8 × 6π / Disque r3."
+        },
+        {
+          "type": "tiles",
+          "title": "Boîte triangulaire",
+          "q": "Prisme de hauteur 7 cm, base de côtés 3, 4 et 5 cm. Choisis les pièces dans l’ordre : base du haut, bande latérale par largeurs croissantes, base du bas.",
+          "answer": [
+            "Triangle 3-4-5",
+            "7 × 3",
+            "7 × 4",
+            "7 × 5",
+            "Triangle 3-4-5"
+          ],
+          "hint": "Chaque côté du triangle donne une largeur de rectangle.",
+          "tiles": [
+            "Triangle 3-4-5",
+            "7 × 6",
+            "Triangle 3-3-5",
+            "Triangle 3-4-5",
+            "7 × 5",
+            "7 × 3",
+            "7 × 4"
+          ],
+          "net": "tri",
+          "result": null,
+          "why": "Largeurs 3, 4 et 5 cm, toutes les hauteurs valent 7 cm.",
+          "id": "G2-2",
+          "required": true,
+          "minutes": 2,
+          "difficulty": "Progressive",
+          "trace": "Boîte triangulaire",
+          "validator": "tiles",
+          "correction": "Largeurs 3, 4 et 5 cm, toutes les hauteurs valent 7 cm. Patron retenu · Triangle 3-4-5 / 7 × 3 / 7 × 4 / 7 × 5 / Triangle 3-4-5."
+        }
+      ]
+    },
+    {
+      "id": "N3",
+      "chapter": "Fractions",
+      "npc": "Praline",
+      "scene": "N3",
+      "required": true,
+      "requires": [],
+      "reward": "Cristal N3",
+      "clue": "Une petite créature a dessiné l’étoile et une fiole sur sa commande.",
+      "states": [
+        "en panne",
+        "en cours",
+        "restauré"
+      ],
+      "tasks": [
+        {
+          "type": "tiles",
+          "title": "Tablettes jumelles",
+          "q": "Choisis la tablette qui contient autant de chocolat que 3/4.",
+          "answer": [
+            "9/12"
+          ],
+          "hint": "Multiplie le numérateur et le dénominateur par le même entier.",
+          "tiles": [
+            "9/12",
+            "5/12",
+            "1/6"
+          ],
+          "bars": "3/4",
+          "id": "N3-0",
+          "required": true,
+          "minutes": 1,
+          "difficulty": "Progressive",
+          "trace": "Tablettes jumelles",
+          "validator": "tiles",
+          "correction": "3/4 = 9/12."
+        },
+        {
+          "type": "tiles",
+          "title": "File de commandes",
+          "q": "Range les commandes de la plus petite à la plus grande.",
+          "answer": [
+            "1/2",
+            "2/3",
+            "3/4",
+            "5/6"
+          ],
+          "hint": "Écris les fractions avec un même dénominateur avant de comparer.",
+          "tiles": [
+            "2/3",
+            "1/2",
+            "3/4",
+            "5/6"
+          ],
+          "id": "N3-1",
+          "required": true,
+          "minutes": 1,
+          "why": "En douzièmes, on obtient 6, 8, 9 et 10 parts.",
+          "difficulty": "Progressive",
+          "trace": "File de commandes",
+          "validator": "tiles",
+          "correction": "En douzièmes, on obtient 6, 8, 9 et 10 parts. 1/2 < 2/3 < 3/4 < 5/6."
+        },
+        {
+          "type": "values",
+          "title": "Doseur de cacao",
+          "q": "1/3 + 1/4 • Réécris les deux fractions avec le dénominateur commun de ton choix.",
+          "answer": [
+            12,
+            "4/12",
+            "3/12",
+            "7/12"
+          ],
+          "hint": "Cherche un multiple commun des deux dénominateurs. Conserve ce dénominateur pour le résultat.",
+          "labels": [
+            "Dénominateur",
+            "Fraction 1",
+            "Fraction 2",
+            "Résultat (fraction)"
+          ],
+          "frac": true,
+          "why": "4/12 + 3/12 = 7/12",
+          "id": "N3-2",
+          "required": true,
+          "minutes": 1.5,
+          "difficulty": "Progressive",
+          "trace": [
+            "Dénominateur",
+            "Fraction 1",
+            "Fraction 2",
+            "Résultat (fraction)"
+          ],
+          "validator": "values",
+          "correction": "Avec le dénominateur 12, 4/12 + 3/12 = 7/12."
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "chapter": "Proportionnalité",
+      "npc": "Biscotte",
+      "scene": "D1",
+      "required": true,
+      "requires": [],
+      "reward": "Cristal D1",
+      "clue": "Étincelle voulait offrir de l’énergie à l’étoile pour aider les lutins.",
+      "states": [
+        "en panne",
+        "en cours",
+        "restauré"
+      ],
+      "tasks": [
+        {
+          "type": "values",
+          "title": "La balance de Biscotte",
+          "q": "Pèse les ingrédients pour 18 biscuits, en grammes.",
+          "answer": [
+            270,
+            90,
+            60
+          ],
+          "hint": "Trouve d’abord les quantités pour 6 biscuits, puis ajoute autant de lots que nécessaire.",
+          "labels": [
+            "Farine",
+            "Beurre",
+            "Sucre"
+          ],
+          "doc": [
+            "Grimoire",
+            "12 biscuits • 180 g de farine, 60 g de beurre et 40 g de sucre."
+          ],
+          "why": "Pour 6 biscuits, la moitié donne 90, 30 et 20 g. Multiplie ces masses par 3.",
+          "id": "D1-0",
+          "required": true,
+          "minutes": 1,
+          "difficulty": "Progressive",
+          "trace": [
+            "Farine",
+            "Beurre",
+            "Sucre"
+          ],
+          "validator": "values",
+          "correction": "Pour 6 biscuits, la moitié donne 90, 30 et 20 g. Multiplie ces masses par 3. On obtient 270 g, 90 g, 60 g."
+        }
+      ]
+    },
+    {
+      "id": "G3",
+      "chapter": "Triangles",
+      "npc": "Noisette",
+      "scene": "G3",
+      "required": true,
+      "requires": [],
+      "reward": "Cristal doré",
+      "clue": "Le cristal doré révèle les traces d’Étincelle au pied du traîneau.",
+      "states": [
+        "en panne",
+        "en cours",
+        "restauré"
+      ],
+      "tasks": [
+        {
+          "type": "values",
+          "title": "Charpente",
+          "q": "Poutres de 4, 5, 6 m. Compare la plus grande longueur à la somme des deux autres.",
+          "answer": [
+            6,
+            9,
+            "Constructible"
+          ],
+          "hint": "Si la somme est plus grande, le triangle est constructible. En cas d’égalité, il est aplati.",
+          "labels": [
+            "Plus grande",
+            "Somme",
+            "Triangle"
+          ],
+          "id": "G3-0",
+          "required": true,
+          "minutes": 1,
+          "why": "La plus grande poutre mesure 6 m et les deux autres mesurent ensemble 9 m.",
+          "difficulty": "Progressive",
+          "trace": [
+            "Plus grande",
+            "Somme",
+            "Triangle"
+          ],
+          "validator": "values",
+          "correction": "La plus grande poutre mesure 6 m et les deux autres mesurent ensemble 9 m. 6 • 9 • Constructible"
+        },
+        {
+          "type": "grid",
+          "title": "Partage",
+          "q": "Place M, milieu de [BC], puis trace la médiane [AM].",
+          "answer": [
+            [
+              3.5,
+              3.5
+            ]
+          ],
+          "hint": "Le milieu partage [BC] en deux portions de même longueur.",
+          "edges": [
+            [
+              [
+                2,
+                9
+              ],
+              [
+                3.5,
+                3.5
+              ]
+            ]
+          ],
+          "labels": [
+            "M"
+          ],
+          "circle": false,
+          "v": [
+            [
+              2,
+              9
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              6,
+              5
+            ]
+          ],
+          "figure": true,
+          "median": [
+            0,
+            1,
+            2
+          ],
+          "id": "G3-1",
+          "required": true,
+          "minutes": 2,
+          "difficulty": "Progressive",
+          "trace": [
+            "M"
+          ],
+          "validator": "grid",
+          "correction": "M (3.5 , 3.5) depuis le coin supérieur gauche, vers la droite puis vers le bas."
+        }
+      ]
+    }
+  ],
+  "final": {
+    "story": [
+      "Pistache active son amplificateur.",
+      "Étincelle ajoute sa magie pour aider.",
+      "La surcharge brise l’étoile."
+    ],
+    "crystals": [
+      [
+        "N1",
+        "24 − 3 × 5",
+        9
+      ],
+      [
+        "G1",
+        "Sommets d’un triangle après un demi-tour",
+        3
+      ],
+      [
+        "N2",
+        "3x + 2 pour x = 4",
+        14
+      ],
+      [
+        "G2",
+        "Faces du prisme triangulaire",
+        5
+      ],
+      [
+        "N3",
+        "1/3 + 1/4",
+        0.5833333333333334
+      ],
+      [
+        "D1",
+        "Sucre pour 6 biscuits (g), avec 40 g pour 12",
+        20
+      ],
+      [
+        "G3",
+        "Périmètre du triangle de côtés 3, 4 et 5 cm",
+        12
+      ]
+    ],
+    "order": [
+      "N3",
+      "G1",
+      "G2",
+      "N1",
+      "G3",
+      "N2",
+      "D1"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+entrée Q
+entrée M
+entrée V
+entrée A
+entrée P
+entrée B
+entrée L
+OK • 7 salles, jeux, Hanoï, compagnon, fabrication, train nord → est, reprise

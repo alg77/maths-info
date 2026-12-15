@@ -1,0 +1,39 @@
+{
+  "start": {
+    "frames": 49,
+    "geometries": 19,
+    "textures": 0,
+    "raf": 1,
+    "listeners": 17
+  },
+  "menu": {
+    "frames": 59,
+    "geometries": 19,
+    "textures": 0,
+    "raf": 0,
+    "listeners": 17
+  },
+  "limited": {
+    "frames": 160,
+    "geometries": 19,
+    "textures": 0,
+    "raf": 1,
+    "listeners": 17
+  },
+  "hidden_simulated": {
+    "frames": 165,
+    "geometries": 19,
+    "textures": 0,
+    "raf": 0,
+    "listeners": 17
+  },
+  "idleSeconds": 12,
+  "end": {
+    "frames": 513,
+    "geometries": 19,
+    "textures": 0,
+    "raf": 1,
+    "listeners": 17
+  },
+  "errors": []
+}

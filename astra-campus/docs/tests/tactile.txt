@@ -1,0 +1,3 @@
+1024 768 True True OK
+1366 768 False False OK
+820 1180 False True OK
