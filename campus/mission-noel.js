@@ -14,7 +14,7 @@
 (() => {
   'use strict';
   // ---------------------------------------------------------------- réglages
-  const GAME_URL = '../mission-noel/';     // adresse du jeu Mission Noël (relative au campus)
+  const GAME_URL = 'escape/';              // adresse du jeu Mission Noël (relative au campus : dossier campus/escape/)
   const SPOT = { x: -1.9, z: 3.3 };         // place du lutin dans le hall (juste devant l'entrée, à gauche)
   const NAME = 'Grelot';                    // prénom du lutin
 
