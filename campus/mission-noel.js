@@ -170,12 +170,11 @@
       const close = () => { dlg.remove(); removeEventListener('keydown', keys, true); };
       const keys = (e) => { e.stopPropagation(); if (e.key === 'Escape') close(); };
       const go = (hash, label) => el('a', { class: 'b go', href: GAME_URL + '#' + hash, onclick: () => { LS.set(pkey('mission'), { classe: hash, date: new Date().toISOString().slice(0, 10) }); LS.set(pkey('bonnet'), true); syncPlayerHat(); } }, label[0], el('small', {}, label[1]));
-      const soon = (label) => el('button', { disabled: '', title: 'Bientôt' }, label, el('small', {}, 'bientôt'));
       const render = () => {
         say.textContent = LINES[i]; zone.innerHTML = '';
         if (i < 3) { zone.append(el('div', { class: 'row' }, el('button', { class: 'ghost', onclick: close }, 'Plus tard'), el('button', { onclick: () => { i++; render(); } }, 'Suite ▸'))); return; }
         zone.append(el('div', { class: 'grid' },
-          go('cinquieme', ['5e', 'Mathématiques']), soon('4e'), soon('1re NSI'), go('terminale', ['Terminale NSI', 'piles, files, SQL, POO']),
+          go('cinquieme', ['5e', 'Mathématiques']), go('quatrieme', ['4e', 'Mathématiques']), go('premiere', ['1re NSI', 'bases, Python, listes, turtle']), go('terminale', ['Terminale NSI', 'piles, files, SQL, POO']),
           ELEVES ? null : go('maternelle', ['🧸 Petits lutins', 'maternelle'])),
           el('div', { class: 'row' },
             el('button', { class: 'ghost', onclick: () => { LS.set(pkey('bonnet'), !hatOn()); syncPlayerHat(); render(); } }, hatOn() ? '🎅 Enlever mon bonnet de Noël' : '🎅 Mettre un bonnet de Noël'),

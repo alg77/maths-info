@@ -1,9 +1,0 @@
-{
-  "scenario": "christmas-nsi-terminale",
-  "scenarioVersion": "0.0.1-plan",
-  "seed": "TNSI-noel",
-  "profile": "standard",
-  "_statut": "Architecture d'extension uniquement : aucune mission Terminale n'est développée.",
-  "_missions_prevues": ["POO : réparer une classe Cadeau", "Récursivité", "Parcours d'arbre de distribution", "SQL sur base fictive (SQLite local dans le navigateur, ex. sql.js)", "Graphes : itinéraire", "Message encodé / CTF éducatif fictif et isolé"],
-  "_contraintes": "Aucun vrai compte, système distant, identifiant ni donnée personnelle. Exécution Python éventuelle : Pyodide local isolé dans un Web Worker avec interruption des boucles infinies."
-}

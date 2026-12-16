@@ -1,3 +1,0 @@
-village {'frames': 333, 'elapsed_ms': 12518, 'fps': 26.61, 'ms': 37.6, 'p95_ms': 49.1, 'calls': 132, 'triangles': 86248, 'geometries': 21, 'textures': 0, 'cpu_submit_ms': 0.86, 'width': 997, 'height': 560}
-carte {'frames': 0, 'elapsed_ms': 5510}
-menu {'frames': 0, 'elapsed_ms': 5509}
