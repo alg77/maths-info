@@ -1,0 +1,11 @@
+{
+  "contrat": 1,
+  "id": "exemple-lanterne",
+  "titre": "Exemple technique : la lanterne",
+  "version": "1.0.0",
+  "schema": 1,
+  "entree": "index.html",
+  "niveaux": ["5e", "4e", "1re", "Tle"],
+  "duree": 5,
+  "ressourcesExternes": []
+}

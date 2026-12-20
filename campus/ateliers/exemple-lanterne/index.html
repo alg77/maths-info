@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Exemple technique : la lanterne</title>
+<link rel="stylesheet" href="../../modules/noyau/modules.css"><link rel="stylesheet" href="../../modules/galerie/espace.css">
+<style>canvas{display:block;width:min(320px,100%);image-rendering:pixelated;border-radius:12px;touch-action:manipulation;cursor:pointer}</style>
+</head>
+<body>
+<header><button class="imc-b leger" id="quitter" type="button">← Retour</button><div><h1>Exemple : la lanterne</h1><p id="qui"></p></div></header>
+<main>
+  <p>Touche les cases pour colorier la lanterne. Cet atelier minuscule sert de modèle aux développeurs.</p>
+  <canvas id="toile" width="320" height="320" aria-label="Grille de 8 cases sur 8 à colorier"></canvas>
+  <div class="imc-rang" style="justify-content:flex-start"><button class="imc-b" id="vider" type="button">Tout effacer</button><button class="imc-b fort" id="deposer" type="button">Déposer dans mon espace</button></div>
+  <p id="etat" role="status"></p>
+</main>
+<script type="module" src="atelier.js"></script>
+</body>
+</html>

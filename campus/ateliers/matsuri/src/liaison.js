@@ -1,0 +1,23 @@
+// Relie les ateliers Matsuri au campus : carte élève, sauvegarde, dépôt, galeries et avancée.
+import { ouvrirAtelier } from '../../../modules/atelier-sdk.js';
+
+const ETATS = { local: '', 'a-jour': 'Enregistré', 'en-attente': 'Enregistrement…', envoi: 'Enregistrement…', 'hors-ligne': 'Hors ligne, gardé ici', deconnecte: 'Connexion expirée' };
+const q = new URLSearchParams(location.search);
+const [hoshi, pixel] = await Promise.all(['hoshi-matsuri', 'pixel-matsuri'].map((id) => ouvrirAtelier({ id, schema: 1 })));
+const atelier = { hoshi, pixel };
+const etat = () => ETATS[hoshi.etat === 'a-jour' || hoshi.etat === 'local' ? pixel.etat : hoshi.etat];
+for (const a of [hoshi, pixel]) a.surEtat(() => { const e = document.getElementById('etat'); if (e) e.textContent = etat(); });
+
+const parties = await Promise.all([hoshi.charger(), pixel.charger()]);
+const dernier = { hoshi: JSON.stringify(parties[0]), pixel: JSON.stringify(parties[1]) };
+window.Matsuri.start({
+  module: q.get('module'), hoshi: parties[0], pixel: parties[1],
+  liens: {
+    eleve: hoshi.eleve, etat,
+    sauver(id, d) { const t = JSON.stringify(d); if (t === dernier[id]) return; dernier[id] = t; atelier[id].sauver(d); }, // seulement si quelque chose a changé
+    progres: (id, p) => { atelier[id].progres(p); atelier[id].journal(p.fait >= p.total ? 2 : 1); },
+    galerie: (id, p) => atelier[id].galerie(p),
+    deposer: (id, o) => atelier[id].deposer(o),
+    quitter: location.protocol === 'file:' ? null : async () => { await pixel.vider(); hoshi.quitter(); },
+  },
+});

@@ -1,0 +1,18 @@
+// Registre des ateliers. L'équipe d'un atelier livre un dossier campus/ateliers/<id>/ ; l'ajouter ici le rend accessible.
+// statut 'brouillon' : jamais visible des élèves. 'pret' : visible des classes choisies dans l'interface professeur.
+export default [
+  { id: 'hoshi-matsuri', titre: 'Hoshi Matsuri', icone: '🎋', statut: 'pret', page: 'ateliers/matsuri/?module=hoshi' },
+  { id: 'pixel-matsuri', titre: 'Pixel Matsuri', icone: '👾', statut: 'pret', page: 'ateliers/matsuri/?module=pixel' },
+  { id: 'cartes-coeurs', titre: 'Cartes du Festival des cœurs', icone: '💗', statut: 'pret', page: 'ateliers/cartes-coeurs/' },
+  // libre : ouvert à toutes les classes, sans réglage (loisirs)
+  { id: 'echecs', titre: 'École d’échecs', icone: '♞', statut: 'pret', libre: true, page: 'ateliers/echecs/' },
+  { id: 'hiragana', titre: 'Atelier des hiragana', icone: 'あ', statut: 'pret', libre: true, page: 'ateliers/hiragana/' },
+  { id: 'exemple-lanterne', titre: 'Exemple technique : la lanterne', icone: '🏮', statut: 'brouillon', page: 'ateliers/exemple-lanterne/' },
+];
+/** Modules au contrat commun (campus/contrat/v1), lancés par atelier.html?module=<id>&activite=<activityId>.
+ *  Seuls les dossiers déclarés ici peuvent s'ouvrir. integration 'module' : réservé au code relu, il partage la page du campus. */
+export const modulesCommuns = [
+  { id: 'demo-contrat', dossier: 'ateliers/demo-contrat/', statut: 'brouillon', integration: 'iframe' },
+];
+/** Ateliers ouverts à une classe. ouverts = { id: ['4C', 'TNSI'] } vient de l'interface professeur ; '*' = toutes. */
+export const ateliersOuverts = (liste, ouverts, classe) => liste.filter((a) => a.statut === 'pret' && (a.libre || (ouverts?.[a.id] || []).some((c) => c === '*' || c === classe)));

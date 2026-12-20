@@ -1,0 +1,26 @@
+// Catalogue des activités du campus. Une activité ajoutée ici apparaît dans le tableau du hall, le journal
+// et l'interface professeur (missions). nature : 'apprentissage' ou 'loisir'.
+// lieu : point de destination de noyau/navigation.js ; page : ouverture directe, sans passer par la 3D.
+export const ACTIVITES = [
+  { id: 'mission-noel', titre: 'Sakura Escape, Mission Noël', icone: '🎄', nature: 'apprentissage', domaine: 'Maths et NSI', page: 'escape/', lieu: 'hall', evenement: 'noel', reussite: 'finale réussie' },
+  { id: 'hoshi-matsuri', titre: 'Hoshi Matsuri', icone: '🏮', nature: 'apprentissage', domaine: 'Géométrie', page: 'ateliers/matsuri/?module=hoshi', lieu: 'matsuri', competence: 'Construire les médianes et le centre de gravité d’un triangle', reussite: 'centre de gravité construit sans la correction' },
+  { id: 'pixel-matsuri', titre: 'Pixel Matsuri', icone: '👾', nature: 'apprentissage', domaine: 'Proportionnalité', page: 'ateliers/matsuri/?module=pixel', lieu: 'matsuri', competence: 'Agrandir une figure et calculer des aires', reussite: 'cinq calculs justes et fiches préparées' },
+  { id: 'cartes-coeurs', titre: 'Cartes du Festival des cœurs', icone: '💗', nature: 'apprentissage', domaine: 'Symétrie', page: 'ateliers/cartes-coeurs/', lieu: 'hall', evenement: 'coeurs', competence: 'Compléter une figure par symétrie axiale', reussite: 'les défis de symétrie et d’aire réussis' },
+  { id: 'sql', titre: 'Laboratoire SQL', icone: '🗄️', nature: 'apprentissage', domaine: 'NSI', page: 'sql.html', lieu: 'nsi', niveaux: ['Tle'], competence: 'Écrire des requêtes d’interrogation', reussite: '10 exercices réussis' },
+  { id: 'poo', titre: 'Laboratoire POO', icone: '🧩', nature: 'apprentissage', domaine: 'NSI', page: 'poo.html', lieu: 'nsi', niveaux: ['Tle'], competence: 'Écrire des classes et des méthodes', reussite: '10 exercices réussis' },
+  { id: 'echecs', titre: 'École d’échecs', icone: '♞', nature: 'loisir', domaine: 'Logique', page: 'ateliers/echecs/', lieu: 'jeux', competence: 'Appliquer les règles des échecs et trouver un mat en un coup', reussite: 'les sept leçons terminées', maitrise: 'épreuve finale sans erreur',
+    details: [['reperage', 'Repérage'], ['deplacements', 'Déplacements'], ['prises', 'Prises'], ['echec', 'Échec'], ['mat', 'Échec et mat'], ['regles', 'Règles particulières'], ['mat-en-un', 'Mats en un coup'], ['epreuve', 'Épreuve finale']] },
+  { id: 'hiragana', titre: 'Atelier des hiragana', icone: 'あ', nature: 'loisir', domaine: 'Japonais', page: 'ateliers/hiragana/', lieu: 'cafe', competence: 'Lire les 46 hiragana de base', reussite: '25 hiragana reconnus', maitrise: 'les 46 hiragana retenus après révisions espacées' },
+];
+export const activite = (id) => ACTIVITES.find((a) => a.id === id) || null;
+export const convient = (a, niveau) => !a.niveaux || !niveau || a.niveaux.includes(niveau);
+
+export const PALIERS = ['', 'Participation', 'Réussite', 'Maîtrise'];
+export const FESTIVALS = [
+  { id: 'noel', titre: 'Noël', icone: '🎄', quand: 'décembre', origine: 'fête célébrée dans de nombreux pays' },
+  { id: 'nouvel-an', titre: 'Nouvel An japonais (shōgatsu)', icone: '🎍', quand: '1er au 7 janvier', origine: 'tradition japonaise' },
+  { id: 'coeurs', titre: 'Festival des cœurs', icone: '💗', quand: 'février', origine: 'festival inventé pour le campus' },
+  { id: 'hanami', titre: 'Hanami', icone: '🌸', quand: 'fin mars et avril', origine: 'tradition japonaise : admirer les cerisiers en fleurs' },
+  { id: 'matsuri', titre: 'Hoshi et Pixel Matsuri', icone: '🏮', quand: 'sur annonce', origine: 'festivals inventés pour le campus' },
+  { id: 'fin-annee', titre: 'Festival de fin d’année', icone: '🎆', quand: 'juin', origine: 'festival inventé pour le campus' },
+];

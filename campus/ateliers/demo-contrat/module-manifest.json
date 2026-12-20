@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "moduleId": "demo-contrat",
+  "title": "Démonstration : le motif symétrique",
+  "version": "1.0.0",
+  "entry": {
+    "iframe": "index.html",
+    "module": "atelier.js"
+  },
+  "activities": [
+    {
+      "activityId": "demo-symetrie",
+      "title": "Le motif symétrique",
+      "gradeLevels": [
+        "6e",
+        "5e",
+        "4e"
+      ],
+      "estimatedMinutes": 5,
+      "objectives": [
+        {
+          "objectiveId": "completer-symetrie",
+          "label": "Compléter une figure par symétrie axiale"
+        }
+      ],
+      "creationTypes": [
+        "pattern"
+      ],
+      "parameters": {
+        "size": "Côté de la grille : 6, 8 ou 10"
+      }
+    }
+  ],
+  "permissions": [
+    "progress.write",
+    "creation.save",
+    "creation.submit"
+  ],
+  "locales": [
+    "fr-FR"
+  ],
+  "externalResources": []
+}

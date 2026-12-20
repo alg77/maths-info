@@ -1,0 +1,11 @@
+{
+  "contrat": 1,
+  "id": "matsuri",
+  "titre": "Imagine Matsuri (Hoshi et Pixel)",
+  "version": "2.0.0",
+  "schema": 1,
+  "entree": "index.html",
+  "niveaux": ["5e", "4e"],
+  "duree": 110,
+  "ressourcesExternes": []
+}

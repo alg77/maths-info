@@ -1,0 +1,5 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Démonstration du contrat</title><link rel="stylesheet" href="style.css"></head><body><main id="atelier"></main>
+<script type="module">
+import { connect } from '../../contrat/v1/module.js'; import { mount } from './atelier.js';
+const zone = document.getElementById('atelier'); try { mount(zone, await connect({ moduleId: 'demo-contrat', activityId: 'demo-symetrie' })); } catch (e) { zone.textContent = e.message; }
+</script></body></html>

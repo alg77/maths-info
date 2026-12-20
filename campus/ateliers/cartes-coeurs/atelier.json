@@ -1,0 +1,11 @@
+{
+  "contrat": 1,
+  "id": "cartes-coeurs",
+  "titre": "Cartes du Festival des cœurs",
+  "version": "1.0.0",
+  "schema": 1,
+  "entree": "index.html",
+  "niveaux": ["6e", "5e", "4e", "3e", "2de", "1re", "Tle"],
+  "duree": 20,
+  "ressourcesExternes": []
+}
