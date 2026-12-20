@@ -3,6 +3,7 @@
 export default [
   { id: 'hoshi-matsuri', titre: 'Hoshi Matsuri', icone: '🎋', statut: 'pret', page: 'ateliers/matsuri/?module=hoshi' },
   { id: 'pixel-matsuri', titre: 'Pixel Matsuri', icone: '👾', statut: 'pret', page: 'ateliers/matsuri/?module=pixel' },
+  { id: 'imagine-create', titre: 'Imagine Create', icone: '🌸', statut: 'pret', libre:true, page:'ateliers/create/' },
   { id: 'cartes-coeurs', titre: 'Cartes du Festival des cœurs', icone: '💗', statut: 'pret', page: 'ateliers/cartes-coeurs/' },
   // libre : ouvert à toutes les classes, sans réglage (loisirs)
   { id: 'echecs', titre: 'École d’échecs', icone: '♞', statut: 'pret', libre: true, page: 'ateliers/echecs/' },

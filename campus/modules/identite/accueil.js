@@ -1,15 +1,24 @@
 // Écran d'accueil de l'édition élèves, sans compte : continuer avec son personnage, ou le reprendre depuis son passeport.
 import { el, poserStyle } from '../noyau/ui.js';
-import { onglet, profils } from '../noyau/stockage.js';
+import { onglet, profils, local, PREFIXE } from '../noyau/stockage.js';
 import * as session from './session.js';
 import { reprendre } from './passeport.js';
 const $ = (id) => document.getElementById(id);
 
 export function installerReprise() {
   const etape = $('wStep1'), suite = $('wStep2'), grille = $('profGrid'); if (!etape || !suite || !grille) return; poserStyle();
-  const titre = etape.querySelector('h3'), zone = el('div', { id: 'imcContinuer' }), texteTitre = [...titre.childNodes].map((n) => n.cloneNode(true)), dernier = () => { const l = profils.liste().filter((p) => !p.recovery && !p.eleve); return l.find((p) => p.id === profils.actif()) || null; };
+  const titre = etape.querySelector('h3'), zone = el('div', { id: 'imcContinuer' }), texteTitre = [...titre.childNodes].map((n) => n.cloneNode(true)), dernier = () => { const l = profils.liste().filter((p) => !p.recovery && !p.eleve); return l.find((p) => p.id === profils.actif()) || l.find((p)=>p.id===local.lire(PREFIXE+'lastPlayed')) || null; };
   const dessiner = () => {
     const p = session.estActif() && session.eleve() ? null : dernier(); zone.replaceChildren(...(p ? [el('button', { class: 'imc-continuer', type: 'button', onclick: () => continuer(p) }, p.portrait ? el('img', { src: p.portrait, alt: '' }) : el('span', { 'aria-hidden': 'true' }, p.avatar), el('div', {}, el('b', {}, `Continuer avec ${p.name}`), el('small', {}, 'reprendre là où tu t’étais arrêté')))] : []));
+    if(p)zone.append(el('button',{class:'btn ghost sm',id:'ouvrirCreate',onclick:()=>import('../ateliers/create.js').then(m=>m.ouvrir('',p.id))},'✿ Mes ateliers'));
+    if(p)zone.append(el('button',{class:'btn ghost sm',id:'exportCreate',onclick:async()=>{
+     try{
+      const data=await window.campusSauvegarde.exporter(p.id);
+      if(!data)throw Error();
+      const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+      const a=el('a',{href:url,download:'passeport-campus.json'});zone.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+     }catch{alert('Export impossible. Essaie depuis le journal du campus.')}
+    }},'↓ Mon passeport'));
     titre.replaceChildren(...(p ? ['Ou choisir un autre personnage'] : texteTitre.map((n) => n.cloneNode(true))));
   };
   titre.before(zone); const b = el('button', { class: 'btn ghost sm', type: 'button', id: 'imcPasseport', onclick: () => reprendre((id) => { onglet.ecrire('imc.direct', id); profils.choisir(id); location.reload(); }) }, '📂 J’ai un passeport'); $('bFamily').before(b);

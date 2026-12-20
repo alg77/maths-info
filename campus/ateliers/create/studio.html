@@ -1,0 +1,4118 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Imagine Campus · Les ateliers Matsuri</title><style>:root {
+  --wine: #7e2f3c;
+  --green: #466955;
+  --line: #e7ddcd;
+  --cream: #fbf6ec;
+  --ink: #3d3934;
+  --paper: #fffdf8;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--cream);
+  font:
+    15px/1.48 Nunito,
+    'Segoe UI',
+    system-ui,
+    sans-serif;
+}
+header,
+nav,
+.row,
+.between,
+.steps,
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 13px max(3%, (100% - 1220px)/2);
+  justify-content: space-between;
+}
+.brand {
+  font-size: 20px;
+  letter-spacing: -0.7px;
+  font-weight: 850;
+  color: var(--wine);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--line);
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: white;
+  max-width: 100%;
+}
+button {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  transition: 0.16s;
+}
+button:hover {
+  border-color: #b88671;
+  box-shadow: 0 2px 6px #78272714;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+nav button,
+.steps button {
+  background: none;
+  border-color: transparent;
+}
+nav .on,
+.on {
+  background: #f7e1df;
+  color: var(--wine);
+  border-color: #efcfcb;
+}
+.primary,
+.steps .on {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: white;
+}
+.primary {
+  padding: 11px 20px;
+}
+main {
+  width: min(1220px, 94%);
+  margin: 26px auto 60px;
+}
+.hero,
+.scene {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #282c51;
+  color: white;
+}
+.hero {
+  padding: 26px 34px;
+  margin-bottom: 18px;
+}
+.hero svg,
+.scene > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero > *:not(svg) {
+  position: relative;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 11px;
+}
+h1 {
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.2;
+  letter-spacing: -1.6px;
+}
+h2 {
+  font-size: 22px;
+  letter-spacing: -0.6px;
+}
+h3 {
+  font-size: 17px;
+}
+.hero p {
+  margin: 0;
+  max-width: 58%;
+}
+.tag {
+  display: block;
+  color: #ffda9b;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.steps {
+  gap: 4px;
+  margin-bottom: 17px;
+}
+.steps button {
+  flex: 1;
+  background-color: #f1e8d6;
+  white-space: nowrap;
+}
+.steps button.on {
+  background: var(--wine);
+}
+.split {
+  display: grid;
+  grid-template-columns: 1.28fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.box,
+dialog,
+.tile {
+  min-width: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 21px;
+  padding: 22px;
+  box-shadow: 0 5px 16px #67432508;
+}
+.between {
+  justify-content: space-between;
+}
+.note,
+.good,
+.err {
+  padding: 13px 15px;
+  border-radius: 13px;
+  background: #f4ecde;
+  margin: 12px 0;
+}
+.good {
+  color: #305844;
+  background: #e1ecdf;
+}
+.err {
+  background: #fae3dc;
+  color: #872939;
+}
+small,
+label,
+.sub {
+  font-size: 13px;
+  color: #686054;
+  font-weight: 600;
+}
+label {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 5px 0;
+}
+input[type='number'] {
+  width: 90px;
+}
+input[type='range'],
+input[type='checkbox'] {
+  accent-color: var(--wine);
+}
+canvas,
+svg {
+  display: block;
+}
+canvas {
+  touch-action: none;
+  max-width: 100%;
+  margin: auto;
+}
+#grid,
+#draw,
+#geo {
+  width: 100%;
+  max-width: 480px;
+  cursor: crosshair;
+  touch-action: none;
+}
+#grid,
+.pixelated {
+  image-rendering: pixelated;
+}
+.scene {
+  height: 400px;
+  margin-bottom: 12px;
+}
+.scene > svg {
+  touch-action: none;
+}
+.tools {
+  gap: 6px;
+  margin: 12px 0;
+}
+.swatch {
+  width: 32px;
+  height: 32px;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #ccc;
+}
+.swatch.on {
+  box-shadow: 0 0 0 3px var(--ink);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 16px;
+}
+.tile {
+  padding: 14px;
+}
+.tile img {
+  width: 100%;
+  border-radius: 13px;
+}
+.tile p {
+  min-height: 44px;
+  font-size: 14px;
+}
+.tile h3 {
+  margin-top: 10px;
+}
+dialog {
+  width: min(560px, 96%);
+  color: inherit;
+}
+dialog::backdrop {
+  background: #25192e80;
+}
+#toast:not(:empty) {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #3d3934;
+  color: white;
+  padding: 13px 22px;
+  border-radius: 18px;
+  z-index: 10;
+}
+details {
+  margin: 13px 0;
+}
+summary {
+  cursor: pointer;
+  color: var(--wine);
+  font-weight: bold;
+}
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 16px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+td,
+th {
+  text-align: left;
+  padding: 5px;
+  border-bottom: 1px solid var(--line);
+}
+article {
+  display: none;
+}
+.sheet {
+  font: 11pt/1.35 Arial;
+  color: #222;
+  break-after: page;
+  margin: auto;
+}
+.sheet:last-child {
+  break-after: auto;
+}
+.sheet svg {
+  margin: 4mm auto;
+}
+.sheet h2 {
+  color: #7e2f3c;
+}
+.sheet h3 {
+  margin-top: 5mm;
+}
+.sheet td {
+  padding: 2px;
+}
+@media (max-width: 930px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 2px;
+  }
+  main {
+    max-width: 700px;
+  }
+  .box {
+    padding: 15px;
+  }
+  .hero {
+    padding: 22px;
+  }
+  .hero p {
+    max-width: 75%;
+  }
+  nav button,
+  .steps button {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  header {
+    gap: 6px;
+  }
+  .scene {
+    height: 335px;
+  }
+}
+@media print {
+  body {
+    background: white;
+  }
+  body > *:not(article) {
+    display: none !important;
+  }
+  article {
+    display: block;
+  }
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+.hero:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #282442aa, transparent 70%);
+}
+.hero > *:not(svg) {
+  z-index: 1;
+}
+@media (max-width: 850px) {
+  .hero:after {
+    background: linear-gradient(90deg, #251d40f5, #251d40a8 62%, transparent);
+  }
+  .hero p {
+    font-size: 14px;
+  }
+  .hero svg {
+    object-position: center;
+  }
+  .hero .tag {
+    font-size: 11px;
+  }
+}
+#geo {
+  margin: auto;
+}
+.scene > svg {
+  background: #292444;
+}
+.rail {
+  display: flex;
+  gap: 8px;
+  overflow: auto;
+  padding: 10px 0;
+}
+.rail button {
+  min-width: 132px;
+}
+.rail svg {
+  width: 105px;
+}
+h2,
+p,
+td {
+  overflow-wrap: anywhere;
+}
+.ribbon {
+  padding: 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ribbon button,
+.ribbon select {
+  padding: 8px 11px;
+  font-size: 13px;
+}
+#board {
+  touch-action: none;
+}
+dialog:has(#studio) {
+  width: min(1060px, 97vw);
+}
+#studio {
+  width: 100%;
+  image-rendering: pixelated;
+  cursor: crosshair;
+  background: repeating-conic-gradient(#f3eadf 0 25%, #fff 0 50%) 0/24px 24px;
+}
+@media (min-width: 950px) {
+  .hero {
+    padding-block: 19px;
+  }
+}
+.figure {
+  max-width: 100%;
+  height: auto;
+  width: 100%;
+  max-height: 460px;
+  margin: 12px auto;
+  background: #faf3e6;
+  border-radius: 12px;
+}
+.sheet .figure {
+  width: auto;
+  max-height: none;
+  background: none;
+  border-radius: 0;
+  margin: 3mm auto;
+}
+@media print {
+  .sheet .figure {
+    max-width: none;
+  }
+}
+nav select {
+  width: 128px;
+  font-size: 13px;
+  font-weight: bold;
+}
+pre {
+  overflow: auto;
+}
+</style><body><header></header><main></main><dialog></dialog><div id="toast" role="status"></div><article></article>
+<script>'use strict'
+const shapes = [
+  [
+    [10, 130],
+    [150, 130],
+    [80, 130 - 70 * Math.sqrt(3)],
+  ],
+  [
+    [20, 130],
+    [140, 130],
+    [80, 25],
+  ],
+  [
+    [15, 130],
+    [145, 130],
+    [15, 20],
+  ],
+  [
+    [8, 121],
+    [153, 131],
+    [58, 12],
+  ],
+]
+const ids = [0, 1, 2],
+  add = (a, b) => a.map((x, i) => x + b[i]),
+  mul = (a, k) => a.map((x) => x * k),
+  sub = (a, b) => add(a, mul(b, -1)),
+  norm = (a) => Math.hypot(...a),
+  dist = (a, b) => norm(sub(a, b)),
+  mean = (a) => mul(a.reduce(add), 1 / a.length)
+function geometry(v) {
+  const mids = ids.map((i) => mean([v[(i + 1) % 3], v[(i + 2) % 3]])),
+    lengths = ids.map((i) => dist(v[i], v[(i + 1) % 3]))
+  const [x, y] = sub(v[1], v[0]),
+    [u, w] = sub(v[2], v[0])
+  return { mids, lengths, g: mean(v), area: Math.abs(x * w - y * u) / 2 }
+}
+function valid(v) {
+  const { area, lengths } = geometry(v)
+  return (
+    v.length === 3 &&
+    v.every(([x, y]) => x >= 5 && x <= 155 && y >= 5 && y <= 135) &&
+    area > 1300 &&
+    Math.max(...lengths) <= 175 &&
+    Math.min(...lengths) >= 35
+  )
+}
+// Masses en g, longueurs en mm. z descend depuis le couvercle.
+function physics(h) {
+  const { g, mids, lengths, area } = geometry(h.v),
+    flat = h.kind === 0 || h.kind === 1
+  const items = [],
+    H = flat ? 0 : h.height
+  function component(name, p, z, m) {
+    if (m > 0) items.push({ name, xyz: [...p, z], m })
+  }
+  if (h.kind !== 1) component('Dessus', g, 0, (area * h.card) / 1e6)
+  if (!flat) component('Dessous', g, H, (area * h.card) / 1e6)
+  ids.forEach((i) => {
+    let label = ['AB', 'BC', 'CA'][i]
+    if (h.kind === 1)
+      component(
+        'Baguette ' + label,
+        mids[(i + 2) % 3],
+        0,
+        (lengths[i] * h.linear) / 1000,
+      )
+    if (!flat) {
+      component('Tige ' + 'ABC'[i], h.v[i], H / 2, h.rod)
+      if (h.faces)
+        component(
+          'Paroi ' + label,
+          mids[(i + 2) % 3],
+          H / 2,
+          (lengths[i] * H * h.paper) / 1e6,
+        )
+    }
+  })
+  component('Perle', h.v[h.corner], (H * (h.level ?? 50)) / 100, h.weight)
+  component(
+    'Contrepoids',
+    h.v[h.corner2 ?? 1],
+    (H * (h.level2 ?? 100)) / 100,
+    h.weight2 || 0,
+  )
+  const total = items.reduce((s, o) => s + o.m, 0)
+  const center = mul(items.map((o) => mul(o.xyz, o.m)).reduce(add), 1 / total),
+    c = center.slice(0, 2),
+    z = center[2]
+  const rise = flat ? h.rise : 0,
+    d = sub(c, h.pin),
+    r = norm(d),
+    angle = Math.atan2(r, z + rise)
+  const margin = (h.radius ?? 10) - r
+  // Rotation dans le plan (déport horizontal, verticale) envoyant SC vers le bas.
+  function rotate(p) {
+    let [x, y, t] = sub(p, [...h.pin, -rise])
+    if (h.support) return [x, y, p[2]]
+    if (!r) return [x, y, t]
+    let [a, b] = mul(d, 1 / r),
+      l = x * a + y * b,
+      k = l * (Math.cos(angle) - 1) - t * Math.sin(angle)
+    return [x + k * a, y + k * b, t * Math.cos(angle) + l * Math.sin(angle)]
+  }
+  return {
+    c,
+    z,
+    items,
+    flat,
+    margin,
+    total,
+    angle: h.support ? 0 : (angle * 180) / Math.PI,
+    rotate,
+  }
+}
+function counts(a) {
+  let m = {}
+  for (let c of a) if (c) m[c] = (m[c] || 0) + 1
+  return m
+}
+function zones(p) {
+  const lines = p.lines || p.n
+  let out = []
+  for (let j = 0; j < p.rows; j++)
+    for (let i = 0; i < p.cols; i++) {
+      let x = Math.floor((i * p.n) / p.cols),
+        y = Math.floor((j * lines) / p.rows),
+        w = Math.floor(((i + 1) * p.n) / p.cols) - x,
+        h = Math.floor(((j + 1) * lines) / p.rows) - y
+      let cells = Array.from(
+        { length: w * h },
+        (_, k) => p.cells[(y + Math.floor(k / w)) * p.n + x + (k % w)],
+      )
+      out.push({ x, y, w, h, cells, id: 'ABCDEFGH'[i] + (j + 1) })
+    }
+  return out
+}
+function metrics(p) {
+  let m = counts(p.cells),
+    side = p.n * p.mm,
+    qty = Object.values(m).reduce((a, b) => a + b, 0)
+  return [
+    p.mm / 5,
+    side / 10,
+    qty,
+    (qty * p.mm * p.mm) / 100,
+    (side * (p.lines || p.n) * p.mm) / 100,
+  ]
+}
+if (typeof module !== 'undefined')
+  module.exports = { physics, geometry, zones, metrics, shapes, valid, dist }
+</script><script>const themes = [
+  [
+    'Kitsune',
+    'Animaux kawaii',
+    'Place les oreilles en miroir autour du museau.',
+  ],
+  ['Hanami', 'Sakura', 'Répète cinq pétales autour d’un cœur doré.'],
+  [
+    'Fuji au soir',
+    'Paysages',
+    'Superpose trois plans du plus clair au plus sombre.',
+  ],
+  ['Tama', 'Robotique', 'Crée une expression avec deux yeux lumineux.'],
+  [
+    'Lame de lune',
+    'RPG et fantasy',
+    'Suis la diagonale avec un reflet contrasté.',
+  ],
+  [
+    'Orbites',
+    'Spatial',
+    'Fais passer un anneau devant et derrière la planète.',
+  ],
+  ['Terminal', 'Informatique', 'Détache le curseur clair sur un écran sombre.'],
+  [
+    'Fantôme melon',
+    'Arcade rétro',
+    'Alterne les hauteurs pour donner du mouvement.',
+  ],
+  [
+    'Petit dragon',
+    'Créatures imaginaires',
+    'Ajoute deux cornes et des ailes en escalier.',
+  ],
+  ['Asanoha libre', 'Géométrie', 'Répète un losange par translations.'],
+  [
+    'Les sept feux',
+    'Constellations',
+    'Relie les points puis accentue deux étoiles.',
+  ],
+  ['Vagues', 'Motifs japonais', 'Décale chaque rangée d’un demi-motif.'],
+]
+const palettes = [
+  [
+    '#312b46',
+    '#bb455a',
+    '#ed8653',
+    '#ffcc74',
+    '#fff3d4',
+    '#6caa91',
+    '#487191',
+    '#a684bb',
+  ],
+  [
+    '#332144',
+    '#a63c69',
+    '#e77595',
+    '#ffbbbc',
+    '#fff5e0',
+    '#8aafa3',
+    '#5a7194',
+    '#b78ccc',
+  ],
+  [
+    '#172f4a',
+    '#32788c',
+    '#64bcb6',
+    '#eacf87',
+    '#fff9ec',
+    '#95ba75',
+    '#5176ba',
+    '#927dc7',
+  ],
+]
+function sprite(t, n = 16, b = 0) {
+  let a = Array(n * n).fill(''),
+    P = palettes[b]
+  for (let j = 0; j < n; j++)
+    for (let i = 0; i < n; i++) {
+      let x = Math.floor(((i + 0.5) * 16) / n),
+        y = Math.floor(((j + 0.5) * 16) / n),
+        u = Math.min(x, 15 - x),
+        d = 7.5 - u,
+        v = y - 7.5,
+        r = Math.hypot(d, v),
+        k = -1
+      const set = (ok, c) => {
+        if (ok) k = c
+      }
+      switch (t) {
+        case 0:
+        case 8:
+          set(y >= 2 && y <= 13 && u >= 1 && u <= y - 1 && y + u <= 12, 0)
+          set(y >= 3 && u >= 2 && u <= y - 2 && y + u <= 10, t ? 3 : 1)
+          set(y >= 5 && y <= 14 && u >= Math.max(1, 6 - y, 2 * y - 23), 0)
+          set(
+            y >= 6 && y <= 13 && u >= Math.max(2, 8 - y, 2 * y - 21),
+            t ? 5 : 2,
+          )
+          set(
+            y >= 10 && y <= 13 && u >= Math.max(2, 2 * y - 21) && y >= u + 6,
+            4,
+          )
+          set((u === 5 && (y === 8 || y === 9)) || (u === 7 && y === 11), 0)
+          set(y === 10 && u === 3, 1)
+          if (t) set(u < 3 && y >= 7 && y <= 11 - u, 7)
+          break
+        case 1:
+          set(
+            r < 5.6 + 1.6 * Math.cos(5 * Math.atan2(x - 7.5, -v)),
+            r > 5 ? 1 : r > 2 ? 2 : 3,
+          )
+          set(r < 1, 4)
+          break
+        case 2:
+          set(Math.hypot(x - 11, y - 4) < 3, 3)
+          set(y >= d + 3, 6)
+          set(y >= d + 3 && y < 7 + (x % 2), 4)
+          set(y >= 10 + Math.round(Math.sin(x * 0.5) * 2), 5)
+          set(y >= 14, 0)
+          break
+        case 3:
+        case 6:
+          set(t === 3 && u === 7 && y >= 1 && y < 5, y < 3 ? 1 : 0)
+          set(u >= 1 && y >= 4 && y <= 12, 0)
+          set(u >= 2 && y >= 5 && y <= 11, 6)
+          set(u >= 3 && y >= 6 && y <= 10, 0)
+          set(
+            t === 3
+              ? u === 5 && y >= 7 && y <= 9
+              : (x === 4 + Math.abs(y - 8) && y >= 7 && y <= 9) ||
+                  (x >= 8 && x <= 10 && y === 9),
+            3,
+          )
+          set((y === 13 && u >= 6) || (y === 14 && u >= 3), 0)
+          break
+        case 4:
+          set(
+            Math.abs(x + y - 15) <= 2 && x >= 4 && x <= 14 && y >= 1 && y <= 11,
+            x + y === 15 ? 4 : 6,
+          )
+          set(Math.abs(x + y - 15) <= 1 && x < 6 && x > 0, 0)
+          set(Math.abs(y - x - 5) <= 1 && x >= 2 && x <= 8, 3)
+          break
+        case 5:
+          set(r <= 5, y < 6 ? 3 : y < 10 ? 2 : 1)
+          set(Math.abs(x + 3 * y - 30) < 4 && (r > 5 || y >= 8), 4)
+          set((x === 2 && y === 3) || (x === 13 && y === 12), 3)
+          break
+        case 7:
+          set(y >= 2 && u >= Math.max(1, 6 - y) && y <= 12 + (u % 3), 5)
+          set(y >= 6 && y <= 8 && u >= 4 && u <= 5, 4)
+          set(y >= 7 && y <= 8 && u === 5, 0)
+          break
+        case 9:
+          set(Math.abs((x % 8) - 3.5) + Math.abs((y % 8) - 3.5) === 4, 6)
+          set(x % 8 === 4 && y % 8 === 4, 2)
+          break
+        case 10:
+          for (let [X, Y] of [
+            [1, 3],
+            [4, 4],
+            [6, 7],
+            [9, 8],
+            [13, 7],
+            [12, 11],
+            [8, 12],
+          ]) {
+            set(x === X && y === Y, 3)
+            set(
+              (X === 4 || X === 12) && Math.abs(x - X) + Math.abs(y - Y) === 1,
+              4,
+            )
+          }
+          if (
+            k < 0 &&
+            ((x >= 1 &&
+              x <= 13 &&
+              y === Math.round(3 + Math.min(5, (x - 1) * 0.65))) ||
+              (x >= 8 && x <= 12 && y === 12) ||
+              (x === 12 && y >= 8 && y <= 11))
+          )
+            k = 6
+          break
+        case 11:
+          let m = Math.hypot(
+            ((x + 4 * Math.floor(y / 4)) % 8) - 3.5,
+            3 - (y % 4),
+          )
+          set(m < 4, Math.floor(m) % 2 ? 6 : 5)
+      }
+      if (k >= 0) a[j * n + i] = P[k]
+    }
+  return a
+}
+function bitmap(a, n, bg = '') {
+  let c = document.createElement('canvas')
+  c.width = n
+  c.height = Math.ceil(a.length / n)
+  let ctx = c.getContext('2d')
+  a.forEach((v, i) => {
+    if (v || bg) {
+      ctx.fillStyle = v || bg
+      ctx.fillRect(i % n, Math.floor(i / n), 1, 1)
+    }
+  })
+  return c.toDataURL()
+}
+function sky(key) {
+  let stars = Array.from(
+    { length: 85 },
+    (_, i) =>
+      '<circle cx="' +
+      ((i * 137) % 1220) +
+      '" cy="' +
+      ((i * i * 31) % 153) +
+      '" r="' +
+      (0.55 + (i % 3) * 0.38) +
+      '" fill="#ffefc2"/>',
+  ).join('')
+  let lamp = (x, y, s) =>
+    `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -200V0M0 64v17" stroke="#351f38" stroke-width="2"/><circle cy="32" r="63" fill="url(#l${key})"/><rect x="-23" width="46" height="63" rx="18" fill="#fc9162"/><rect x="-16" width="32" height="63" rx="14" fill="#ffcd75"/><rect x="-7" width="14" height="63" rx="6" fill="#fff1ae"/><path d="M-14 1h28M-14 62h28" stroke="#542f40" stroke-width="7"/><path d="M-22 14h44M-23 23h46M-23 32h46M-23 41h46M-22 50h44" stroke="#c55042" opacity=".55"/><path d="M0 75l-5 17h10Z" fill="#ec6851"/></g>`
+  return `<defs><linearGradient id="s${key}" x2="0" y2="1"><stop stop-color="#232544"/><stop offset=".52" stop-color="#65517a"/><stop offset="1" stop-color="#fc9a79"/></linearGradient><radialGradient id="l${key}"><stop stop-color="#ffcd76" stop-opacity=".85"/><stop offset="1" stop-color="#ffc16a" stop-opacity="0"/></radialGradient><linearGradient id="f${key}"><stop stop-color="#272843"/><stop offset=".65" stop-color="#302849" stop-opacity="0"/></linearGradient></defs>
+ <rect width="1220" height="170" fill="url(#s${key})"/>${stars}<circle cx="832" cy="58" r="50" fill="url(#l${key})"/><circle cx="832" cy="58" r="27" fill="#fff0bc"/>
+ <path fill="#644668" d="M0 164L720 112 817 144 948 69 1130 152 1220 99V170H0"/><path fill="#eba39a" d="M900 96L948 69 1000 93 959 84 966 91 943 82 928 94 930 86Z"/>
+ <path fill="#413453" d="M0 169L707 113Q820 182 964 130T1220 137V170H0"/>
+ ${[0, 1, 2].map((i) => `<g transform="translate(1040 ${66 + i * 29}) scale(${0.8 + i * 0.18})"><path fill="#322741" d="M0 -40L3 -9Q35 13 54 4L43 14H29V40H-29V14H-43L-54 4Q-35 13 -3 -9Z"/><path stroke="#ffba72" stroke-width="10" stroke-dasharray="6 4" d="M-23 22h48"/></g>`).join('')}
+ <path fill="#28273f" d="M0 140Q550 110 766 164Q907 136 1010 154L1219 105V170H0"/><rect width="1220" height="170" fill="url(#f${key})"/>
+ ${lamp(660, 5, 0.82) + lamp(735, 27, 1.25) + lamp(905, -8, 0.66) + lamp(1132, 16, 1.48) + lamp(1194, -10, 0.8)}
+ ${Array.from({ length: 26 }, (_, i) => `<ellipse cx="${550 + ((i * 193) % 680)}" cy="${(i * i * 21) % 170}" rx="4" ry="1.8" transform="rotate(${i * 31} ${550 + ((i * 193) % 680)} ${(i * i * 21) % 170})" fill="#ffbdbe"/>`).join('')}`
+}
+</script><script>const abc = 'ABC',
+  point = (p) => p.map((x) => +x.toFixed(3)).join(','),
+  fmt = (x) => Number(x.toFixed(2)).toLocaleString('fr-FR')
+function lantern(h, key = 'live', yaw = h.yaw) {
+  if (h.kind < 2) return flatView(h, key, yaw)
+  const { rotate } = physics(h),
+    a = (yaw * Math.PI) / 180
+  function project(p) {
+    let [x, y, z] = rotate(p),
+      d = y * Math.cos(a) + x * Math.sin(a)
+    return [
+      x * Math.cos(a) - y * Math.sin(a),
+      z * Math.sqrt(1 - 0.42 ** 2) + d * 0.42,
+      d * Math.sqrt(1 - 0.42 ** 2) - z * 0.42,
+    ]
+  }
+  const pts = [0, h.height].flatMap((z) => h.v.map((p) => project([...p, z])))
+  let min = (i) => Math.min(...pts.map((p) => p[i]), 0),
+    max = (i) => Math.max(...pts.map((p) => p[i]), 0)
+  let s = Math.min(325 / (max(1) - min(1)), 385 / (max(0) - min(0))),
+    x = 240 - ((min(0) + max(0)) * s) / 2,
+    y = 38 - min(1) * s
+  let faces = [
+    [0, 1, 2],
+    [5, 4, 3],
+    [0, 1, 4, 3],
+    [1, 2, 5, 4],
+    [2, 0, 3, 5],
+  ]
+  let [A, B, C] = h.v,
+    positive = (B[0] - A[0]) * (C[1] - A[1]) > (B[1] - A[1]) * (C[0] - A[0])
+  if (positive)
+    faces = faces.map((f, i) =>
+      i < 2 ? f.reverse() : [f[1], f[0], f[3], f[2]],
+    )
+  let body = faces
+    .map((f, i) => {
+      let q = f.map((j) => pts[j]),
+        [A, B, C] = q,
+        U = sub(B, A),
+        V = sub(C, B)
+      let visible = (U[0] * V[1] - U[1] * V[0]) * (i < 2 ? -1 : 1) > 0
+      let m = `matrix(${U[0]} ${U[1]} ${V[0]} ${V[1]} ${A[0]} ${A[1]})`
+      return {
+        depth: (visible ? 1000 : 0) + mean(q)[2],
+        html: `<polygon points="${q.map((p) => point(p.slice(0, 2))).join(' ')}" fill="${i < 2 ? '#b97351' : h.faces ? h.tint : 'none'}" fill-opacity="${i < 2 ? 1 : 0.93}" stroke="#693e37" stroke-width="2.7" stroke-linejoin="round"/>${i >= 2 && h.faces && visible ? `<g transform="${m}"><rect width="1" height="1" fill="#632942" opacity="${(i - 2) * 0.08}"/><image href="${h.art}" x=".12" y=".12" width=".76" height=".76" style="image-rendering:pixelated" preserveAspectRatio="none"/></g>` : ''}`,
+      }
+    })
+    .sort((a, b) => a.depth - b.depth)
+    .map((o) => o.html)
+    .join('')
+  let c = pts[h.corner],
+    e = pts[h.corner + 3]
+  return `<svg viewBox="0 0 480 400" aria-label="Lanterne en équilibre"><svg width="480" height="400" viewBox="760 0 215 170" preserveAspectRatio="xMidYMid slice">${sky(key)}</svg><circle cx="240" cy="210" r="205" fill="url(#l${key})"/><g transform="translate(${x} ${y}) scale(${s})">${body}${beads(h, project)}${h.support ? foot(h, project) : '<path d="M0 -450V0" stroke="#fff4cc" stroke-width="1.5"/>'}<circle r="3" fill="#ffef93" stroke="#743747"/></g></svg>`
+}
+function diagram(h, mode) {
+  const { g, mids } = geometry(h.v),
+    { c } = physics(h)
+  function dot(p, t, color = '#7e2f3c', dx = 0, dy = -5) {
+    return `<circle cx="${p[0]}" cy="${p[1]}" r="2.1" fill="${color}"/><text x="${p[0] + dx}" y="${p[1] + dy}" text-anchor="middle" fill="${color}" font-weight="bold" font-size="5.6">${t}</text>`
+  }
+  return `<svg id="geo" viewBox="-5 -8 170 158"><defs><pattern id="quad" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M5 0H0V5" stroke="#dfd5c7" fill="none" stroke-width=".34"/></pattern></defs><rect width="160" height="140" fill="url(#quad)"/><polygon points="${h.v.map(point).join(' ')}" stroke="#65424b" stroke-width=".85" fill="#efb2a338"/>${h.v.map((p, i) => dot(p, abc[i], '#563544', 0, p[1] > 75 ? 8 : -4)).join('')}
+ ${mids.map((p, i) => (!mode && h.done < 7 ? '' : mode && h.done < 7 && !h.help && h.done <= i ? '' : `${mode && !h.help && h.done <= i + 3 ? '' : `<path d="M${point(h.v[i])}L${point(p)}" stroke="#58857b" stroke-dasharray="2 1" stroke-width=".75"/>`}${dot(p, 'IJK'[i], '#32685d')}`)).join('')}
+ ${h.done === 7 || h.help ? dot(g, 'G') : ''}${mode ? '' : (h.showMass ? dot(c, 'M', '#375b96', -6, 6) : '') + dot(h.pin, 'S', '#c74536', 6, -3)}
+ ${auxiliary(h)}</svg>`
+}
+function hoshi() {
+  const h = S.h,
+    d = h.done,
+    i = d % 3,
+    f = physics(h),
+    geo = geometry(h.v)
+  let target =
+    d < 3
+      ? 'Place le milieu ' +
+        'IJK'[i] +
+        ' de [' +
+        abc[(i + 1) % 3] +
+        abc[(i + 2) % 3] +
+        '].'
+      : d < 6
+        ? 'Trace la médiane issue de ' +
+          abc[i] +
+          ' en touchant ses deux extrémités.'
+        : d === 6
+          ? 'Place G à l’intersection des médianes.'
+          : 'Bravo, tu as construit le centre de gravité !'
+  if (step === 2) return decorate()
+  if (step === 3) return fabrication(h)
+  const setup = `<label>Triangle<select onchange="changeShape(+this.value)">${options(['Équilatéral', 'Isocèle', 'Rectangle', 'Quelconque', 'Personnel'], h.shape)}</select></label>
+ ${h.shape === 4 ? `<details><summary>Coordonnées des sommets</summary><p>Coordonnées en mm depuis le coin haut gauche. Le bas correspond aux y croissants.</p>` + h.v.map(([x, y], j) => `<div class="row"><b>${abc[j]}</b>${num('x', x, 5, 155, 'vertex(' + j + ',0,this)')}${num('y', y, 5, 135, 'vertex(' + j + ',1,this)')}</div>`).join('') + '</details>' : ''}`
+  const drawing = `<section class="box"><div class="between"><h2>${step ? 'Plan de construction' : 'Point de suspension'}</h2>${setup}</div>${instruments(h)}<div id="board">${diagram(h, step)}</div><small>1 carreau = 5 mm · ${step ? 'Sélectionne les points sur la figure.' : 'Déplace S dans le triangle. Teste ton hypothèse avant d’afficher M.'}</small><details><summary>Saisir un point au clavier</summary><form id="coords" class="row"><label>x (mm)<input type="number" step="any" min="0" max="160" required></label><label>y (mm)<input type="number" step="any" min="0" max="140" required></label><button>Placer</button></form><small>${h.v.map((p, i) => abc[i] + ' (' + p.map(fmt).join(' ; ') + ')').join(' · ')}</small></details></section>`
+  if (step)
+    return (
+      drawing +
+      `<section class="box"><small>CONSTRUCTION · ${d} / 7</small><h2>${target}</h2><progress max="7" value="${d}"></progress><p id="feedback" aria-live="polite"></p>
+ <details><summary>Indice 1</summary>Une médiane relie un sommet au milieu du côté opposé.</details><details><summary>Indice 2</summary>Pour un milieu, fais la moyenne des abscisses puis celle des ordonnées. G est aux deux tiers de chaque médiane en partant du sommet.</details>
+ <div class="row">${btn(h.help ? 'Masquer la correction' : 'Voir la correction', 'S.h.help=!S.h.help;S.h.assisted=true;render()')}${btn('Recommencer', 'resetGeo();render()')}</div>
+ ${d === 7 || h.help ? `<div class="good">G (${geo.g.map(fmt).join(' ; ')}) mm · Les trois médianes se coupent en ce point. Pour une plaque triangulaire homogène, G est le centre de masse.</div>${btn('Suspendre en G', 'pinG()', 'primary')}` : ''}
+ <hr>${next('Décorer la lanterne')}</section>`
+    )
+  return (
+    drawing +
+    `<section class="box"><div class="between"><h2>Ma lanterne 3D</h2><b id="angle"></b></div><div class="scene" id="view"></div><div class="between"><label>Tourner la vue<input type="range" min="-180" max="180" value="${h.yaw}" oninput="S.h.yaw=+this.value;live()" onchange="save()"></label>${next('Construire G')}</div>
+ <div id="measure" class="note"></div>
+ ${labPanel(h)}<p>Essaie de garder les bases horizontales. Que se passe-t-il si tu ajoutes une perle ?</p>
+ <div class="row">${f.flat ? '' : num('Hauteur (mm)', h.height, 70, 160, "mass('height',this)")}${num('Perle (g)', h.weight, 0, 50, "mass('weight',this)")}<label>Sommet de la perle<select onchange="S.h.corner=+this.value;render()">${options(['A', 'B', 'C'], h.corner)}</select></label></div>
+ <details><summary>Matériaux et modèle</summary><div class="row">${['card', 'rod', 'paper'].map((k, j) => num(['Carton (g/m²)', 'Une tige (g)', 'Papier (g/m²)'][j], h[k], 1, [600, 50, 250][j], "mass('" + k + "',this)")).join('')}</div><p>${f.flat ? 'La bride et les liaisons sont supposées sans masse.' : 'Deux bases identiques, trois tiges identiques.'} La perle est ponctuelle. Le point rouge sur la tige reste visible par transparence. Inclinaison statique, sans vent ni frottement.</p></details>
+ ${f.flat ? '' : btn(h.faces ? 'Retirer les parois' : 'Ajouter les parois', 'S.h.faces=!S.h.faces;S.h.kind=S.h.faces?4:2;render()')} ${btn('Modèle idéal', 'S.h.kind=2;S.h.faces=false;S.h.weight=S.h.weight2=0;render()')} ${d === 7 ? btn('Suspendre en G', 'pinG()') : ''}</section>`
+  )
+}
+function live() {
+  let h = S.h,
+    f = physics(h)
+  $('view').innerHTML = lantern(h)
+  $('angle').textContent = fmt(f.angle) + '°'
+  $('measure').textContent =
+    'Masse ' +
+    fmt(f.total) +
+    ' g · Écart SM en vue de dessus ' +
+    fmt(dist(f.c, h.pin)) +
+    ' mm'
+  $('board').innerHTML = diagram(h, false)
+  measureLive(h, f)
+}
+function mass(k, el) {
+  if (el.checkValidity() && el.value) S.h[k] = +el.value
+  render()
+}
+function resetGeo() {
+  Object.assign(S.h, {
+    manual: false,
+    done: 0,
+    help: false,
+    first: null,
+    assisted: false,
+  })
+}
+function changeShape(i) {
+  let h = S.h
+  h.shape = i
+  if (i < 4) h.v = structuredClone(shapes[i])
+  h.pin = mean([mean(h.v), mean(h.v), h.v[1]])
+  h.showMass = false
+  marks = []
+  resetGeo()
+  render()
+}
+function vertex(j, k, el) {
+  let v = structuredClone(S.h.v)
+  v[j][k] = +el.value
+  if (valid(v)) moveVertex(v)
+  else toast('Triangle refusé. Aire > 1 300 mm² et côtés de 35 à 175 mm.')
+  render()
+}
+function pinG() {
+  S.h.pin = mean(S.h.v)
+  go(0)
+}
+function bindGeo() {
+  let b = $('board'),
+    h = S.h
+  function locate(e) {
+    let svg = $('geo'),
+      { x, y } = new DOMPoint(e.clientX, e.clientY).matrixTransform(
+        svg.getScreenCTM().inverse(),
+      ),
+      p = [x, y]
+    let { mids, g } = geometry(h.v)
+    if (instrument) {
+      operate(p, e)
+      return
+    }
+    place(p)
+  }
+  function place(p) {
+    let [x, y] = p
+    let { mids, g } = geometry(h.v)
+    if (!step) {
+      let sign = h.v.map(([a, b], i) => {
+        let [u, v] = h.v[(i + 1) % 3]
+        return (x - a) * (v - b) - (y - b) * (u - a)
+      })
+      if (Math.min(...sign) >= -1e-6 || Math.max(...sign) <= 1e-6) {
+        h.pin = p
+        live()
+      } else if (!b.matches(':active'))
+        toast('Choisis un point dans le triangle.')
+      return
+    }
+    let d = h.done,
+      i = d % 3,
+      ok = false,
+      msg = ''
+    if (d === 7) return
+    if (d < 3) ok = dist(p, mids[i]) <= 3.5
+    else if (d < 6) {
+      let pick = dist(p, h.v[i]) <= 5 ? 1 : dist(p, mids[i]) <= 5 ? 2 : 0
+      if (pick && !h.first) {
+        h.first = pick
+        $('feedback').textContent =
+          'Premier point choisi. Touche l’autre extrémité.'
+        return
+      }
+      ok = pick && pick !== h.first
+      h.first = null
+    } else ok = dist(p, g) <= 4
+    if (h.help) h.assisted = true
+    h.tries++
+    if (ok) {
+      h.done++
+      if (h.done === 7) emit('validation', 'hoshi')
+      render()
+    } else {
+      $('feedback').className = 'err'
+      $('feedback').textContent =
+        d < 3
+          ? 'Vérifie que les deux segments ont la même longueur.'
+          : d < 6
+            ? 'Repars du sommet et cherche le milieu opposé.'
+            : 'Observe le croisement des traits verts.'
+      save()
+    }
+  }
+  $('coords').onsubmit = (e) => {
+    e.preventDefault()
+    let f = e.target
+    place([+f[0].value, +f[1].value])
+    save()
+    if ($('coords') !== f && $('coords')) $('coords').parentNode.open = true
+  }
+  b.onpointerdown = (e) => {
+    b.setPointerCapture(e.pointerId)
+    locate(e)
+  }
+  b.onpointermove = (e) => {
+    if (
+      b.hasPointerCapture(e.pointerId) &&
+      (instrument === 1 || (!step && !instrument))
+    )
+      locate(e)
+  }
+  b.onlostpointercapture = () => {
+    if (instrument === 1) {
+      drag = -1
+      render()
+    } else save()
+  }
+  if (!step) live()
+}
+</script><script>let ink = '#bb455a',
+  tool = 0,
+  sym = 0,
+  pal = 0,
+  undo = [],
+  redo = [],
+  brush = 12
+function colors() {
+  return `<div class="tools">${palettes[pal].map((c) => `<button aria-label="${c}" class="swatch ${ink === c ? 'on' : ''}" style="background:${c}" onclick="ink='${c}';tool=0;render()"></button>`).join('')}<input type="color" aria-label="Autre couleur" value="${ink}" onchange="ink=this.value;tool=0;render()"></div>`
+}
+function decorate() {
+  let h = S.h
+  return `<section class="box"><h2>Mon motif de papier</h2><canvas width="384" height="384" id="draw" style="background:${h.tint}"></canvas><small>Ce carré s’adapte aux proportions de chaque face.</small>${colors()}
+ <div class="tools">${tools(['Pinceau', 'Gomme', 'Coloriage'])}${btn('Annuler', 'historyMove(undo,redo)')}${btn('Effacer', 'blank()')}</div>
+ <div class="row"><label>Épaisseur<input type="range" min="2" max="40" value="${brush}" oninput="brush=+this.value"></label><label>Fond papier<input type="color" value="${h.tint}" onchange="S.h.tint=this.value;render()"></label></div>${fileButton('Importer un dessin autorisé', 'art')}</section>
+ <section class="box"><h2>Aperçu du modèle</h2><div class="scene" id="view">${lantern(h)}</div><p>Le coloriage remplit la zone de même couleur. ${h.kind === 1 ? 'Les baguettes seules ne portent pas de motif.' : h.kind === 0 ? 'Motif décoratif sur la plaque.' : 'Le motif se répète sur les trois côtés.'}</p>${!h.faces && h.kind >= 2 ? btn('Remettre les parois', 'S.h.faces=true;render()') : ''}<div class="tools">${btn('Carnet de motifs', "openTab('book')")}${next('Fabriquer')}</div></section>`
+}
+function tools(names) {
+  return names
+    .map((t, i) => btn(t, 'tool=' + i + ';render()', i === tool ? 'on' : ''))
+    .join('')
+}
+function remember() {
+  undo.push(tab === 'hoshi' ? S.h.art : S.p.cells.slice())
+  if (undo.length > 24) undo.shift()
+  redo = []
+}
+function historyMove(from, to) {
+  if (!from.length) return
+  if (tab === 'hoshi') {
+    to.push(S.h.art)
+    S.h.art = from.pop()
+  } else {
+    to.push(S.p.cells)
+    S.p.cells = from.pop()
+    invalidate()
+  }
+  render()
+}
+function blank() {
+  remember()
+  if (tab === 'hoshi') S.h.art = bitmap([''], 1)
+  else {
+    S.p.cells.fill('')
+    invalidate()
+  }
+  render()
+}
+function invalidate() {
+  S.p.manual = false
+  S.p.pass = false
+  S.p.answers = []
+  S.p.errors = []
+}
+function flood(a, n, k, c) {
+  let old = a[k],
+    todo = [k]
+  if (old === c) return
+  while (todo.length) {
+    let i = todo.pop()
+    if (i < 0 || i >= a.length || a[i] !== old) continue
+    a[i] = c
+    if (i % n) todo.push(i - 1)
+    if (i % n < n - 1) todo.push(i + 1)
+    todo.push(i + n, i - n)
+  }
+}
+function drawGrid() {
+  let c = $('grid'),
+    ctx = c.getContext('2d'),
+    p = S.p,
+    w = c.width / p.n
+  c.height = w * (p.lines || p.n)
+  p.cells.forEach((v, i) => {
+    ctx.fillStyle = v || '#f3efe6'
+    ctx.fillRect((i % p.n) * w, Math.floor(i / p.n) * w, w, w)
+  })
+  ctx.strokeStyle = '#7d72885c'
+  ctx.lineWidth = 1
+  for (let i = 0; i <= Math.max(p.n, p.lines || 0); i++) {
+    ctx.beginPath()
+    ctx.moveTo(i * w, 0)
+    ctx.lineTo(i * w, c.height)
+    ctx.moveTo(0, i * w)
+    ctx.lineTo(c.width, i * w)
+    ctx.stroke()
+  }
+  if (step === 2)
+    zones(p).forEach((z) => {
+      let x = z.x * w,
+        y = z.y * w
+      ctx.strokeStyle = '#2e2740'
+      ctx.lineWidth = 3
+      ctx.strokeRect(x, y, z.w * w, z.h * w)
+      ctx.fillStyle = '#2e2740'
+      ctx.fillRect(x, y, 36, 24)
+      ctx.fillStyle = 'white'
+      ctx.font = 'bold 17px sans-serif'
+      ctx.fillText(z.id, x + 4, y + 18)
+    })
+}
+function bindPaint() {
+  let h = tab === 'hoshi',
+    c = $(h ? 'draw' : 'grid'),
+    ctx = c.getContext('2d'),
+    p = S.p,
+    n = h ? 384 : p.n,
+    prev = null
+  if (h) {
+    let img = new Image()
+    img.onload = () => {
+      ctx.imageSmoothingEnabled = false
+      ctx.drawImage(img, 0, 0, n, n)
+    }
+    img.src = S.h.art
+  } else drawGrid()
+  function paint(e) {
+    let r = c.getBoundingClientRect(),
+      at = (x, w) => Math.min(n - 1, Math.max(0, Math.floor((x / w) * n))),
+      x = at(e.clientX - r.left, r.width),
+      y = h
+        ? at(e.clientY - r.top, r.height)
+        : Math.min(
+            (p.lines || n) - 1,
+            Math.max(
+              0,
+              Math.floor(((e.clientY - r.top) * (p.lines || n)) / r.height),
+            ),
+          )
+    if (h) {
+      if (tool === 2) {
+        let im = ctx.getImageData(0, 0, n, n),
+          a = new Uint32Array(im.data.buffer)
+        let col = new Uint8Array(4)
+        col.set(
+          ink
+            .slice(1)
+            .match(/../g)
+            .map((v) => parseInt(v, 16)),
+        )
+        col[3] = 255
+        flood(a, n, y * n + x, new Uint32Array(col.buffer)[0])
+        ctx.putImageData(im, 0, 0)
+      } else {
+        ctx.globalCompositeOperation =
+          tool === 1 ? 'destination-out' : 'source-over'
+        ctx.strokeStyle = ink
+        ctx.lineWidth = brush
+        ctx.lineCap = 'round'
+        ctx.beginPath()
+        ctx.moveTo(...(prev || [x, y]))
+        ctx.lineTo(x + 0.01, y)
+        ctx.stroke()
+      }
+    } else {
+      if (tool === 3) {
+        ink = p.cells[y * n + x] || ink
+        tool = 0
+        render()
+        return
+      }
+      let [u, v] = prev || [x, y],
+        l = Math.max(1, Math.abs(x - u), Math.abs(y - v))
+      for (let i = 1; i <= l; i++) {
+        let X = Math.round(u + ((x - u) * i) / l),
+          Y = Math.round(v + ((y - v) * i) / l)
+        for (let a of sym & 1 ? [X, n - 1 - X] : [X])
+          for (let b of sym & 2 ? [Y, (p.lines || n) - 1 - Y] : [Y]) {
+            if (tool === 2) flood(p.cells, n, b * n + a, ink)
+            else p.cells[b * n + a] = tool === 1 ? '' : ink
+          }
+      }
+      invalidate()
+      drawGrid()
+    }
+    prev = [x, y]
+  }
+  c.onpointerdown = (e) => {
+    if (!e.isPrimary) return
+    c.setPointerCapture(e.pointerId)
+    if (tool !== 3) remember()
+    paint(e)
+  }
+  c.onpointermove = (e) => {
+    if (c.hasPointerCapture(e.pointerId) && tool < 2) paint(e)
+  }
+  c.onlostpointercapture = () => {
+    prev = null
+    if (h) {
+      S.h.art = c.toDataURL()
+      $('view').innerHTML = lantern(S.h)
+    }
+    save()
+  }
+}
+const prompts = [
+  'Coefficient d’agrandissement',
+  'Largeur finale (cm)',
+  'Carrés colorés à découper',
+  'Aire colorée (cm²)',
+  'Aire du support (cm²)',
+]
+function pixel() {
+  let p = S.p
+  if (step === 3) return fabrication(p)
+  let left = `<section class="box"><div class="between"><h2>${step === 2 ? 'Plan d’assemblage' : 'Grille de création'}</h2>${step ? '<b>' + p.n + ' × ' + (p.lines || p.n) + '</b>' : `<select aria-label="Taille" onchange="resizeGrid(+this.value)">${[8, 12, 16, 24, 32].map((n) => `<option value="${n}" ${n === p.n ? 'selected' : ''}>${n} × ${n}</option>`).join('')}</select>`}</div>${!step ? num('Lignes (recadrage)', p.lines || p.n, 8, 32, 'if(this.checkValidity())cropLines(+this.value)') : ''}<canvas id="grid" width="576" height="576"></canvas><small>Case vide = support nu · Blanc peint = carré à découper.</small></section>`
+  if (!step)
+    return (
+      left +
+      `<section class="box"><h2>Ma boîte à outils</h2><div class="tools">${tools(['Crayon', 'Gomme', 'Pot', 'Pipette'])}</div>${colors()}${palSelect()} <label>Symétrie<select onchange="sym=+this.value">${options(['Aucune', 'Axe vertical', 'Axe horizontal', 'Deux axes'], sym)}</select></label><div class="tools">${btn('↶ Annuler', 'historyMove(undo,redo)')}${btn('↷ Rétablir', 'historyMove(redo,undo)')}${btn('Effacer', 'blank()')}</div><hr>${fileButton('Photo autorisée → pixels', 'cells')}<p class="sub">Image ajustée au carré et ramenée aux 8 couleurs de la palette.</p><div class="row">${btn('Carnet de motifs', "openTab('book')")}${next('Agrandir')}</div></section>`
+    )
+  if (step === 1)
+    return (
+      left +
+      `<section class="box"><h2>Du carnet au mur</h2><p>Un pixel du modèle mesure 5 mm de côté. Le support doit contenir toute la grille, même les cases vides.</p>${num('Côté réel d’un pixel (mm)', p.mm, 5, 100, 'if(this.value&&this.checkValidity()){S.p.mm=+this.value;invalidate()}render()')}
+ ${sizeControl(p)}<form onsubmit="checkPixel(event)">${prompts
+   .map((q, i) =>
+     p.variant === 1 && i === 1
+       ? 'Largeur finale (m)'
+       : p.variant === 2 && i === 0
+         ? 'Coefficient des aires'
+         : q,
+   )
+   .map(
+     (q, i) =>
+       `<div class="between"><label for="q${i}">${q}</label><input id="q${i}" style="width:108px" maxlength="60" inputmode="decimal" required value="${esc(p.answers[i] || '')}" oninput="S.p.answers[${i}]=this.value;S.p.pass=false;save()"></div>${p.errors[i] ? '<small style="color:#912938">' + ['Divise les deux longueurs en mm.', 'Multiplie par le nombre de colonnes puis convertis.', 'Compte ligne par ligne sans les vides.', 'Multiplie le nombre de carrés par le carré du côté en cm.', 'Multiplie la largeur par la hauteur en cm.'][i] + '</small>' : ''}`,
+   )
+   .join('')}<p></p><button class="primary">Vérifier mes calculs</button></form>
+ <details><summary>Indice</summary>10 mm = 1 cm. Quand une longueur est multipliée par k, l’aire est multipliée par k². Tu peux saisir une fraction.</details>${p.pass ? '<div class="good">Les cinq calculs sont justes !</div>' + next('Répartir le travail') : ''}</section>`
+    )
+  return (
+    left +
+    `<section class="box"><h2>${fmt(metrics(p)[1])} × ${fmt(((p.lines || p.n) * p.mm) / 10)} cm</h2><p>${metrics(p)[2]} carrés de ${p.mm} mm · échelle × ${fmt(metrics(p)[0])}</p><div class="row">${['cols', 'rows'].map((k, i) => num(['Zones en largeur', 'Zones en hauteur'][i], p[k], 1, 8, "divide('" + k + "',this)")).join('')}</div>
+ <details open><summary>Attribution des zones</summary><div style="max-height:230px;overflow:auto">${zones(
+   p,
+ )
+   .map(
+     (z) =>
+       `<div class="between">${z.id} · L${z.y + 1}–${z.y + z.h} / C${z.x + 1}–${z.x + z.w}<input style="width:115px" placeholder="Groupe" maxlength="24" value="${esc(p.names[z.id] || '')}" onchange="S.p.names['${z.id}']=this.value;save()"></div>`,
+   )
+   .join(
+     '',
+   )}</div></details>${materials(p)}<p></p>${next('Imprimer les fiches')}</section>${simulator(p)}${teamPanel(p)}`
+  )
+}
+function divide(k, e) {
+  if (e.value && e.checkValidity() && +e.value !== S.p[k]) {
+    S.p[k] = +e.value
+    S.p.names = {}
+  }
+  render()
+}
+function resizeGrid(n) {
+  let p = S.p
+  if (
+    (n !== p.n || p.lines) &&
+    confirm('Rééchantillonner le dessin et réinitialiser les groupes ?')
+  ) {
+    p.cells = Array.from(
+      { length: n * n },
+      (_, i) =>
+        p.cells[
+          Math.floor((Math.floor(i / n) * (p.lines || p.n)) / n) * p.n +
+            Math.floor(((i % n) * p.n) / n)
+        ],
+    )
+    p.n = n
+    delete p.lines
+    p.names = {}
+    undo = []
+    redo = []
+    invalidate()
+  }
+  render()
+}
+function checkPixel(e) {
+  e.preventDefault()
+  let p = S.p
+  p.errors = expected(p).map((v, i) => {
+    let a = p.answers[i].replace(/\s/g, '').replaceAll(',', '.').split('/')
+    return (
+      a.length > 2 ||
+      a.some((s) => !/^\d*\.?\d+$/.test(s)) ||
+      !(Math.abs(+a[0] / (a[1] ?? 1) - v) < 1e-7)
+    )
+  })
+  p.tries++
+  p.pass = !p.errors.some(Boolean)
+  if (p.pass) emit('validation', 'pixel')
+  render()
+}
+
+function cropLines(y) {
+  let p = S.p
+  if (
+    y < (p.lines || p.n) &&
+    !confirm('Supprimer les dernières lignes du dessin ?')
+  )
+    return render()
+  p.lines = y
+  p.cells = Array.from({ length: p.n * y }, (_, i) => p.cells[i] || '')
+  p.names = {}
+  undo = []
+  redo = []
+  invalidate()
+  render()
+}
+</script><script>let eco = false,
+  format = 'A4'
+function fabrication(o) {
+  let h = tab === 'hoshi'
+  return `<section class="box"><h2>${h ? 'La lanterne à suspendre' : 'La fresque de la salle NSI'}</h2>${h ? `<div class="scene">${lantern(o)}</div><p>${o.support ? (physics(o).margin < 0 ? 'Bascule' : 'Sur support') : 'Inclinaison prévue · ' + fmt(physics(o).angle) + '°'}</p>` : `<img class="pixelated" style="width:100%" src="${bitmap(o.cells, o.n, '#ffffff')}"><p>Support de ${fmt(metrics(o)[1])} × ${fmt(((o.lines || o.n) * o.mm) / 10)} cm</p>`}
+ <label>Observation après fabrication<input maxlength="140" placeholder="Qu’as-tu constaté ?" value="${esc(o.note)}" onchange="current().note=this.value;save()"></label><br>${fileButton('Joindre une photo autorisée', 'photo')}${o.photo ? `<img width="130" src="${o.photo}">${btn('Retirer', 'current().photo=null;render()')}` : ''}</section>
+ <section class="box"><h2>Fichiers de fabrication</h2><p>${h ? (o.kind < 2 ? 'Patron du mobile et notice.' : 'Deux bases, notice et fiche de recherche. Les trois faces sont incluses si les parois sont activées.') : 'Modèle, plan général, quantités, découpe et une fiche par zone.'}</p>
+ <div class="row"><label>Papier<select onchange="format=this.value"><option>A4</option><option ${format === 'A3' ? 'selected' : ''}>A3</option></select></label><label>Encre<select onchange="eco=!!+this.value">${options(['Couleur', 'Économique'], +eco)}</select></label></div>
+ <div class="note">Choisis « Taille réelle » ou 100 %, désactive les en-têtes et mesure le trait de 50 mm avant découpe.</div><div class="tools">${btn('Tout imprimer', 'printSet()', 'primary')}${h ? btn('Patron vierge', 'printSet("blank")') : btn('Plan seul', 'printSet("plan")') + btn('Grille vierge', 'printSet("blank")')}</div>
+ ${
+   !h
+     ? `<select id="zone">${zones(o)
+         .map((z) => '<option>' + z.id + '</option>')
+         .join(
+           '',
+         )}</select> ${btn('Fiche de zone', "printSet($('zone').value)")}`
+     : ''
+ }
+ <hr><h3>Exposition privée</h3><p>Donne un titre à ta création et dépose une copie pour relecture. Le musée reste sur cet appareil.</p>
+ <label>Titre<input maxlength="45" value="${esc(o.title)}" onchange="current().title=this.value;save()"></label> ${btn('Aperçu au musée privé', 'submitWork()')}</section>`
+}
+function page(title, body) {
+  return `<section class="sheet" style="width:${format === 'A4' ? 182 : 265}mm"><small>IMAGINE CAMPUS　 /　 MATSURI　　 Pseudo (facultatif) __________________</small><h2>${title}</h2>${body}
+ <svg width="54mm" height="6mm" viewBox="0 0 54 6"><path d="M2 1v4M2 3h50M52 1v4" stroke="black" stroke-width=".25"/><text x="27" y="2.5" text-anchor="middle" font-size="2.6">50 mm</text></svg></section>`
+}
+function printH(h, blank) {
+  let { g, mids, lengths } = geometry(h.v),
+    f = physics(h)
+  let base = (top) =>
+    page(
+      top ? '01  /  Base supérieure' : '02  /  Base inférieure',
+      `<p>Découpe le contour noir. ${top ? 'S indique le point de fixation choisi.' : 'Garde la même orientation que le dessus.'}</p>
+ <svg width="174mm" height="154mm" viewBox="-7 -7 174 154"><polygon points="${h.v.map(point).join(' ')}" fill="none" stroke="black" stroke-width=".28"/>${h.v.map(([x, y], i) => `<text x="${x}" y="${y + (y > 75 ? 7 : -3)}" text-anchor="middle" font-size="4">${abc[i]}</text>`).join('')}
+ ${top && !blank ? `<circle cx="${h.pin[0]}" cy="${h.pin[1]}" r="1" stroke="black" stroke-width=".25" fill="none"/><text x="${h.pin[0] + 2}" y="${h.pin[1]}" font-size="4">S</text>` : ''}</svg>
+ <p>AB = ${fmt(lengths[0])} mm　 BC = ${fmt(lengths[1])} mm　 CA = ${fmt(lengths[2])} mm</p>
+ <p>${top ? 'Construis les milieux I, J et K de [BC], [CA] et [AB]. Trace les trois médianes. Où se situe G par rapport à ton point de suspension ?' : 'Repère les trois sommets sur le carton avant de retirer le patron. Prépare trois entretoises de ' + h.height + ' mm.'}</p>`,
+    )
+  if (f.flat) return base(true) + recipe(h, blank)
+  let [A, B, C] = h.v,
+    rev = (B[0] - A[0]) * (C[1] - A[1]) > (B[1] - A[1]) * (C[0] - A[0])
+  let panels = h.faces
+    ? lengths
+        .map((w, i) =>
+          page(
+            'Paroi ' +
+              abc[(i + Number(rev)) % 3] +
+              abc[(i + Number(!rev)) % 3] +
+              ' · vue extérieure',
+            `<p>${fmt(w)} × ${h.height} mm · Le bord du haut rejoint la base supérieure. De gauche à droite, ${abc[(i + Number(rev)) % 3]} puis ${abc[(i + Number(!rev)) % 3]}.</p>
+ <svg width="${w + 1}mm" height="${h.height + 1}mm" viewBox="0 0 ${w + 1} ${h.height + 1}"><rect x=".5" y=".5" width="${w}" height="${h.height}" stroke="black" stroke-width=".25" fill="${eco || blank ? 'white' : h.tint}"/>${eco || blank ? '' : `<image href="${h.art}" x="${0.5 + w * 0.12}" y="${0.5 + h.height * 0.12}" width="${w * 0.76}" height="${h.height * 0.76}" preserveAspectRatio="none"/>`}</svg><p>Découpe sur le trait. Assemble au ruban adhésif fin, sans languettes.</p>`,
+          ),
+        )
+        .join('')
+    : ''
+  return (
+    base(true) +
+    base(false) +
+    panels +
+    recipe(h, blank) +
+    page(
+      'Hoshi Matsuri · Monter et tester',
+      `
+ <svg width="162mm" height="56mm" viewBox="0 0 162 56"><g stroke="#463743" fill="none" stroke-width=".65"><path d="M2 40H45L18 10ZM2 40L31.5 25M45 40L10 25M18 10L23.5 40M60 17H104L78 4ZM60 17v33h44V17M78 4V37L60 50M78 37L104 50M120 18H160L136 7ZM120 18V50H160V18M139 0V14"/></g><text font-size="13" x="132" y="39">✧</text></svg>
+ <h3>1 · Préparer</h3>Reporte deux triangles identiques sur du carton de ${h.card} g/m². Marque S sur le dessus. Fixe un fil en S avec un petit morceau de ruban. Utilise uniquement du papier décoratif, sans flamme.
+ <h3>2 · Assembler</h3>Relie les sommets correspondants avec trois tiges identiques de ${h.height} mm, ${h.rod} g chacune. Maintiens les bases parallèles. ${h.faces ? 'Ajoute les parois de ' + h.paper + ' g/m².' : ''} ${h.weight ? 'Fixe ' + h.weight + ' g sur la tige ' + abc[h.corner] + '.' : ''}
+ <h3>3 · Expérimenter</h3>Suspends par le fil. Compare le bord le plus incliné à l’horizontale puis déplace le fil. Pour mesurer l’angle du plan, observe de profil suivant la plus grande pente.
+ <h3>Fiche de recherche</h3><p>Explique pourquoi deux médianes suffisent à construire G.</p><hr><p>Prévision pour S ______ °　 Observation ______ °</p><p>Le fil passe-t-il au-dessus du centre de masse ? Justifie les écarts avec le modèle.</p><hr><hr>${blank ? '' : 'Simulation · ' + fmt(f.total) + ' g, inclinaison ' + (h.support ? (f.margin < 0 ? 'bascule' : 'équilibre sur support') : fmt(f.angle) + '°.')}`,
+    )
+  )
+}
+function supply(p) {
+  let across = Math.floor(p.sheetW / p.mm),
+    down = Math.floor(p.sheetH / p.mm)
+  return { across, down, cap: across * down }
+}
+function materials(p, a = p.cells, start = 0, end = Infinity) {
+  let { cap } = supply(p),
+    all = Object.keys(counts(p.cells)),
+    m = counts(a)
+  return `<table><tr><th>Code</th><th>Couleur</th><th>Carrés</th><th>Feuilles*</th></tr>${Object.keys(
+    m,
+  )
+    .slice(start, end)
+    .map(
+      (c) =>
+        `<tr><td>${all.indexOf(c) + 1}</td><td><span style="background:${eco ? 'white' : c};border:1px solid #999">　　 </span> ${c}</td><td>${m[c]}</td><td>${Math.ceil(m[c] / cap)}</td></tr>`,
+    )
+    .join(
+      '',
+    )}</table><small>* Par couleur, sans mutualisation entre zones si fiche individuelle.</small>`
+}
+function mapSvg(p, z, real = false) {
+  let { x, y, w, h, cells } = z,
+    l = real ? 5 : Math.min(16, 166 / Math.max(w, h)),
+    colors = Object.keys(counts(p.cells))
+  let label = (i, j, t, fill = 'black') =>
+    `<text x="${(i + 0.5) * l}" y="${(j + 0.68) * l}" text-anchor="middle" font-size="${Math.min(3.4, l * 0.38)}" fill="${fill}">${t}</text>`
+  return `<svg width="${(w + 1) * l + 0.5}mm" height="${(h + 1) * l + 0.5}mm" viewBox="0 0 ${(w + 1) * l + 0.5} ${(h + 1) * l + 0.5}">${cells
+    .map((c, k) => {
+      let i = (k % w) + 1,
+        j = Math.floor(k / w) + 1
+      return (
+        (i === 1 ? label(0, j, y + j) : '') +
+        (j === 1 ? label(i, 0, x + i) : '') +
+        `<rect x="${i * l}" y="${j * l}" width="${l}" height="${l}" fill="${(!eco && c) || 'white'}" stroke="#888" stroke-width=".12"/>` +
+        (c
+          ? label(
+              i,
+              j,
+              colors.indexOf(c) + 1,
+              !eco &&
+                parseInt(c.slice(1, 3), 16) + parseInt(c.slice(3, 5), 16) < 270
+                ? 'white'
+                : 'black',
+            )
+          : '')
+      )
+    })
+    .join('')}${
+    real
+      ? zones(p)
+          .map(
+            (t) =>
+              `<rect x="${(t.x + 1) * l}" y="${(t.y + 1) * l}" width="${t.w * l}" height="${t.h * l}" stroke="black" stroke-width=".48" fill="none"/>`,
+          )
+          .join('')
+      : ''
+  }</svg>`
+}
+function printP(p, which) {
+  if (which === 'groups' || which === 'people')
+    return assignmentPages(p, which === 'people')
+  if (which === 'blank')
+    return page(
+      'Ma grille vierge',
+      mapSvg(
+        { ...p, cells: p.cells.map(() => '') },
+        { x: 0, y: 0, w: p.n, h: p.lines || p.n, cells: p.cells.map(() => '') },
+        true,
+      ),
+    )
+
+  let { cap, across, down } = supply(p),
+    m = metrics(p),
+    zs = zones(p)
+  let out = page(
+    'Pixel Matsuri · Plan général',
+    `<p>Modèle à pixels de 5 mm. Les traits forts séparent les zones. Colonnes de zones A à ${'ABCDEFGH'[p.cols - 1]} de gauche à droite, rangées 1 à ${p.rows} de haut en bas.</p>${mapSvg(p, { x: 0, y: 0, w: p.n, h: p.lines || p.n, cells: p.cells }, true)}<p>Coefficient ______　Largeur ______ cm　Quantité ______</p><p>Aire colorée ______ cm²　Aire du support ______ cm²</p>`,
+  )
+  let tables = (a, title) =>
+    Array.from(
+      { length: Math.ceil(Object.keys(counts(a)).length / 22) },
+      (_, i) => page(title, materials(p, a, i * 22, i * 22 + 22)),
+    ).join('')
+  out += tables(p.cells, 'Matériaux · Ensemble')
+  for (let j = 0; j < zs.length; j += 22)
+    out += page(
+      'Répartition · Support de ' +
+        fmt(m[1]) +
+        ' × ' +
+        fmt(((p.lines || p.n) * p.mm) / 10) +
+        ' cm',
+      '<table><tr><th>Zone</th><th>Responsable</th><th>Lignes</th><th>Colonnes</th><th>Carrés</th></tr>' +
+        zs
+          .slice(j, j + 22)
+          .map(
+            (z) =>
+              `<tr><td>${z.id}</td><td>${esc(p.names[z.id] || '________')}</td><td>${z.y + 1}–${z.y + z.h}</td><td>${z.x + 1}–${z.x + z.w}</td><td>${z.cells.filter(Boolean).length}</td></tr>`,
+          )
+          .join('') +
+        '</table>',
+    )
+  let w = across * p.mm,
+    h = down * p.mm
+  out += page(
+    'Découpe · ' + p.mm + ' mm par carré',
+    `<p>Par feuille ${p.sheetW} × ${p.sheetH} mm, tracer ${across} colonnes × ${down} lignes sur une surface de ${w} × ${h} mm. Soit ${cap} carrés. Pour la dernière feuille, ne découper que le reste nécessaire.</p><svg width="150mm" height="93mm" viewBox="0 0 ${w + 2} ${h + 2}"><defs><pattern id="cut" width="${p.mm}" height="${p.mm}" patternUnits="userSpaceOnUse"><path d="M${p.mm} 0H0V${p.mm}" stroke="#444" fill="none" stroke-width=".55"/></pattern></defs><rect width="${w}" height="${h}" fill="url(#cut)" stroke="black"/></svg><p>Schéma réduit. Gabarit d’un carré à taille réelle ci-dessous.</p><svg width="${p.mm + 1}mm" height="${p.mm + 1}mm" viewBox="0 0 ${p.mm + 1} ${p.mm + 1}"><rect x=".5" y=".5" width="${p.mm}" height="${p.mm}" fill="none" stroke="black" stroke-width=".2"/></svg>`,
+  )
+  if (which === 'plan') return out
+  if (which) out = ''
+  for (let z of zs)
+    if (!which || which === z.id) {
+      let title =
+        'Zone ' + z.id + ' · ' + esc(p.names[z.id] || '________________')
+      out +=
+        page(
+          title,
+          `<p>Place le coin haut gauche à ${fmt((z.x * p.mm) / 10)} cm du bord gauche et ${fmt((z.y * p.mm) / 10)} cm du haut. Zone de ${fmt((z.w * p.mm) / 10)} × ${fmt((z.h * p.mm) / 10)} cm.</p>${mapSvg(p, z)}<p>Plan de repérage réduit ou agrandi. Colle un carré de ${p.mm} mm par case numérotée. Laisse les autres vides. Vérifie les raccords.</p>`,
+        ) + tables(z.cells, title + ' · Couleurs')
+    }
+  return out
+}
+function printSet(which) {
+  let style =
+    $('paper') || document.head.appendChild(document.createElement('style'))
+  style.id = 'paper'
+  style.textContent = '@page{size:' + format + ' portrait;margin:12mm}'
+  document.querySelector('article').innerHTML =
+    tab === 'hoshi' ? printH(S.h, which) : printP(S.p, which)
+  setTimeout(() => window.print(), 150)
+}
+</script><script>let instrument = 0,
+  marks = [],
+  anchor = null,
+  drag = -1,
+  span = 42
+const models = [
+  'Mobile en carton',
+  'Cadre de bambou',
+  'Prisme à claire-voie',
+  'Vitrail géométrique',
+  'Panneaux translucides',
+  'Nuit étoilée',
+]
+const modelTimes = [
+  'Facile · 40 min',
+  'Intermédiaire · 55 min',
+  'Intermédiaire · 2 × 45 min',
+  'Intermédiaire · 2 × 55 min',
+  'Intermédiaire · 2 × 55 min',
+  'Extension illustrée · 2 × 55 min',
+]
+function setModel(i) {
+  let h = S.h
+  h.kind = i
+  h.faces = i >= 3
+  if (i === 3 || i === 5) h.art = bitmap(sprite(i === 3 ? 9 : 10), 16)
+  if (i === 5) h.tint = '#64518b'
+  else h.tint = '#ffdb94'
+  h.showMass = false
+  render()
+}
+function moveVertex(v) {
+  let h = S.h,
+    [a, b, c] = h.v,
+    u = sub(b, a),
+    w = sub(c, a),
+    d = sub(h.pin, a),
+    det = (p, q) => p[0] * q[1] - p[1] * q[0],
+    k = det(u, w)
+  if (!valid(v)) return false
+  h.pin = add(
+    v[0],
+    add(
+      mul(sub(v[1], v[0]), det(d, w) / k),
+      mul(sub(v[2], v[0]), det(u, d) / k),
+    ),
+  )
+  h.v = v
+  h.shape = 4
+  marks = []
+  anchor = null
+  h.first = null
+  return true
+}
+function lengthSet(i, x) {
+  let v = structuredClone(S.h.v),
+    j = (i + 1) % 3
+  v[j] = add(v[i], mul(sub(v[j], v[i]), x / dist(v[i], v[j])))
+  if (!moveVertex(v))
+    toast(
+      'Hors du cadre ou triangle trop plat. Déplace d’abord le premier sommet.',
+    )
+  render()
+}
+function instruments(h) {
+  return `<div class="tools">${[step ? 'Construire' : 'Fixer S', 'Sommets', 'Règle', 'Compas'].map((v, i) => btn(v, 'instrument=' + i + ';anchor=null;render()', instrument === i ? 'on' : '')).join('')}${btn('Effacer les traits', 'anchor=null;marks=[];render()')}</div>
+ <small>${['', 'Glisse A, B ou C. Les points déjà construits suivent le triangle.', 'Choisis deux points pour mesurer et tracer.', 'Indique le rayon, puis touche le centre du cercle.'][instrument]}</small>
+ ${instrument === 3 ? num('Rayon (mm)', span, 1, 175, 'if(this.checkValidity())span=+this.value') : ''}
+ <details><summary>Régler les côtés</summary>Le deuxième sommet glisse sur la demi-droite. Les autres longueurs peuvent changer.<div class="row">${geometry(
+   h.v,
+ )
+   .lengths.map(
+     (l, i) =>
+       `<label>${['AB', 'BC', 'CA'][i]} (mm)<input type="number" step=".1" value="${l.toFixed(1)}" onchange="lengthSet(${i},+this.value)"></label>`,
+   )
+   .join('')}</div></details>`
+}
+function operate(p, e) {
+  let h = S.h,
+    pick = h.v.findIndex((a) => dist(a, p) < 6)
+  if (instrument === 1) {
+    if (e.type === 'pointerdown') {
+      drag = pick
+      return
+    }
+    if (drag < 0) return
+    let v = structuredClone(h.v)
+    v[drag] = p.map(Math.round)
+    moveVertex(v)
+  } else {
+    if (pick >= 0) p = h.v[pick]
+    if (instrument === 3) marks.push([p, span])
+    else if (anchor) {
+      marks.push([anchor, p])
+      anchor = null
+    } else anchor = p
+  }
+  if (step) $('board').innerHTML = diagram(h, true)
+  else live()
+}
+function auxiliary(h) {
+  let s =
+    h.support && !step
+      ? `<circle cx="${h.pin[0]}" cy="${h.pin[1]}" r="${h.radius}" fill="#64a78838" stroke="#477f60" stroke-width=".6"/>`
+      : ''
+  return (
+    s +
+    (anchor
+      ? `<circle cx="${anchor[0]}" cy="${anchor[1]}" r="2" fill="#358fb0"/>`
+      : '') +
+    marks
+      .map(([a, b]) =>
+        Array.isArray(b)
+          ? `<path d="M${point(a)}L${point(b)}" stroke="#3567a3" stroke-width=".55"/><text font-size="5" x="${mean([a, b])[0]}" y="${mean([a, b])[1]}" fill="#234476">${fmt(dist(a, b))} mm</text>`
+          : `<circle cx="${a[0]}" cy="${a[1]}" r="${b}" stroke="#3b7d9d" stroke-width=".45" fill="none"/>`,
+      )
+      .join('')
+  )
+}
+function labPanel(h) {
+  let f = physics(h)
+  return `<div class="tools">${btn('Suspension', 'S.h.support=false;render()', !h.support ? 'on' : '')}${btn('Sur support', 'S.h.support=true;render()', h.support ? 'on' : '')}${btn(h.showMass ? 'Masquer M' : 'Révéler M', 'S.h.showMass=!S.h.showMass;render()')}</div>
+ ${h.support ? num('Rayon du disque (mm)', h.radius, 1, 50, "mass('radius',this)") + '<p>Le disque vert représente le pied d’un socle rigide solidaire. La verticale de M doit tomber à l’intérieur.</p>' : ''}
+ <details><summary>Masses, contrepoids et suspension</summary><div class="row">${(f.flat
+   ? [['rise', 'Hauteur de bride (mm)', 10, 150]]
+   : [
+       ['level', 'Perle · % depuis le haut', 0, 100],
+       ['level2', 'Contrepoids · %', 0, 100],
+     ]
+ )
+   .concat(h.kind === 1 ? [['linear', 'Bambou (g/m)', 1, 100]] : [], [
+     ['weight2', 'Contrepoids (g)', 0, 50],
+   ])
+   .map(([k, t, a, b]) => num(t, h[k], a, b, "mass('" + k + "',this)"))
+   .join(
+     '',
+   )}<label>Sur le sommet<select onchange="S.h.corner2=+this.value;render()">${options([...abc], h.corner2)}</select></label></div>
+ <table>${f.items.map((o) => '<tr><td>' + o.name + '</td><td>' + fmt(o.m) + ' g</td></tr>').join('')}</table></details>`
+}
+function measureLive(h, f) {
+  if (h.support)
+    $('angle').textContent =
+      Math.abs(f.margin) < 1e-7 ? 'Limite' : f.margin > 0 ? 'Stable' : 'Bascule'
+  $('measure').textContent =
+    'Masse ' +
+    fmt(f.total) +
+    ' g · ' +
+    (h.showMass
+      ? 'M (' +
+        f.c.map(fmt).join(' ; ') +
+        ') · ' +
+        (h.support
+          ? 'Marge ' + fmt(f.margin)
+          : 'Écart SM ' + fmt(dist(f.c, h.pin))) +
+        ' mm'
+      : 'Déplace S et teste ta prévision.')
+}
+function beads(h, project) {
+  return physics(h)
+    .items.filter((o) => ['Perle', 'Contrepoids'].includes(o.name))
+    .map((o) => {
+      let [x, y] = project(o.xyz)
+      return `<circle cx="${x}" cy="${y}" r="5" fill="${o.name === 'Perle' ? '#ad2648' : '#406b89'}" stroke="white"/>`
+    })
+    .join('')
+}
+function foot(h, project) {
+  let [x, y] = project([...h.pin, h.kind < 2 ? 0 : h.height])
+  return `<ellipse cx="${x}" cy="${y}" rx="${h.radius}" ry="${0.42 * h.radius}" fill="#559981bb" stroke="#fff"/>`
+}
+function flatView(h, key, yaw) {
+  let f = physics(h),
+    a = (yaw * Math.PI) / 180
+  function pr(p) {
+    let [x, y, z] = f.rotate(p)
+    return [
+      x * Math.cos(a) - y * Math.sin(a),
+      0.68 * z + 0.7332 * (x * Math.sin(a) + y * Math.cos(a)),
+    ]
+  }
+  let vertices = h.v.map((p) => pr([...p, 0])),
+    outline = vertices.map(point).join(' '),
+    center = mean(vertices)
+  let scale = Math.min(1.7, 175 / Math.max(...vertices.map(norm), h.radius))
+  return `<svg viewBox="0 0 480 400"><svg width="480" height="400" viewBox="770 0 215 170">${sky(key)}</svg><g transform="translate(240 195) scale(${scale})"><polygon points="${outline}" stroke="#b87747" stroke-width="4" fill="${h.kind === 1 ? 'none' : h.tint}"/>${h.kind === 0 ? `<clipPath id="tri${key}"><polygon points="${outline}"/></clipPath><image clip-path="url(#tri${key})" x="${center[0] - 22}" y="${center[1] - 22}" width="44" height="44" href="${h.art}"/>` : ''}${h.support ? foot(h, pr) : '<path d="M0 -450V0' + vertices.map((v) => 'M0 0L' + point(v)).join('') + '" stroke="#fff4d8" fill="none"/>'}${beads(h, pr)}</g></svg>`
+}
+function recipe(h, blank) {
+  let { area, lengths } = geometry(h.v),
+    f = physics(h),
+    flat = f.flat
+  let lines = h.v.map((v) => Math.hypot(dist(h.pin, v), h.rise))
+  return page(
+    models[h.kind] + ' · ' + modelTimes[h.kind],
+    `<svg width="158mm" height="61mm" viewBox="0 0 400 155"><g transform="translate(5 5)"><polygon points="${h.v.map(point).join(' ')}" fill="none" stroke="#834435"/>${flat ? h.v.map((v) => '<path d="M' + point(v) + 'L' + point(h.pin) + '" stroke="#427663" stroke-dasharray="3 2"/>').join('') : ''}</g><path d="M190 70h34l-8 -7m8 7l-8 7M240 73h128l-65 -30Z${flat ? 'M240 73L304 12L368 73M303 43L304 12' : 'M240 73v70h128V73M303 43v70L240 143M303 113L368 143'}" fill="none" stroke="#573640" stroke-width="2"/></svg>
+ <h3>Découper et assembler</h3>${h.kind === 1 ? 'Positionne les baguettes sur le patron. Découpe trois longueurs de ' + lengths.map(fmt).join(' / ') + ' mm. Lie les angles aux extrémités, puis retire le papier.' : (flat ? 'Une plaque' : 'Deux plaques') + ' de carton de ' + fmt(area / 100) + ' cm² chacune, ' + h.card + ' g/m². ' + (flat ? 'Décore la plaque à plat.' : 'Relie les sommets homologues par trois baguettes de ' + h.height + ' mm. ' + (h.faces ? 'Ajoute ' + fmt((lengths.reduce((a, b) => a + b) * h.height) / 100) + ' cm² de papier.' : 'Laisse les côtés ouverts.'))}
+ <h3>Équilibrer</h3>${flat ? 'Prépare trois brins de ficelle de longueurs utiles ' + lines.map(fmt).join(' / ') + ' mm depuis A, B et C. Ajoute de la marge pour les nœuds. Réunis-les à ' + h.rise + ' mm au-dessus de S.' : 'Fixe un fil de 30 cm au-dessus de S.'}
+ ${h.weight ? 'Perle de ' + h.weight + ' g en ' + abc[h.corner] + (flat ? '' : ' à ' + h.level + ' % depuis le haut') + '.' : ''}
+ ${h.weight2 ? 'Contrepoids de ' + h.weight2 + ' g en ' + abc[h.corner2] + (flat ? '' : ' à ' + h.level2 + ' % depuis le haut') + '.' : ''}
+ <p>Pour le montage sur support, retire les fils et solidarise un pied rigide léger de rayon ${h.radius} mm sous S. Vérifie que le centre de masse se projette dans le disque.</p><h3>À observer</h3>Trace les médianes. S et G coïncident-ils ? Est-ce suffisant pour l’équilibre ? Teste au-dessus d’une table. Décoration sans flamme. ${blank ? '' : 'S en mm depuis l’origine du patron (' + h.pin.map(fmt).join(' ; ') + ').'}`,
+  )
+}
+</script><script>const projectDefaults = {
+  pupils: 12,
+  groups: 4,
+  minutes: 40,
+  rate: 2,
+  wallW: 240,
+  wallH: 140,
+  sheetW: 210,
+  sheetH: 297,
+  stock: 20,
+  variant: 0,
+  stockColors: [],
+  material: 0,
+}
+function field(key, title, min, max) {
+  return num(title, S.p[key], min, max, 'configure("' + key + '",this)')
+}
+function configure(k, e) {
+  let p = S.p
+  if (!e.checkValidity() || !e.value)
+    return toast('Vérifie les bornes du champ.')
+  p[k] = +e.value
+  if (k === 'pupils' || k === 'groups') {
+    p.groups = Math.min(p.groups, p.pupils)
+    allocate(p)
+  }
+  render()
+}
+function allocate(p) {
+  // Découpage régulier fin, puis affectation gloutonne des zones les plus lourdes.
+  p.cols = p.rows = Math.min(
+    p.n,
+    8,
+    Math.max(2, Math.ceil(Math.sqrt(p.groups * 3))),
+  )
+  let load = Array(p.groups).fill(0)
+  p.names = {}
+  let cost = (z) => z.cells.filter(Boolean).length + 0.05 * z.cells.length
+  for (let z of zones(p).sort((a, b) => cost(b) - cost(a))) {
+    let i = load.indexOf(Math.min(...load))
+    p.names[z.id] = 'G' + (i + 1)
+    load[i] += cost(z)
+  }
+}
+function roster(p) {
+  let zs = zones(p),
+    groups = Array.from({ length: p.groups }, (_, i) => ({
+      id: 'G' + (i + 1),
+      zones: [],
+      jobs: [],
+      people: [],
+    }))
+  for (let i = 0; i < p.pupils; i++)
+    groups[i % p.groups].people.push({
+      id: 'E' + String(i + 1).padStart(2, '0'),
+      jobs: [],
+    })
+  zs.forEach((z, i) => {
+    let g = groups.find((g) => g.id === p.names[z.id]) || groups[i % p.groups]
+    g.zones.push(z.id)
+    z.cells.forEach((c, j) => {
+      if (c)
+        g.jobs.push({
+          x: z.x + (j % z.w),
+          y: z.y + Math.floor(j / z.w),
+          c,
+          z: z.id,
+        })
+    })
+  })
+  for (let g of groups)
+    g.jobs.forEach((job, i) => g.people[i % g.people.length].jobs.push(job))
+  return groups
+}
+function simulator(p) {
+  let m = metrics(p),
+    side = m[1],
+    high = ((p.lines || p.n) * p.mm) / 10,
+    fits = side <= p.wallW && high <= p.wallH,
+    q = supply(p),
+    c = counts(p.cells),
+    req = Object.values(c).reduce((a, v) => a + Math.ceil(v / q.cap), 0)
+  let w = Math.max(p.wallW, side),
+    h = Math.max(p.wallH, high)
+  return `<section class="box"><h2>Projection sur le mur</h2><div class="row">${field('wallW', 'Mur · largeur (cm)', 10, 1500)}${field('wallH', 'Hauteur (cm)', 10, 1500)}</div>
+ <svg viewBox="0 0 ${w} ${h}" style="width:100%;max-height:300px;background:#ffe5df;border-radius:12px"><rect width="${p.wallW}" height="${p.wallH}" fill="#bdcec6"/><image width="${side}" height="${high}" x="${Math.max(0, (p.wallW - side) / 2)}" y="${Math.max(0, (p.wallH - high) / 2)}" href="${bitmap(p.cells, p.n, '#ffffff')}" style="image-rendering:pixelated"/></svg>
+ <div class="${fits ? 'good' : 'err'}">${fits ? 'La fresque tient sur le mur.' : 'La fresque dépasse du mur.'} ${fmt(side)} × ${fmt(high)} cm · ${fmt(m[4] / 10000)} m²</div>
+ <h3>Stock de fabrication</h3><div class="row"><label>Matériau<select onchange="S.p.material=+this.value;render()">${options(['Papier', 'Carton', 'Feutrine'], p.material)}</select></label>${field('sheetW', 'Feuille · largeur (mm)', 100, 1200)}${field('sheetH', 'Hauteur (mm)', 100, 1200)}${field('stock', 'Feuilles en stock', 0, 9999)}</div>
+ <p>${q.across} × ${q.down} carrés par feuille pleine. ${req} feuilles nécessaires. ${req > p.stock ? 'Il en manque ' + (req - p.stock) + '.' : 'Stock total suffisant.'}</p>
+ <small>Coche les couleurs disponibles. Vérifie les quantités de chaque teinte dans le tableau.</small>
+ <div class="tools">${Object.keys(c)
+   .map(
+     (k) =>
+       `<label style="border-left:14px solid ${k};padding-left:5px"><input type="checkbox" ${p.stockColors.includes(k) ? 'checked' : ''} onchange="toggleStock('${k}')">${k}</label>`,
+   )
+   .join('')}</div>
+ <p>${Object.keys(c).filter((k) => !p.stockColors.includes(k)).length} couleurs à confirmer.</p></section>`
+}
+function toggleStock(k) {
+  let p = S.p
+  p.stockColors = p.stockColors.includes(k)
+    ? p.stockColors.filter((c) => c !== k)
+    : [...p.stockColors, k]
+  render()
+}
+function teamPanel(p) {
+  let g = roster(p)
+  return `<section class="box"><h2>Projet collectif</h2><div class="row">${field('pupils', 'Élèves', 1, 48)}${field('groups', 'Groupes', 1, p.pupils)}${field('minutes', 'Temps (min)', 1, 300)}${field('rate', 'Carrés / élève / min', 1, 20)}</div>
+ <div class="tools">${btn('Répartir par charge', 'allocate(S.p);render()', 'primary')}${btn('Projet individuel', 'S.p.groups=S.p.pupils=1;allocate(S.p);render()')}</div>
+ <p>Pour déplacer une zone, inscris G1, G2… dans son champ. Les champs vides ou libres suivent la répartition cyclique.</p>
+ <table><tr><th>Équipe</th><th>Élèves</th><th>Carrés</th><th>Durée estimée</th></tr>${g
+   .map((a) => {
+     let t = Math.ceil(a.jobs.length / a.people.length / p.rate)
+     return `<tr><td>${a.id}</td><td>${a.people.map((k) => k.id).join(', ')}</td><td>${a.jobs.length}</td><td>${t} min ${t > p.minutes ? '· dépassement' : ''}</td></tr>`
+   })
+   .join('')}</table>
+ <small>Estimation hors préparation et raccords. Chaque fiche élève indique les cases à poser.</small><div class="tools">${btn('Fiches groupes', 'printSet("groups")')}${btn('Fiches élèves', 'printSet("people")')}</div></section>`
+}
+function assignmentPages(p, people) {
+  let out = '',
+    colors = Object.keys(counts(p.cells))
+  for (let g of roster(p))
+    for (let who of people ? g.people : [g]) {
+      let jobs = who.jobs,
+        qty = counts(jobs.map((j) => j.c))
+      for (let i = 0; i < Math.max(1, jobs.length); i += 96) {
+        let subset = jobs.slice(i, i + 96)
+        out += page(
+          'Équipe ' +
+            g.id +
+            (people ? ' · ' + who.id : ' · ensemble') +
+            ' / ' +
+            (i / 96 + 1),
+          `<p>Zones ${g.zones.join(' · ') || 'aucune'} · ${jobs.length} carrés de ${p.mm} mm. ${p.minutes} min.</p>
+ <p>Repérage global depuis le coin supérieur gauche. Aligne les bords sur le plan général. Chaque entrée donne ligne, colonne et code couleur.</p><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1mm;font-size:9pt">${subset.map((j) => `<span style="border-left:3mm solid ${eco ? '#ddd' : j.c};padding:1mm">L${j.y + 1} C${j.x + 1} · n°${colors.indexOf(j.c) + 1}</span>`).join('')}</div>${!jobs.length ? 'Vérifie les raccords et les zones vides.' : ''}`,
+        )
+      }
+      let a = jobs.map((j) => j.c)
+      for (let i = 0; i < Object.keys(qty).length; i += 20)
+        out += page(who.id + ' · Quantités totales', materials(p, a, i, i + 20))
+    }
+  return out
+}
+function sizeControl(p) {
+  return `<details><summary>Définir une autre dimension ou une échelle</summary><p>Les pixels restent carrés. Une seule donnée fixe le côté du pixel. La longueur doit correspondre à un nombre entier de millimètres par pixel.</p>
+ <select id="target">${options(['Largeur finale (cm)', 'Hauteur finale (cm)', 'Coefficient'], 0)}</select> <input type="number" step="any" id="size" style="width:100px">${btn('Appliquer', 'setSize()')}</details>
+ <label>Variante<select onchange="S.p.variant=+this.value;invalidate();render()">${options(['Dimensions en cm', 'Conversion en mètres', 'Défi des aires'], p.variant)}</select></label>`
+}
+function setSize() {
+  let p = S.p,
+    x =
+      +$('size').value *
+      ($('target').value === '2'
+        ? 5
+        : 10 / ($('target').value === '1' ? p.lines || p.n : p.n))
+  if (Math.abs(x - Math.round(x)) > 1e-7 || !inRange(Math.round(x), 5, 100))
+    return toast(
+      'Choisis une taille compatible avec des pixels entiers de 5 à 100 mm.',
+    )
+  p.mm = Math.round(x)
+  invalidate()
+  render()
+}
+function expected(p) {
+  let m = metrics(p)
+  if (p.variant === 1) m[1] /= 100
+  if (p.variant === 2) m[0] **= 2
+  return m
+}
+</script><script>const release = '2.2.0',
+  modes = ['Découverte guidée', 'Activité assignée', 'Création autorisée']
+const baseH = {
+  kind: 4,
+  linear: 6,
+  rise: 65,
+  radius: 14,
+  level: 50,
+  level2: 100,
+  weight2: 0,
+  corner2: 1,
+  showMass: false,
+  support: false,
+}
+const uid = () =>
+  globalThis.crypto?.randomUUID?.() ||
+  Date.now().toString(36) + Math.random().toString(36).slice(2)
+function enrich(s, params = {}) {
+  extensions(s)
+  s.version = release
+  s.course ??= { mode: 0, required: [[], []] }
+  if (inRange(params.mode, 0, 2)) s.course.mode = params.mode
+  if (Array.isArray(params.required))
+    s.course.required = structuredClone(params.required)
+  for (let [o, defaults] of [
+    [s.h, baseH],
+    [s.p, projectDefaults],
+    ...s.gallery.map((a) => [
+      a.work,
+      a.type === 'hoshi' ? baseH : projectDefaults,
+    ]),
+  ]) {
+    if (o.v && o.kind == null) o.kind = o.faces ? 4 : 2
+    for (let k in defaults) o[k] ??= structuredClone(defaults[k])
+    o.id ??= uid()
+    o.revision ??= 1
+    o.visits ??= []
+    o.author ??= s.context.eleve
+  }
+  return s
+}
+function validateExtra(s) {
+  enrich(s, config.params)
+  function requireValid(x) {
+    if (!x) throw Error('Paramètre non valide')
+  }
+  requireValid(
+    inRange(s.course.mode, 0, 2) &&
+      Array.isArray(s.course.required) &&
+      s.course.required.length === 2 &&
+      s.course.required.every(
+        (a) => Array.isArray(a) && a.every((i) => inRange(i, 0, 3)),
+      ),
+  )
+  for (let o of [s.h, s.p, ...s.gallery.map((x) => x.work)]) {
+    if (o.palette)
+      requireValid(Array.isArray(o.palette) && o.palette.every(color))
+    if (o.layers)
+      requireValid(
+        Array.isArray(o.layers.images) &&
+          o.layers.images.length <= 5 &&
+          o.layers.images.every(
+            (x) =>
+              typeof x === 'string' && x.startsWith('data:image/png;base64,'),
+          ),
+      )
+    requireValid(
+      Array.isArray(o.visits) &&
+        typeof o.id === 'string' &&
+        typeof o.author === 'string' &&
+        inRange(o.revision, 1, 1e8),
+    )
+    for (let [k, min, max] of o.v
+      ? [
+          ['kind', 0, 5],
+          ['linear', 1, 100],
+          ['rise', 10, 150],
+          ['radius', 1, 50],
+          ['level', 0, 100],
+          ['level2', 0, 100],
+          ['weight2', 0, 50],
+          ['corner2', 0, 2],
+        ]
+      : [
+          ['pupils', 1, 48],
+          ['groups', 1, o.pupils],
+          ['minutes', 1, 300],
+          ['rate', 1, 20],
+          ['wallW', 10, 1500],
+          ['wallH', 10, 1500],
+          ['sheetW', 100, 1200],
+          ['sheetH', 100, 1200],
+          ['stock', 0, 9999],
+          ['variant', 0, 2],
+          ['material', 0, 2],
+        ])
+      requireValid(inRange(o[k], min, max))
+    if (!o.v)
+      requireValid(Array.isArray(o.stockColors) && o.stockColors.every(color))
+  }
+  return s
+}
+const cues = [
+  [
+    'Essaie deux positions du fil et prédis le sens de la pente.',
+    'Construis les milieux avant de tracer les médianes.',
+    'Compose le décor. L’encre est supposée sans masse.',
+    'Imprime, vérifie l’équilibre puis propose ta création.',
+  ],
+  [
+    'Dessine un motif en gardant quelques cases vides.',
+    'Compare le modèle et la fresque. Justifie chaque conversion.',
+    'Vérifie le mur, le stock et les raccords entre groupes.',
+    'Fabrique les zones, joins une photo puis soumets ta fresque.',
+  ],
+]
+function requirements() {
+  return S.course.required[tab === 'hoshi' ? 0 : 1]
+}
+function done(i) {
+  let o = current()
+  return (
+    o.manual ||
+    (i === 1 ? (tab === 'hoshi' ? o.done === 7 : o.pass) : o.visits.includes(i))
+  )
+}
+function setupCourse() {
+  let a = tab === 'hoshi' ? 0 : 1
+  dialog.innerHTML = `<h2>Parcours · ${registry[tab][0]}</h2><p>Configuration locale de démonstration. En activité assignée, les étapes cochées sont requises pour la soumission.</p>
+ <select id="mode">${options(modes, S.course.mode)}</select><div class="tools">${registry[tab][2].map((t, i) => `<label><input id="req${i}" type="checkbox" ${requirements().includes(i) ? 'checked' : ''}>${t}</label>`).join('')}</div>
+ <p>L’étape 2 exige une réussite. Les autres étapes enregistrent la visite. La validation des calculs Pixel reste requise avant la fabrication.</p>
+ ${btn('Appliquer', 'S.course.mode=+$("mode").value;S.course.required[' + a + ']=[0,1,2,3].filter(i=>$("req"+i).checked);dialog.close();render()', 'primary')}`
+  dialog.showModal()
+}
+function ribbon() {
+  let h = tab === 'hoshi',
+    o = current(),
+    a = h ? 0 : 1
+  if (!o.visits.includes(step)) o.visits.push(step)
+  return `<div class="between ribbon"><div class="row">${config.params?.locked ? modes[S.course.mode] : btn(modes[S.course.mode] + ' ▾', 'setupCourse()')}${
+    S.course.mode === 0
+      ? cues[a][step]
+      : S.course.mode === 1
+        ? 'Obligatoire · ' +
+          (requirements()
+            .map((i) => (done(i) ? '✓ ' : '○ ') + registry[tab][2][i])
+            .join(' · ') || 'au choix')
+        : 'Brouillon privé'
+  } </div>
+ <div class="row">${h ? `<select aria-label="Modèle" onchange="setModel(+this.value)">${options(models, o.kind)}</select><small>${modelTimes[o.kind]}</small>` : ''}
+ ${btn('Studio artistique', 'studio()', 'primary')}${btn('Portfolio', 'portfolio()')}</div></div>`
+}
+function snapshot(s = S) {
+  return ['hoshi', 'pixel'].map((type, i) => {
+    let o = i ? s.p : s.h,
+      f = i ? null : physics(o),
+      a = s.gallery.filter((a) => a.work.id === o.id).at(-1)
+    return {
+      id: o.id,
+      type,
+      version: release,
+      revision: o.revision,
+      author: o.author,
+      context: s.context,
+      math: i
+        ? { size: o.n, mm: o.mm, metrics: metrics(o) }
+        : {
+            vertices: o.v,
+            components: f.items,
+            support: o.support,
+            margin: f.margin,
+            angle: f.angle,
+          },
+      art: i ? { colors: counts(o.cells) } : { paper: o.tint },
+      preview: i ? bitmap(o.cells, o.n) : o.art,
+      files: ['JSON', 'PNG', 'PDF'],
+      status: 'draft',
+      lastSubmission: a?.status || null,
+    }
+  })
+}
+function download(name, data, mime) {
+  let a = document.createElement('a')
+  a.download = name
+  a.href = URL.createObjectURL(new Blob([data], { type: mime }))
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000)
+}
+function portfolio() {
+  dialog.innerHTML = `<div class="between"><h2>Mon portfolio</h2>${btn('Fermer', 'dialog.close()')}</div>${snapshot()
+    .map(
+      (a, i) =>
+        `<div class="row note"><img style="image-rendering:pixelated" width="72" src="${a.preview}"><div><b>${registry[a.type][0]}</b><br>${esc(a.author)} · version ${a.revision}<br><small>${esc(a.id)}</small><br>${btn('Ouvrir', "dialog.close();openTab('" + a.type + "')")}${btn('PNG', 'savePng(' + i + ')')}</div></div>`,
+    )
+    .join('')}${Object.keys(S.extra)
+    .map((t) => btn(extraNames[t], "dialog.close();openTab('" + t + "')"))
+    .join(
+      ' ',
+    )}<hr>${btn('Exporter le dossier JSON', 'exportJSON()', 'primary')} ${btn('Nouvelle version de cet atelier', 'current().revision++;dialog.close();render()')}`
+  dialog.showModal()
+}
+function savePng(i) {
+  let a = document.createElement('a')
+  a.download = (i ? 'fresque' : 'motif') + '.png'
+  a.href = snapshot()[i].preview
+  a.click()
+}
+</script><script>const additions = [
+  [
+    'Soleil levant',
+    'Jardin japonais',
+    'Cadre le soleil avec une porte et laisse respirer le ciel.',
+  ],
+  [
+    'Luciole',
+    'Forêt enchantée',
+    'Fais varier la hauteur des arbres et ajoute une lumière.',
+  ],
+  ['Okami', 'Shiba', 'Deux oreilles pointues équilibrent le museau.'],
+  ['Momiji', 'Panda roux', 'Découpe un masque clair dans un pelage roux.'],
+  ['Baleine', 'Océan', 'Mets en valeur la silhouette avec un jet clair.'],
+  ['Élixir', 'Potions', 'Fais briller le verre avec une ligne blanche.'],
+  [
+    'Prisme de nuit',
+    'Cristaux',
+    'Choisis une direction de lumière pour les facettes.',
+  ],
+  ['Le trésor', 'Coffres', 'Place une serrure dorée au centre.'],
+  ['Hana', 'Personnages chibi', 'Agrandis la tête par rapport au corps.'],
+  ['Pocket', 'Consoles', 'Équilibre la croix et les boutons.'],
+]
+themes.push(...additions)
+let layout = 0,
+  idea = 0
+function motif(t, n, b = 0, arr = layout) {
+  if (arr === 1) {
+    let s = Math.floor(n / 2),
+      a = motif(t, s, b, 0)
+    return Array.from(
+      { length: n * n },
+      (_, i) => a[(Math.floor(i / n) % s) * s + ((i % n) % s)],
+    )
+  }
+  if (arr === 2) {
+    let s = Math.ceil(n * 0.7),
+      a = motif(t, s, b, 0),
+      d = motif(t, n - s, b, 0)
+    return Array.from({ length: n * n }, (_, i) => {
+      let x = i % n,
+        y = Math.floor(i / n)
+      return x < s && y < s
+        ? a[y * s + x]
+        : x >= s && y >= s
+          ? d[(y - s) * (n - s) + x - s]
+          : ''
+    })
+  }
+  if (t < 12) return sprite(t, n, b)
+  let P = palettes[b]
+  return Array.from({ length: n * n }, (_, i) => {
+    let x = Math.floor((((i % n) + 0.5) * 16) / n),
+      y = Math.floor(((Math.floor(i / n) + 0.5) * 16) / n),
+      u = Math.min(x, 15 - x),
+      d = 7.5 - u,
+      k = -1
+    let box = (a, c, w, h, col) => {
+        if (x >= a && x < a + w && y >= c && y < c + h) k = col
+      },
+      disc = (a, c, r, col) => {
+        if (Math.hypot(x - a, y - c) < r) k = col
+      }
+    switch (t) {
+      case 12:
+        disc(8, 7, 4, 3)
+        box(0, 2, 16, 2, 0)
+        box(2, 4, 12, 1, 1)
+        if (u === 3 || u === 4) box(0, 4, 16, 10, 1)
+        box(1, 6, 14, 1, 1)
+        box(0, 14, 16, 1, 5)
+        break
+      case 13:
+        for (let [a, c] of [
+          [4, 3],
+          [11, 1],
+        ]) {
+          box(a, 10, 1, 5, 0)
+          if (
+            y >= c &&
+            y <= 11 &&
+            Math.abs(a - x) <= ((y - c) % 4) / 2 + Math.floor((y - c) / 4) + 0.5
+          )
+            k = 5
+        }
+        disc(6, 9, 1.5, 3)
+        disc(1, 4, 1, 3)
+        break
+      case 14:
+      case 15:
+        disc(u, 7, 0, 1)
+        if (y > 1 && y < 8 && Math.abs(u - 3) <= Math.floor(y / 2) - 1)
+          k = t === 14 ? 2 : 0
+        if (t === 15) disc(3, 4, 2.7, 4)
+        if (Math.hypot(d, (y - 9) * 1.12) < 6.2) k = t === 14 ? 2 : 1
+        if (k >= 0 && y >= 10 && y >= 13 - u) k = 4
+        if (
+          (y === 7 && u === 5) ||
+          (t === 15 && u >= 2 && u <= 4 && y === 12 - u)
+        )
+          k = 4
+        if ((u === 5 && y === 9) || (u === 7 && y === 11)) k = 0
+        break
+      case 16:
+        disc(6, 9, 5, 6)
+        box(7, 9, 7, 3, 6)
+        box(13, 7, 2, 4, 6)
+        box(3, 12, 6, 2, 4)
+        box(3, 8, 1, 1, 0)
+        box(6, 1, 1, 3, 5)
+        box(4, 1, 1, 1, 5)
+        box(8, 1, 1, 1, 5)
+        break
+      case 17:
+        disc(7.5, 10, 5, 6)
+        disc(7.5, 10, 4, 4)
+        box(6, 3, 4, 5, 4)
+        box(5, 2, 6, 2, 2)
+        if (k >= 0 && y >= 9 && u >= 4 && y < 14) k = 1
+        box(5, 9, 1, 2, 4)
+        break
+      case 18:
+        if (d + Math.abs(y - 6) * 0.65 < 6 && y > 1)
+          k = y < 6 ? 4 : x < 6 ? 6 : x < 10 ? 5 : 7
+        break
+      case 19:
+        box(1, 4, 14, 10, 0)
+        box(2, 5, 12, 3, 2)
+        box(2, 9, 12, 4, 1)
+        box(6, 7, 4, 4, 3)
+        box(7, 8, 2, 2, 0)
+        break
+      case 20:
+        disc(7.5, 6, 5.6, 0)
+        box(4, 5, 8, 5, 4)
+        if (u === 5) box(0, 6, 16, 2, 0)
+        box(5, 10, 6, 4, 1)
+        box(4, 13, 8, 1, 1)
+        box(4, 3, 3, 2, 2)
+        box(5, 4, 1, 1, 3)
+        break
+      case 21:
+        box(1, 3, 14, 10, 0)
+        box(2, 4, 12, 8, 7)
+        box(5, 5, 6, 4, 0)
+        box(6, 6, 4, 2, 5)
+        box(2, 9, 3, 1, 0)
+        box(3, 8, 1, 3, 0)
+        box(12, 9, 1, 1, 3)
+        box(11, 10, 1, 1, 1)
+    }
+    return P[k] || ''
+  })
+}
+const ideas = [
+  'Équilibre · Répartis deux masses de tailles différentes de part et d’autre du centre.',
+  'Contraste · Essaie une silhouette claire sur un fond sombre.',
+  'Répétition · Réutilise un motif à intervalles réguliers.',
+  'Symétrie · Construis une moitié et réfléchis-la.',
+  'Rythme · Alterne deux petits motifs et un grand.',
+  'Hiérarchie · Donne plus de place au sujet principal.',
+  'Harmonie · Choisis deux tons voisins et une couleur d’accent.',
+]
+function inspiration() {
+  return `<div class="box between"><div><h3>Un point de départ</h3>${ideas[idea]}<p>${themes[idea % themes.length][0]} · ${themes[idea % themes.length][2]}</p></div><div class="tools">${btn('Idée suivante', 'idea=(idea+1)%7;render()')}${btn('Créer librement', 'openTab("pixel");studio()', 'primary')}</div></div><div class="row"><label>Composition<select onchange="layout=+this.value;render()">${options(['Sujet central', 'Pavage × 4', 'Grand et petit'], layout)}</select></label>${palSelect()}<small>Motifs originaux librement inspirés · 22 sujets, 3 compositions, 3 palettes</small></div>`
+}
+async function studio() {
+  let o = current(),
+    h = tab === 'hoshi',
+    n = h ? 192 : Math.max(o.n, o.lines || 0),
+    blank = () => Array(n * n).fill(''),
+    base = h
+      ? o.art
+      : bitmap(
+          blank().map((_, i) =>
+            i % n < o.n ? o.cells[Math.floor(i / n) * o.n + (i % n)] || '' : '',
+          ),
+          n,
+        )
+  let restore = o.layers?.base === base && o.layers.n === n
+  let layers = restore ? o.layers.images : [base],
+    a = [],
+    active = 0,
+    past = [],
+    future = [],
+    pen = ink
+  for (let url of layers) {
+    let im = new Image()
+    im.src = url
+    await im.decode()
+    let c = document.createElement('canvas')
+    c.width = c.height = n
+    let g = c.getContext('2d')
+    g.imageSmoothingEnabled = false
+    g.drawImage(im, 0, 0, n, n)
+    let data = g.getImageData(0, 0, n, n).data
+    a.push(
+      blank().map((_, i) =>
+        data[4 * i + 3] < 100
+          ? ''
+          : '#' +
+            Array.from(data.slice(4 * i, 4 * i + 3), (x) =>
+              x.toString(16).padStart(2, '0'),
+            ).join(''),
+      ),
+    )
+  }
+  if (!restore) a.push(blank())
+  if (o !== current()) return
+  dialog.innerHTML = `<div class="between"><h2>Studio artistique · ${h ? 'Papier' : 'Pixels'}</h2><button id="leave">Annuler et fermer</button></div><div class="split"><div><canvas id="studio" width="576" height="576"></canvas><small>${!h && o.lines && o.lines !== o.n ? 'Seule la zone claire en haut à gauche sera conservée. ' : ''}Travaille sur le calque sélectionné. Les zones transparentes laissent voir les calques inférieurs. La translation coupe ce qui sort du cadre.</small></div>
+ <div><div class="tools"><select id="layer"></select><button id="addLayer">+ Calque</button><button id="empty">Vider</button></div>
+ <div class="row"><label>Outil<select id="pen">${options(['Crayon', 'Pinceau', 'Gomme', 'Pot', 'Segment', 'Rectangle', 'Ellipse', 'Motif', 'Pipette'], 0)}</select></label><label>Épaisseur<input id="thick" type="range" min="1" max="${h ? 25 : 5}" value="${h ? 8 : 2}"></label></div>
+ <div id="swatches" class="tools"></div><input type="color" value="${pen}" id="paintColor"> <button id="keep">Ajouter à ma palette</button>
+ <div class="row"><label>Symétrie<select id="mirror">${options(['Aucune', 'Axe vertical', 'Axe horizontal', 'Centrale', 'Deux axes'], 0)}</select></label><label>Tampon<select id="stamp">${options(
+   themes.map((x) => x[0]),
+   0,
+ )}</select></label></div>
+ <div class="tools"><button id="turn">Tourner 90°</button><button id="repeat">Répéter × 4</button><button id="flip">Miroir</button></div>
+ <div class="tools"><label>Δx<input type="number" value="1" id="tx"></label><label>Δy<input type="number" value="0" id="ty"></label><button id="shift">Translater</button></div>
+ <p></p><div class="tools"><button id="back">↶ Annuler</button><button id="forward">↷ Rétablir</button><button class="primary" id="commit">Appliquer</button></div>
+ <small>Jusqu’à 5 calques. Les retouches dans l’éditeur rapide aplatissent la composition.</small></div></div>`
+  dialog.showModal()
+  const c = $('studio'),
+    ctx = c.getContext('2d'),
+    size = 576 / n
+  const copy = () => [a.map((l) => l.slice()), active],
+    snap = () => {
+      past.push(copy())
+      if (past.length > 18) past.shift()
+      future = []
+    }
+  function merge() {
+    return a.reduce((s, l) => s.map((v, i) => l[i] || v), blank())
+  }
+  function show() {
+    $('layer').innerHTML = options(
+      a.map((_, i) => (i ? 'Calque ' + (i + 1) : 'Fond')),
+      active,
+    )
+    $('back').disabled = !past.length
+    $('forward').disabled = !future.length
+    ctx.clearRect(0, 0, 576, 576)
+    merge().forEach((v, i) => {
+      if (v) {
+        ctx.fillStyle = v
+        ctx.fillRect((i % n) * size, Math.floor(i / n) * size, size, size)
+      }
+    })
+    if (!h) {
+      ctx.fillStyle = '#3d364c88'
+      ctx.fillRect(o.n * size, 0, 576, 576)
+      ctx.fillRect(0, (o.lines || o.n) * size, 576, 576)
+      ctx.strokeStyle = '#57465e44'
+      ctx.beginPath()
+      for (let j = 0; j <= n; j++) {
+        ctx.moveTo(j * size, 0)
+        ctx.lineTo(j * size, 576)
+        ctx.moveTo(0, j * size)
+        ctx.lineTo(576, j * size)
+      }
+      ctx.stroke()
+    }
+  }
+  function paletteUI() {
+    $('swatches').innerHTML = ''
+    for (let color of [...new Set([...palettes[pal], ...(o.palette || [])])]) {
+      let b = document.createElement('button')
+      b.style.background = color
+      b.className = 'swatch'
+      b.title = color
+      b.onclick = () => (pen = $('paintColor').value = color)
+      $('swatches').append(b)
+    }
+  }
+  paletteUI()
+  show()
+  $('paintColor').oninput = (e) => (pen = e.target.value)
+  $('keep').onclick = () => {
+    o.palette = [...new Set([...(o.palette || []), pen])].slice(-16)
+    paletteUI()
+  }
+  $('layer').onchange = (e) => (active = +e.target.value)
+  $('addLayer').onclick = () => {
+    if (a.length === 5) return
+    snap()
+    a.push(blank())
+    active = a.length - 1
+    show()
+  }
+  $('empty').onclick = () => {
+    snap()
+    a[active] = blank()
+    show()
+  }
+  function undoLayer(from, to) {
+    if (!from.length) return
+    to.push(copy())
+    ;[a, active] = from.pop()
+    show()
+  }
+  $('back').onclick = () => undoLayer(past, future)
+  $('forward').onclick = () => undoLayer(future, past)
+  function transform(fn) {
+    snap()
+    let l = a[active]
+    a[active] = l.map((_, i) => {
+      let [x, y] = fn(i % n, Math.floor(i / n))
+      return x >= 0 && y >= 0 && x < n && y < n ? l[y * n + x] : ''
+    })
+    show()
+  }
+  $('turn').onclick = () => transform((x, y) => [y, n - 1 - x])
+  $('flip').onclick = () => transform((x, y) => [n - 1 - x, y])
+  $('shift').onclick = () =>
+    transform((x, y) => [
+      x - Math.trunc(+$('tx').value),
+      y - Math.trunc(+$('ty').value),
+    ])
+  $('repeat').onclick = () => transform((x, y) => [(2 * x) % n, (2 * y) % n])
+  let startPt, last, orig
+  function draw(e) {
+    let r = c.getBoundingClientRect(),
+      at = (u) => Math.max(0, Math.min(n - 1, Math.floor((u * n) / r.width))),
+      x = at(e.clientX - r.left),
+      y = at(e.clientY - r.top),
+      t = +$('pen').value,
+      m = +$('mirror').value
+    if (e.type === 'pointerdown') {
+      if (t === 8) {
+        pen = $('paintColor').value = merge()[y * n + x] || pen
+        $('pen').value = 0
+        return
+      }
+      c.setPointerCapture(e.pointerId)
+      snap()
+      orig = a[active].slice()
+      startPt = last = [x, y]
+    } else if (!c.hasPointerCapture(e.pointerId) || t === 3 || t === 7) return
+    if (t >= 4) a[active] = orig.slice()
+    let l = a[active],
+      R = t === 1 || t === 2 ? Math.floor(+$('thick').value / 2) : 0
+    function dot(X, Y, col = pen) {
+      X = Math.round(X)
+      Y = Math.round(Y)
+      if (X < 0 || Y < 0 || X >= n || Y >= n) return
+      let k = Y * n + X
+      for (let j of [
+        k,
+        ...(m === 1 || m === 4 ? [Y * n + n - 1 - X] : []),
+        ...(m === 2 || m === 4 ? [(n - 1 - Y) * n + X] : []),
+        ...(m >= 3 ? [n * n - 1 - k] : []),
+      ]) {
+        if (t === 3) flood(l, n, j, col)
+        else l[j] = t === 2 ? '' : col
+      }
+    }
+    function line(u, v, w, z) {
+      let steps = Math.max(1, Math.abs(w - u), Math.abs(z - v))
+      for (let i = 0; i <= steps; i++)
+        for (let dx = -R; dx <= R; dx++)
+          for (let dy = -R; dy <= R; dy++)
+            if (dx * dx + dy * dy <= R * R)
+              dot(
+                u + ((w - u) * i) / steps + dx,
+                v + ((z - v) * i) / steps + dy,
+              )
+    }
+    let [u, v] = startPt
+    if (t < 3) line(...last, x, y)
+    if (t === 3) dot(x, y)
+    if (t === 4) line(u, v, x, y)
+    if (t === 5) {
+      line(u, v, x, v)
+      line(x, v, x, y)
+      line(x, y, u, y)
+      line(u, y, u, v)
+    }
+    if (t === 6)
+      for (let k = 0; k < 8 * n; k++)
+        dot(
+          (u + x + (x - u) * Math.cos((k * Math.PI) / 4 / n)) / 2,
+          (v + y + (y - v) * Math.sin((k * Math.PI) / 4 / n)) / 2,
+        )
+    if (t === 7) {
+      let z = Math.max(8, n / 2)
+      motif(+$('stamp').value, z, pal, 0).forEach((v, i) => {
+        if (v) dot(x + (i % z) - z / 2, y + Math.floor(i / z) - z / 2, v)
+      })
+    }
+    last = [x, y]
+    show()
+  }
+  c.onpointerdown = c.onpointermove = draw
+  $('leave').onclick = () => dialog.close()
+  $('commit').onclick = () => {
+    remember()
+    let merged = merge(),
+      base = bitmap(merged, n)
+    if (h) o.art = base
+    else {
+      o.cells = o.cells.map(
+        (_, i) => merged[Math.floor(i / o.n) * n + (i % o.n)],
+      )
+      invalidate()
+    }
+    o.layers = { base, n, images: a.map((l) => bitmap(l, n)) }
+    dialog.close()
+    render()
+  }
+}
+</script><script>const solids = [
+  'Cube',
+  'Pavé droit',
+  'Prisme triangulaire',
+  'Pyramide à base carrée',
+  'Cylindre',
+]
+const toyCounts = [
+  [6, 12, 8],
+  [6, 12, 8],
+  [5, 9, 6],
+  [5, 8, 5],
+  [2, 0, 0],
+]
+const toys = ['Renard', 'Robot', 'Hana', 'Dragon', 'Panda roux']
+const toyMotifs = [0, 3, 20, 8, 15]
+function mesh(k, t, size = 30) {
+  let s = size,
+    d = k === 1 ? s * 0.65 : s,
+    H = k === 1 ? s * 1.2 : s,
+    theta = (t * Math.PI) / 2
+  let flat = k === 4
+  if (flat) {
+    let r = s / 2,
+      L = Math.PI * s,
+      facets = [],
+      arc = (x) => {
+        let a = (t * x) / r
+        return t ? [(r / t) * Math.sin(a), (r / t) * (1 - Math.cos(a))] : [x, 0]
+      }
+    for (let i = 0; i < 64; i++) {
+      let x = L * (i / 64 - 0.5),
+        y = x + L / 64
+      facets.push([
+        [...arc(x), 0],
+        [...arc(y), 0],
+        [...arc(y), H],
+        [...arc(x), H],
+      ])
+    }
+    for (let k of [0, 1])
+      facets.push(
+        Array.from({ length: 64 }, (_, i) => {
+          let a = (i * Math.PI) / 32,
+            u = r * (1 + Math.cos(a))
+          return [
+            r * Math.sin(a),
+            u * Math.sin(theta),
+            k * H + (2 * k - 1) * u * Math.cos(theta),
+          ]
+        }),
+      )
+    return facets
+  }
+  let v =
+    k === 2
+      ? [
+          [0, 0],
+          [s, 0],
+          [s / 2, (s * Math.sqrt(3)) / 2],
+        ]
+      : [
+          [0, 0],
+          [s, 0],
+          [s, d],
+          [0, d],
+        ]
+  let out = [v.map((p) => [...p, 0])]
+  for (let i = 0; i < v.length; i++) {
+    let a = v[i],
+      b = v[(i + 1) % v.length],
+      e = mul(sub(b, a), 1 / dist(a, b)),
+      u = [e[1], -e[0]]
+    function hinge(p, l, angle, z = 0) {
+      return [...add(p, mul(u, l * Math.cos(angle))), z + l * Math.sin(angle)]
+    }
+    if (k === 3) {
+      let beta = Math.atan2(H, -s / 2)
+      out.push([
+        [...a, 0],
+        [...b, 0],
+        hinge(mean([a, b]), Math.hypot(s / 2, H), t * beta),
+      ])
+    } else
+      out.push([[...a, 0], [...b, 0], hinge(b, H, theta), hinge(a, H, theta)])
+  }
+  if (k !== 3)
+    out.push(
+      v.map(([x, y]) => [
+        x,
+        -H * Math.cos(theta) - y * Math.cos(2 * theta),
+        H * Math.sin(theta) + y * Math.sin(2 * theta),
+      ]),
+    )
+  return out
+}
+function bounds(polys) {
+  let p = polys.flat(),
+    lo = [0, 1].map((i) => Math.min(...p.map((a) => a[i]))),
+    hi = [0, 1].map((i) => Math.max(...p.map((a) => a[i])))
+  return [...lo, ...sub(hi, lo)]
+}
+function toyArt(o, i) {
+  let t = o.decals[i] ?? (i === 1 ? o.character : -1)
+  return t < 0 ? '' : bitmap(motif(toyMotifs[t], 16, 0, 0), 16)
+}
+function solidSVG(o, printing = false) {
+  let k = o.solid,
+    roll = k === 4,
+    t = printing ? 0 : o.fold / 100,
+    s = o.size,
+    d = k === 1 ? s * 0.65 : s,
+    H = k === 1 ? 1.2 * s : s
+  let faces = mesh(k, t, s),
+    rad = (o.turn * Math.PI) / 180
+  if (printing && roll)
+    faces = [
+      [
+        [0, 0],
+        [Math.PI * s, 0],
+        [Math.PI * s, s],
+        [0, s],
+      ],
+      ...[0, 1].map((j) =>
+        Array.from({ length: 64 }, (_, i) => [
+          s * (j * 1.2 + 0.55) + (s / 2) * Math.cos((i * Math.PI) / 32),
+          1.65 * s + (s / 2) * Math.sin((i * Math.PI) / 32),
+        ]),
+      ),
+    ]
+  function proj([x, y, z]) {
+    if (printing) return [x, y, 0]
+    let a = x * Math.cos(rad) - y * Math.sin(rad),
+      b = x * Math.sin(rad) + y * Math.cos(rad)
+    return [a, b * 0.56 - z * 0.828, b * 0.828 + z * 0.56]
+  }
+  let P = faces.map((f) => f.map(proj)),
+    [x, y, w, h] = bounds(P)
+  let line = (a, b) =>
+    `<path d="M${point(a)}L${point(b)}" stroke="#674753" stroke-width=".34" fill="none" stroke-dasharray="1.5 1"/>`
+  let body = P.map((f, i) => {
+    let [X, Y, W, D] = bounds([f]),
+      id = roll ? (printing ? i : i < 64 ? 0 : i - 63) : i
+    let art = toyArt(o, id),
+      q = f.map((p) => point(p.slice(0, 2))).join(' '),
+      fill = printing && eco ? 'white' : o.colors[id]
+    let l = Math.min(W, D) * 0.65
+    let img =
+      art && !(eco && printing)
+        ? `<image href="${art}" x="${X + (W - l) / 2}" y="${Y + (D - l) / 2}" width="${l}" height="${l}" style="image-rendering:pixelated" clip-path="url(#clip${i})"/>`
+        : ''
+    if (!printing && roll && i < 64) img = ''
+    if (!printing && art && f.length === 4 && !roll) {
+      let [A, B, C] = f,
+        U = sub(B, A),
+        V = sub(C, B)
+      img = `<g transform="matrix(${U[0]} ${U[1]} ${V[0]} ${V[1]} ${A[0]} ${A[1]})"><image href="${art}" x=".15" y=".15" width=".7" height=".7" preserveAspectRatio="none"/></g>`
+    }
+    return {
+      z: mean(f)[2],
+      html: `<defs><clipPath id="clip${i}"><polygon points="${q}"/></clipPath></defs><polygon points="${q}" fill="${fill}" stroke="${printing ? '#3e3131' : roll && i < 64 ? fill : '#533745'}" stroke-width="${printing ? 0.23 : 0.4}"/>${img}`,
+    }
+  })
+    .sort((a, b) => a.z - b.z)
+    .map((x) => x.html)
+    .join('')
+  if (printing && !roll) {
+    let v = P[0].map((p) => p.slice(0, 2))
+    let edges = v.map((p, i) => [p, v[(i + 1) % v.length]])
+    if (k !== 3)
+      edges.push([
+        [0, -H],
+        [s, -H],
+      ])
+    for (let [a, b] of edges)
+      body +=
+        `<path d="M${point(a)}L${point(b)}" stroke="white" stroke-width=".65"/>` +
+        line(a, b)
+  }
+  if (!printing && roll && toyArt(o, 0)) {
+    let a = P[32],
+      center = mean([a[0], a[3]])
+    if (Math.sin(rad) >= -1 && Math.cos(rad) > 0)
+      body += `<image href="${toyArt(o, 0)}" x="${center[0] - s * 0.3}" y="${center[1] - s * 0.3}" width="${s * 0.6}" height="${s * 0.6}"/>`
+  }
+  return `<svg ${printing ? 'width="' + (w + 4) + 'mm" height="' + (h + 4) + 'mm"' : 'class="figure"'} viewBox="${x - 2} ${y - 2} ${w + 4} ${h + 4}">${body}</svg>`
+}
+function netQuiz(o) {
+  let labels = ['Faces planes', 'Arêtes rectilignes', 'Sommets'],
+    k = o.solid
+  let lesson = [
+    'Les faces sont des carrés.',
+    'Assemble les rectangles égaux par paires opposées.',
+    'Les deux triangles sont superposables.',
+    'Les quatre triangles ont une pointe commune.',
+    'La surface courbe se déroule en rectangle. On compte uniquement les arêtes droites.',
+  ][k]
+  let need = netLengths(o)
+  return `<h3>Vérifier le patron</h3><p>${lesson}</p><form onsubmit="verifyToy(event)"><div class="row">${labels.map((v, i) => num(v, o.guess?.[i] ?? '', 0, 30, '')).join('')}</div>
+ <p>${['Côté de la face qui ferme le cube', 'Largeur du couvercle, parallèle au grand côté', 'Côté du second triangle équilatéral', 'Hauteur oblique d’un triangle latéral', 'Largeur du rectangle à enrouler'][k]} en mm. La longueur de référence est ${o.size} mm${k === 4 ? ' (diamètre)' : k === 3 ? ' (côté et hauteur verticale)' : ''}.</p>
+ <input type="number" step="any" min=".1" required value="${o.guess?.[3] ?? ''}"> <button>Tester</button></form>
+ ${o.guess ? `<div class="${o.pass ? 'good' : 'err'}">${o.pass ? 'Le patron se ferme. ' + need.map(fmt).join(' · ') : o.guess.slice(0, 3).some((v, i) => v !== need[i]) ? 'Recompte les éléments sur le solide fermé.' : 'La pièce ne se raccorde pas. ' + (k === 4 ? 'Calcule le périmètre du disque.' : k === 3 ? 'Applique Pythagore avec le demi-côté.' : 'Compare les côtés en contact.')}</div>` : ''}`
+}
+function netLengths(o) {
+  return [
+    ...toyCounts[o.solid],
+    o.size * (o.solid === 3 ? Math.sqrt(1.25) : o.solid === 4 ? Math.PI : 1),
+  ]
+}
+function verifyToy(e) {
+  e.preventDefault()
+  let o = S.extra.toy
+  o.guess = [...e.target.querySelectorAll('input')].map((x) => +x.value)
+  o.pass = netLengths(o).every((v, i) => Math.abs(v - o.guess[i]) < 0.055)
+  o.tries++
+  render()
+}
+function paperUI(o) {
+  let n = [6, 6, 5, 5, 3][o.solid]
+  return `<div class="split"><section class="box"><div class="between"><h2>Du plan au volume</h2><select onchange="changeSolid(+this.value)">${options(solids, o.solid)}</select></div>
+ <div id="folding">${solidSVG(o)}</div><div class="between">${slider('fold', 'Pliage (%)', 0, 100)}${btn('Animer', 'animateFold()')}${slider('turn', 'Rotation', -180, 180)}</div>
+ <div class="row">${num('Référence (mm)', o.size, 20, 40, 'if(this.checkValidity()){current().size=+this.value;changeSolid(current().solid)}')}
+ <label>Face<select onchange="current().face=+this.value;render()">${options(
+   Array.from({ length: n }, (_, i) =>
+     o.solid === 4
+       ? ['Rectangle', 'Disque 1', 'Disque 2'][i]
+       : 'Face ' + (i + 1),
+   ),
+   o.face,
+ )}</select></label>
+ <input type="color" value="${o.colors[o.face]}" onchange="current().colors[current().face]=this.value;render()">
+ <label>Décor<select onchange="current().decals[current().face]=+this.value-1;render()">${options(['Sans motif', ...toys], (o.decals[o.face] ?? (o.face === 1 ? o.character : -1)) + 1)}</select></label></div>
+ <div class="tools">${toys.map((t, i) => btn(t, 'current().character=' + i + ';current().decals[current().face]=' + i + ';render()')).join('')}</div><small>Face 1 au centre du patron des polyèdres. Les vignettes dans la vue 3D servent de repères. Le patron imprimé fixe le sens du décor.</small></section><section class="box">${netQuiz(o)}${extraFooter()}</section></div>`
+}
+function changeSolid(k) {
+  Object.assign(S.extra.toy, {
+    solid: k,
+    face: k === 4 ? 0 : 1,
+    pass: false,
+    guess: null,
+  })
+  render()
+}
+function animateFold() {
+  let o = current(),
+    node = $('folding'),
+    start = performance.now()
+  function tick(now) {
+    if (!node.isConnected) return
+    o.fold = Math.min(100, Math.round((now - start) / 22))
+    $('rangefold').value = o.fold
+    node.innerHTML = solidSVG(o)
+    if (o.fold < 100) requestAnimationFrame(tick)
+    else save()
+  }
+  requestAnimationFrame(tick)
+}
+</script><script>const projects = [
+  'Envolée de colibris',
+  'Pavage',
+  'Rosace',
+  'Mandala',
+  'Vagues japonaises',
+  'Baï Jia Bei',
+  'Symétrie axiale',
+  'Symétrie centrale',
+]
+const rules = [
+  'Reporte les mêmes ailes par réflexion sur la verticale.',
+  'Répète la cellule par translations de 40 mm.',
+  'Répète le motif autour du centre par rotations égales.',
+  'Superpose deux couronnes de motifs avec un décalage d’un demi-pas.',
+  'Répète la vague par translation et décale une rangée sur deux de 20 mm.',
+  'Raccorde seize carrés de 40 mm. Tourne le motif d’un quart de tour entre voisins.',
+  'Construis le reflet par rapport à la droite verticale.',
+  'Construis le symétrique par rapport au centre du carré.',
+]
+function rotate2(p, a, c = [0, 0]) {
+  let [x, y] = sub(p, c)
+  return add(c, [
+    x * Math.cos(a) - y * Math.sin(a),
+    x * Math.sin(a) + y * Math.cos(a),
+  ])
+}
+function geometrySVG(o, blank = false, progress = 1) {
+  let t = o.project,
+    n = o.repeat,
+    P = palettes[o.scheme],
+    c = [80, 80],
+    body = '',
+    id = 0
+  function poly(a, k = 0) {
+    let q = a.map(point).join(' ')
+    body += `<polygon points="${q}" stroke="#543748" fill="${blank || ecoPrint ? 'none' : P[[2, 5, 3, 7, 1][k % 5]]}" stroke-width=".45" stroke-linejoin="round"/>`
+  }
+  let seed = o.points.map((p) => p.slice())
+  if (t === 0 || t >= 6) {
+    let base = seed.map(([x, y]) => [x * 1.7 + 6, 2 * y + 35])
+    poly(base)
+    if (!blank)
+      poly(
+        base.map(([x, y]) => [
+          x + (160 - 2 * x) * progress,
+          t === 7 ? y + (160 - 2 * y) * progress : y,
+        ]),
+        1,
+      )
+    if (t === 0) {
+      poly(
+        [
+          [80, 35],
+          [74, 71],
+          [80, 118],
+          [86, 71],
+        ],
+        2,
+      )
+      poly(
+        [
+          [80, 39],
+          [90, 30],
+          [86, 45],
+        ],
+        1,
+      )
+    }
+    if (t === 7) body += '<circle cx="80" cy="80" r="1.5" fill="#942951"/>'
+    else
+      body +=
+        '<path d="M80 0V160" stroke="#925463" stroke-width=".6" stroke-dasharray="3 2"/>'
+  } else if (t === 2 || t === 3) {
+    for (let j = 0; j <= (t === 3 ? 1 : 0); j++)
+      for (let i = 0; i < n; i++) {
+        let a = seed.map(([x, y]) =>
+          rotate2(
+            [80 + (x - 20) * 0.72 * (1 - j * 0.4), 11 + y + j * 25],
+            ((i + j * 0.5) * 2 * Math.PI) / n,
+            c,
+          ),
+        )
+        if ((i === 0 && j === 0) || (!blank && i / n <= progress))
+          poly(a, i + j)
+      }
+  } else {
+    for (let y = 0; y < 4; y++)
+      for (let x = 0; x < 4; x++) {
+        if ((blank && x + y > 0) || id++ > progress * 16) continue
+        if (t === 4) {
+          let dx = x * 40 + 20 + (y % 2 ? 20 : 0),
+            dy = y * 40 + 31
+          for (let r = 8; r <= 20; r += 6)
+            body += `<path d="M${dx - r} ${dy}a${r} ${r} 0 0 1 ${r * 2} 0" fill="none" stroke="${ecoPrint ? '#555' : P[6]}" stroke-width="1"/>`
+          if (y % 2 && x === 0)
+            body += `<path d="M0 ${dy - 20}a20 20 0 0 1 20 20" fill="none" stroke="#557785"/>`
+        } else
+          poly(
+            seed.map((p) =>
+              add(
+                [40 * x, 40 * y],
+                t === 5 ? rotate2(p, ((x + y) * Math.PI) / 2, [20, 20]) : p,
+              ),
+            ),
+            x + y,
+          )
+      }
+  }
+  let grid = Array.from(
+    { length: 17 },
+    (_, i) =>
+      `<path d="M${i * 10} 0v160M0 ${i * 10}h160" stroke="#9e9179" stroke-width="${i % 4 ? 0.1 : 0.34}" opacity=".6"/>`,
+  ).join('')
+  return `<svg class="figure" viewBox="0 0 160 160" width="160mm" height="160mm">${grid}${body}</svg>`
+}
+function geoUI(o) {
+  return `<div class="split"><section class="box"><div class="between"><h2>Mon assemblage</h2><select onchange="current().project=+this.value;current().pass=false;render()">${options(projects, o.project)}</select></div><div id="composition">${geometrySVG(o, !o.reveal)}</div>${btn('Animer la construction', 'animateGeometry()', 'primary')} ${btn('Cacher', 'current().reveal=false;render()')}</section>
+ <section class="box"><h3>Contrainte géométrique</h3><p>${rules[o.project]}</p>
+ <h3>Choix artistiques</h3>${scheme(o)}${[2, 3].includes(o.project) ? slider('repeat', 'Rotations', 3, 20) : ''}
+ ${
+   o.project !== 4
+     ? `<p>Place les sommets de ta cellule sur la grille. Trace un polygone simple d’au moins trois points.</p><svg id="seed" style="width:185px;touch-action:none;background:#f6ecda" viewBox="0 0 40 40">${Array.from({ length: 9 }, (_, i) => '<path d="M0 ' + i * 5 + 'h40M' + i * 5 + ' 0v40" stroke="#baa993" stroke-width=".1"/>').join('')}<polygon points="${o.points.map(point).join(' ')}" fill="#d55e6277" stroke="#823743" stroke-width=".4"/>${o.points.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1" fill="#803451"/>`).join('')}</svg>
+ <div class="tools">${btn('Repartir à zéro', 'current().points=[];current().reveal=false;render()')}${btn('Annuler le point', 'current().points.pop();render()')}</div>`
+     : ''
+ }
+ ${quiz(o)}${extraFooter()}</section></div>`
+}
+function animateGeometry() {
+  let o = current(),
+    node = $('composition'),
+    start = performance.now()
+  if (o.points.length < 3 && o.project !== 4)
+    return toast('Place au moins trois sommets.')
+  o.reveal = true
+  function tick(now) {
+    if (!node.isConnected) return
+    let r = Math.min(1, (now - start) / 1600)
+    node.innerHTML = geometrySVG(o, false, r)
+    if (r < 1) requestAnimationFrame(tick)
+    else save()
+  }
+  requestAnimationFrame(tick)
+}
+function tree(o) {
+  let theta = (o.angle * Math.PI) / 180,
+    nodes = []
+  function grow(a, b, i) {
+    let [x, y] = sub(b, a),
+      N = [y, -x],
+      D = add(a, N),
+      C = add(b, N)
+    let U = add(
+      D,
+      add(
+        mul([x, y], Math.cos(theta) ** 2),
+        mul(N, Math.sin(theta) * Math.cos(theta)),
+      ),
+    )
+    nodes.push({ a, b, C, D, U, i })
+    if (i < o.depth) {
+      grow(D, U, i + 1)
+      grow(U, C, i + 1)
+    }
+  }
+  grow([0, 0], [o.side, 0], 0)
+  return nodes
+}
+function fractalSVG(o) {
+  let nodes = tree(o),
+    [x, y, w, h] = bounds(nodes.map(({ a, b, C, D }) => [a, b, C, D]))
+  let shapes = nodes
+    .map(
+      ({ a, b, C, D, U, i }) =>
+        `<polygon points="${[a, b, C, D].map(point).join(' ')}" fill="${ecoPrint ? 'none' : palettes[o.scheme][i < 2 ? 2 : (i % 3) + 5]}" stroke="${ecoPrint ? '#555' : '#4a354e'}" stroke-width="${o.side * 0.006}"/>${i < o.depth && o.triangles ? `<polygon points="${[D, U, C].map(point).join(' ')}" fill="${ecoPrint ? 'none' : '#ffce87'}" stroke="#875646" stroke-width="${o.side * 0.004}"/>` : ''}`,
+    )
+    .join('')
+  return `<svg class="figure" xmlns="http://www.w3.org/2000/svg" width="165mm" height="155mm" viewBox="${x - 2} ${y - 2} ${w + 4} ${h + 4}">${shapes}</svg>`
+}
+function fractalUI(o) {
+  let a = (o.angle * Math.PI) / 180,
+    L = o.side * Math.cos(a),
+    R = o.side * Math.sin(a)
+  return `<div class="split"><section class="box"><h2>Arbre de Pythagore</h2>${fractalSVG(o)}<div class="good">${2 ** (o.depth + 1) - 1} carrés · côtés de la première génération ${fmt(L)} et ${fmt(R)} mm.</div></section>
+ <section class="box"><div class="row">${slider('side', 'Carré initial (mm)', 10, 80)}${slider('angle', 'Angle (°)', 15, 75)}${slider('depth', 'Profondeur', 0, 9)}${scheme(o)}</div>
+ ${btn(o.triangles ? 'Masquer les triangles' : 'Montrer les triangles', 'current().triangles=!current().triangles;render()')}
+ <h3>Comparer les aires</h3>Le sommet du triangle est sur le cercle de diamètre le côté du carré précédent. Le triangle est donc rectangle.
+ ${quiz(o)}
+ <details><summary>Extension NSI · récursivité</summary><pre>arbre(A, B, n)
+  construire le carré ABCD
+  si n = 0 : retourner
+  construire le sommet U
+  arbre(D, U, n-1)
+  arbre(U, C, n-1)</pre>Pour une profondeur n, on trace 1 + 2 + … + 2ⁿ carrés. Les chevauchements ne sont pas soustraits de la somme des aires.</details>${extraFooter()}</section></div>`
+}
+</script><script>function trace(o) {
+  if (o.segments.length) return o.segments
+  let pos = [0, 0],
+    out = [],
+    angle = 0
+  function fd(d) {
+    let q = add(pos, mul([Math.cos(angle), Math.sin(angle)], d))
+    out.push([pos, q])
+    pos = q
+  }
+  if (o.snow) {
+    for (let j = 0; j < o.sides; j++) {
+      let a = (2 * Math.PI * j) / o.sides
+      angle = a
+      pos = [0, 0]
+      fd(o.side * 0.6)
+      let u = pos
+      for (let k of [-1, 1]) {
+        angle = a + k * 0.83
+        fd(o.side * 0.32)
+        pos = u
+      }
+      angle = a
+      fd(0.4 * o.side)
+    }
+  } else
+    for (let j = 0; j < o.sides; j++) {
+      fd(o.side)
+      angle += (Math.PI * 2) / o.sides
+    }
+  return out
+}
+function makerSVG(o) {
+  let paths = trace(o),
+    [x, y, w, h] = bounds(paths)
+  return `<svg class="figure" xmlns="http://www.w3.org/2000/svg" width="160mm" height="160mm" viewBox="${x - 4} ${y - 4} ${w + 8} ${h + 8}"><path d="${paths.map(([a, b]) => 'M' + point(a) + 'L' + point(b)).join('')}" stroke="${ecoPrint ? '#333' : palettes[o.scheme][6]}" stroke-width="${Math.max(w, h) / 90}" stroke-linecap="round" fill="none"/></svg>`
+}
+function convexLoop(o) {
+  let a = trace(o),
+    v = a.map((s) => s[0])
+  if (
+    a.length < 3 ||
+    a.length > 256 ||
+    a.some((s, i) => dist(s[1], v[(i + 1) % a.length]) > 1e-6)
+  )
+    return null
+  let sign = 0
+  for (let i = 0; i < v.length; i++) {
+    let u = sub(v[(i + 1) % v.length], v[i])
+    for (let j = 0; j < v.length; j++)
+      if (j !== i && j !== (i + 1) % v.length) {
+        let p = sub(v[j], v[i]),
+          k = u[0] * p[1] - u[1] * p[0]
+        if (Math.abs(k) < 1e-7 || sign * k < 0) return null
+        sign = Math.sign(k)
+      }
+  }
+  return sign < 0 ? v.reverse() : v
+}
+function stl(o) {
+  let loop = convexLoop(o)
+  if (!loop) throw Error('Contour non compatible')
+  let a = loop.map((p) => [...p, 0]),
+    b = loop.map((p) => [...p, o.thickness]),
+    out = ['solid imagine']
+  function tri(A, B, C) {
+    let [x, y, z] = sub(B, A),
+      [u, v, w] = sub(C, A),
+      n = [y * w - z * v, z * u - x * w, x * v - y * u]
+    out.push(
+      'facet normal ' + mul(n, 1 / norm(n)).join(' '),
+      'outer loop',
+      ...[A, B, C].map((p) => 'vertex ' + p.join(' ')),
+      'endloop',
+      'endfacet',
+    )
+  }
+  for (let i = 1; i < a.length - 1; i++) {
+    tri(a[0], a[i + 1], a[i])
+    tri(b[0], b[i], b[i + 1])
+  }
+  for (let i = 0; i < a.length; i++) {
+    let j = (i + 1) % a.length
+    tri(a[i], a[j], b[j])
+    tri(a[i], b[j], b[i])
+  }
+  return [...out, 'endsolid imagine'].join('\n')
+}
+function segmentsValid(a) {
+  return (
+    Array.isArray(a) &&
+    a.length <= 2000 &&
+    a.every(
+      (s) =>
+        Array.isArray(s) &&
+        s.length === 2 &&
+        s.every(
+          (p) =>
+            Array.isArray(p) &&
+            p.length === 2 &&
+            p.every((x) => Number.isFinite(x) && Math.abs(x) <= 10000),
+        ),
+    )
+  )
+}
+async function loadTrace(file) {
+  try {
+    if (file.size > 500000) throw Error()
+    let data = JSON.parse(await file.text()),
+      a = data.segments
+    if (!segmentsValid(a) || !a.length) throw Error()
+    S.extra.maker.segments = a
+    S.extra.maker.pass = false
+    render()
+  } catch {
+    toast('Format attendu : segments de deux points [x,y].')
+  }
+}
+function makerUI(o) {
+  return `<div class="split"><section class="box"><h2>Trajectoire · ${trace(o).length} segments</h2>${makerSVG(o)}</section>
+ <section class="box"><div class="tools">${btn('Polygone', 'current().segments=[];current().snow=false;current().pass=false;render()')}${btn('Flocon', 'current().segments=[];current().snow=true;current().pass=false;render()')}</div>
+ ${!o.segments.length ? slider('sides', o.snow ? 'Branches' : 'Côtés', 3, 20) + slider('side', 'Longueur (mm)', 5, 80) : 'Trajectoire importée'}
+ ${scheme(o)}<label>Importer des segments Turtle (JSON)<input type="file" accept=".json" onchange="loadTrace(this.files[0])"></label>
+ <details><summary>Passerelle pour sakura_turtle3d</summary>Utilise les segments tracés crayon baissé. Exemple en millimètres <code>{"segments":[[[0,0],[20,0]],[[20,0],[0,20]],[[0,20],[0,0]]]}</code>. L’axe y pointe vers le bas. Aucun programme Python n’est exécuté.</details>
+ ${convexLoop(o) ? slider('thickness', 'Épaisseur (mm)', 1, 15) + btn('Exporter STL', 'download("forme.stl",stl(current()),"model/stl")') : '<p>STL désactivé. Il faut une seule boucle strictement convexe et fermée, de 3 à 256 côtés.</p>'}
+ ${quiz(o)}${extraFooter()}</section></div>`
+}
+</script><script>let ecoPrint = false
+const extraNames = {
+  toy: 'Paper Toy Studio',
+  geo: 'Origami & Geometry',
+  tree: 'Fractal Studio',
+  maker: 'Code & Maker',
+}
+function extensions(s) {
+  let common = () => ({
+    id: uid(),
+    author: s.context.eleve,
+    revision: 1,
+    scheme: 0,
+    pass: false,
+    tries: 0,
+    note: '',
+    photo: null,
+    status: 'draft',
+  })
+  s.extra ??= {
+    toy: {
+      ...common(),
+      solid: 0,
+      fold: 82,
+      turn: 25,
+      size: 32,
+      face: 1,
+      character: 0,
+      decals: {},
+      colors: [
+        '#ffd69f',
+        '#ffae81',
+        '#f5ce92',
+        '#f5c2a8',
+        '#ffa87e',
+        '#fee4bd',
+      ],
+    },
+    geo: {
+      ...common(),
+      project: 0,
+      points: [
+        [3, 5],
+        [37, 20],
+        [36, 36],
+        [23, 27],
+        [24, 33],
+      ],
+      repeat: 8,
+      reveal: false,
+    },
+    tree: { ...common(), side: 40, angle: 45, depth: 6, triangles: true },
+    maker: {
+      ...common(),
+      side: 30,
+      sides: 6,
+      snow: false,
+      thickness: 3,
+      segments: [],
+    },
+  }
+  for (let type in extraNames) {
+    let o = s.extra[type],
+      ok = (x) => {
+        if (!x) throw Error('Extension invalide')
+      }
+    ok(
+      o &&
+        typeof o.id === 'string' &&
+        typeof o.author === 'string' &&
+        typeof o.note === 'string' &&
+        inRange(o.scheme, 0, 2) &&
+        inRange(o.tries, 0, 1e7) &&
+        inRange(o.revision, 1, 1e8) &&
+        ['draft', 'pending', 'approved', 'revise', 'refused'].includes(
+          o.status,
+        ),
+    )
+    ok(
+      o.photo === null ||
+        (typeof o.photo === 'string' &&
+          /^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(o.photo)),
+    )
+    if (type === 'toy')
+      ok(
+        inRange(o.solid, 0, 4) &&
+          inRange(o.size, 20, 40) &&
+          inRange(o.fold, 0, 100) &&
+          inRange(o.turn, -180, 180) &&
+          inRange(o.face, 0, 5) &&
+          inRange(o.character, 0, 4) &&
+          Array.isArray(o.colors) &&
+          o.colors.length === 6 &&
+          o.colors.every(color) &&
+          Object.values(o.decals).every((i) => inRange(i, -1, 4)) &&
+          (!o.guess ||
+            (Array.isArray(o.guess) && o.guess.every(Number.isFinite))),
+      )
+    if (type === 'geo')
+      ok(
+        inRange(o.project, 0, 7) &&
+          inRange(o.repeat, 3, 20) &&
+          Array.isArray(o.points) &&
+          o.points.length <= 60 &&
+          o.points.every(
+            (p) =>
+              Array.isArray(p) &&
+              p.length === 2 &&
+              p.every((x) => inRange(x, 0, 40)),
+          ),
+      )
+    if (type === 'tree')
+      ok(
+        inRange(o.depth, 0, 9) &&
+          inRange(o.angle, 15, 75) &&
+          inRange(o.side, 10, 80),
+      )
+    if (type === 'maker')
+      ok(
+        segmentsValid(o.segments) &&
+          inRange(o.sides, 3, 20) &&
+          inRange(o.side, 5, 80) &&
+          inRange(o.thickness, 1, 15),
+      )
+  }
+  return s
+}
+const extraViews = { toy: paperUI, geo: geoUI, tree: fractalUI, maker: makerUI }
+function extraSVG(t, o) {
+  return { toy: solidSVG, geo: geometrySVG, tree: fractalSVG, maker: makerSVG }[
+    t
+  ](o)
+}
+function scheme(o) {
+  return `<label>Palette<select onchange="current().scheme=+this.value;render()">${options(['Été indien', 'Cerisiers', 'Rivage'], o.scheme)}</select></label>`
+}
+function slider(k, label, min, max) {
+  return `<label>${label} · ${current()[k]}<input id="range${k}" type="range" min="${min}" max="${max}" value="${current()[k]}" oninput="changeParameter('${k}',+this.value)" onchange="render()"></label>`
+}
+function changeParameter(k, v) {
+  let o = current()
+  o[k] = v
+  if (tab === 'toy') $('folding').innerHTML = solidSVG(o)
+  else {
+    o.pass = false
+    let node = document.querySelector('main .figure')
+    if (node) node.outerHTML = extraSVG(tab, o)
+  }
+  save()
+}
+function exercise(o) {
+  if (tab === 'tree')
+    return [
+      'Somme des aires des deux carrés enfants (mm²)',
+      o.side ** 2,
+      'Applique le théorème de Pythagore au triangle qui les relie.',
+    ]
+  if (tab === 'maker')
+    return o.segments.length
+      ? [
+          'Nombre de segments importés',
+          o.segments.length,
+          'Compte les paires de points.',
+        ]
+      : [
+          'Angle entre deux directions successives du motif (°)',
+          360 / o.sides,
+          'Partage un tour complet.',
+        ]
+  let a = o.project
+  if ([2, 3].includes(a))
+    return [
+      'Angle entre deux motifs d’une couronne (°)',
+      360 / o.repeat,
+      'Partage les 360° en parts égales.',
+    ]
+  if (a === 7)
+    return ['Angle de la symétrie centrale (°)', 180, 'Pense à un demi-tour.']
+  if ([0, 6].includes(a))
+    return [
+      'Image de x = 25 mm par réflexion autour de x = 80 mm',
+      135,
+      'Reporte la distance de l’autre côté.',
+    ]
+  return [
+    'Combien de cellules de 40 × 40 mm dans un carré de 160 mm ?',
+    16,
+    'Compte les lignes et les colonnes.',
+  ]
+}
+function quiz(o) {
+  let [q, a, h] = exercise(o)
+  return `<form onsubmit="extraCheck(event)"><p>${q}</p><input required style="width:118px" placeholder="ou fraction"><button>Vérifier</button></form><small>Arrondis au centième si nécessaire.</small>${o.pass ? '<div class="good">Validé · ' + fmt(a) + '</div>' : o.tries ? '<div class="note">' + h + '</div>' : ''}`
+}
+function extraCheck(e) {
+  e.preventDefault()
+  let o = current(),
+    v = e.target[0].value.replaceAll(',', '.').split('/')
+  o.pass =
+    v.length < 3 &&
+    Math.abs(Number(v[0]) / (v[1] ?? 1) - exercise(o)[1]) < 0.00501
+  o.tries++
+  if (o.pass) emit('validation', tab)
+  render()
+}
+function extraFooter() {
+  let o = current()
+  return `<hr><div class="tools">${btn('SVG', 'sendVector()')}${btn('PNG', 'sendImage()')}<select onchange="format=this.value"><option>A4</option><option ${format === 'A3' ? 'selected' : ''}>A3</option></select>${btn('Imprimer', 'extraPrint(false)')}${btn('Éco', 'extraPrint(true)')}${tab === 'geo' ? btn('À compléter', 'extraPrint(true,true)') : ''}</div>
+ ${fileButton('Photo autorisée', 'photo')}${o.photo ? `<img width="100" src="${o.photo}">${btn('Retirer', 'current().photo=null;render()')}` : ''}
+ <p>État · ${{ draft: 'Brouillon privé', pending: 'À relire', approved: 'Validé', revise: 'À corriger', refused: 'Refusé' }[o.status]}</p>${btn('Préparer cette version en local', 'submitExtra()', 'primary')}`
+}
+function submitExtra() {
+  let o = current()
+  if (S.course.mode === 1 && !o.pass && !o.manual)
+    return toast('Valide le défi avant de proposer cette version.')
+  o.status = 'pending'
+  o.revision++
+  o.fingerprint = signature(o)
+  emit('submission', tab)
+  openTab('museum')
+}
+function signature(o) {
+  let {
+    fingerprint,
+    status,
+    fold,
+    turn,
+    guess,
+    tries,
+    pass,
+    manual,
+    reveal,
+    ...a
+  } = o
+  return JSON.stringify(a)
+}
+function extraGallery() {
+  let out = ''
+  for (let [t, name] of Object.entries(extraNames)) {
+    let o = S.extra[t]
+    if (o.status === 'draft' || (!localReview && o.status !== 'pending'))
+      continue
+    out += `<section class="tile"><h3>${name}</h3>${extraSVG(t, o)}${o.photo ? `<img src="${o.photo}">` : ''}<div class="tools">${btn('Examiner', "openTab('" + t + "')")}${localReview ? ['approved', 'revise', 'refused', 'draft'].map((k, i) => btn(['Valider', 'À corriger', 'Refuser', 'Retirer'][i], 'S.extra.' + t + ".status='" + k + "';render()")).join('') : ''}</div></section>`
+  }
+  return out
+    ? '<h2>Autres studios</h2><div class="cards">' + out + '</div>'
+    : ''
+}
+function vector() {
+  return extraSVG(tab, current())
+    .replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')
+    .replace(
+      'xmlns="http://www.w3.org/2000/svg" class="figure" xmlns="http://www.w3.org/2000/svg"',
+      'xmlns="http://www.w3.org/2000/svg" class="figure"',
+    )
+}
+function sendVector() {
+  download(tab + '.svg', vector(), 'image/svg+xml')
+}
+async function sendImage() {
+  let im = new Image()
+  im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(vector())
+  await im.decode()
+  let c = document.createElement('canvas')
+  c.width = 1600
+  c.height = Math.round((1600 * im.height) / im.width)
+  c.getContext('2d').drawImage(im, 0, 0, c.width, c.height)
+  let a = document.createElement('a')
+  a.href = c.toDataURL()
+  a.download = tab + '.png'
+  a.click()
+}
+function extraPrint(economy, blank = false) {
+  let o = current(),
+    body = ''
+  ecoPrint = economy
+  let old = eco
+  eco = economy
+  if (tab === 'toy')
+    body = page(
+      solids[o.solid] + ' · patron à taille réelle',
+      solidSVG(o, true) +
+        `<p>Découpe les traits pleins. ${o.solid === 4 ? 'Enroule le rectangle, ferme au ruban puis fixe les disques.' : 'Plie sur les pointillés. Relève les côtés et joins les arêtes libres au ruban fin.'} Aucun rabat supplémentaire. Référence ${o.size} mm. Imprime à 100 %.</p>`,
+    )
+  else
+    body = page(
+      extraNames[tab],
+      (tab === 'geo' ? geometrySVG(o, blank) : extraSVG(tab, o)) +
+        '<p>' +
+        (tab === 'geo'
+          ? rules[o.project]
+          : 'Figure ajustée à la page. Explique la construction et vérifie tes paramètres.') +
+        '</p>',
+    )
+  ecoPrint = false
+  eco = old
+  let style =
+    $('paper') || document.head.appendChild(document.createElement('style'))
+  style.id = 'paper'
+  style.textContent = '@page{size:' + format + ' portrait;margin:12mm}'
+  document.querySelector('article').innerHTML = body
+  setTimeout(() => window.print(), 150)
+}
+function bindExtension() {
+  if ($('seed'))
+    $('seed').onpointerdown = (e) => {
+      let a = $('seed'),
+        p = new DOMPoint(e.clientX, e.clientY).matrixTransform(
+          a.getScreenCTM().inverse(),
+        )
+      if (current().points.length < 60)
+        current().points.push(
+          [p.x, p.y].map((x) =>
+            Math.max(0, Math.min(40, 5 * Math.round(x / 5))),
+          ),
+        )
+      current().reveal = false
+      render()
+    }
+}
+
+function extensionRibbon() {
+  let text = {
+    toy: 'Observe puis compte. Prévois la fermeture avant d’animer le patron.',
+    geo: 'Place les points, prédis les images puis compare à la correction.',
+    tree: 'Teste la profondeur 1 avant de faire grandir l’arbre.',
+    maker: 'Commence par une boucle fermée, puis teste un tracé ouvert.',
+  }
+  return `<div class="between ribbon"><div class="row">${config.params?.locked ? modes[S.course.mode] : '<select onchange="S.course.mode=+this.value;render()">' + options(modes, S.course.mode) + '</select>'}${S.course.mode === 0 ? text[tab] : S.course.mode === 1 ? 'Défi obligatoire avant soumission' : 'Création privée'}</div>${btn('Portfolio', 'portfolio()')}</div>`
+}
+</script><script>// Le canal est privé à la fenêtre d'atelier ouverte par le campus.
+let channel, suspended=false, restored, localKey='imagine.create.2.2.recent'
+function cleanState(data,context) {
+ const d=verify(structuredClone(data))
+ d.context=context
+ for(const o of [d.h,d.p,...Object.values(d.extra),...d.gallery.map(a=>a.work)]){
+   o.author=context.eleve
+   o.manual=false
+   if(o.status && o.status!=='draft'){o.status='pending';if(o.fingerprint)o.fingerprint=signature(o)}
+ }
+ for(const a of d.gallery)a.status='pending'
+ return d
+}
+function start(c={}) {
+ config={...c,params:{...c.params,review:false}}
+ let recent
+ try{recent=JSON.parse(localStorage.getItem(localKey))}catch{}
+ const context={niveau:String(c.niveau||'5e'),classe:String(c.classe||'local'),eleve:String(c.eleve||recent?.eleve||'Visiteur')}
+ if(!channel&&!c.eleve&&!c.classe&&!c.niveau&&recent)Object.assign(context,recent)
+ key='imagine.create.2:'+JSON.stringify(context)
+ S=enrich(initial(context,config.params),config.params)
+ suspended=false
+ let cursor
+ try{
+  let raw=channel?restored:JSON.parse(localStorage.getItem(key)||localStorage.getItem('imagine.matsuri.1:'+JSON.stringify(context))||'null')
+  if(!channel&&!raw&&!recent&&!c.eleve&&!c.classe){
+   const old=localStorage.getItem('imagine.create.2:'+JSON.stringify({...context,classe:'Démo'}))
+   if(old&&confirm('Un ancien espace Démo existe sur ce navigateur. Copier ses ateliers dans cet espace ?'))raw=JSON.parse(old)
+  }
+  if(raw){
+    S=cleanState(raw,context)
+    cursor=S.cursor
+  }
+ }catch{
+  suspended=true
+  alert('Lecture impossible. La sauvegarde existante est protégée. Exporte ton travail ou importe un JSON d’atelier valide.')
+ }
+ localReview=false
+ const dest=Object.hasOwn(registry,c.module)?c.module:Object.hasOwn(registry,cursor?.tab)?cursor.tab:'hoshi'
+ openTab(dest,dest===cursor?.tab&&inRange(cursor.step,0,3)&&registry[dest][2]?cursor.step:0)
+}
+function save(){
+ if(suspended)return
+ S.cursor={tab,step}
+ if(channel){channel.postMessage({type:'save',state:S});return}
+ try{
+  localStorage.setItem(key,JSON.stringify(S))
+  localStorage.setItem(localKey,JSON.stringify(S.context))
+ }catch{toast('Stockage local indisponible ou plein. Exporte le JSON.')}
+}
+function profile(){
+ dialog.innerHTML=`<div class="between"><h2>${channel?'Imagine Create':esc(S.context.eleve)} · Mes ateliers</h2>${btn('Fermer','dialog.close()')}</div>
+ <p>Tes brouillons et tes propositions restent sur cet appareil. Sur un poste partagé, les autres utilisateurs du navigateur peuvent les ouvrir.</p>
+ ${channel?btn('Exporter mon passeport complet',"channel.postMessage({type:'export'})",'primary'):`<form onsubmit="event.preventDefault();dialog.close();start({...Object.fromEntries(new FormData(this))})"><label>Pseudo<input name="eleve" required maxlength="18" value="${esc(S.context.eleve)}"></label><label>Niveau<input name="niveau" maxlength="16" value="${esc(S.context.niveau)}"></label><button>Ouvrir cet espace local</button></form><p>Le même pseudo et le même niveau rouvrent le même espace. Pour ton avatar et ton passeport complet, passe par le campus.</p>`}
+ <hr>${btn('Exporter mes ateliers','exportJSON()')} ${fileButton('Importer mes ateliers','json')}
+ <p>Le fichier inclut toutes les créations et les images jointes. Pour remettre un travail, utilise le canal prévu par ton enseignant.</p>
+ ${btn('Réinitialiser mes ateliers',"if(confirm('Effacer les créations de cet espace local ?')){suspended=false;S=enrich(initial(S.context,config.params),config.params);dialog.close();openTab('hoshi')}")}`
+ dialog.showModal()
+}
+function bootCreate(){
+ if(window.name!=='imagine-create-local'||parent===window)return start(window.MATSURI_CONFIG||{module:location.hash.slice(1)})
+ window.addEventListener('message',function init(e){
+  if(e.source!==parent||e.data?.type!=='imagine.create.init'||!e.ports[0])return
+  window.removeEventListener('message',init)
+  channel=e.ports[0]
+  restored=e.data.state
+  channel.onmessage=({data})=>{
+    if(data?.type==='classic')copierClassique(data)
+    if(data?.type==='flush'){save();channel.postMessage({type:'close'})}
+  }
+  start({eleve:'Visiteur',niveau:e.data.grade,module:e.data.module})
+ })
+}
+
+// Copie explicite depuis le SDK Matsuri 1. Le modèle physique de la lanterne reste chez son auteur.
+function copierClassique({h,p}){
+ if(suspended)return
+ const d=structuredClone(S)
+ try{
+  if(h){
+   if(!confirm('Copier uniquement le motif de ta lanterne classique ? La géométrie et les masses de chaque modèle restent inchangées.'))return
+   d.h.art=h.art;delete d.h.layers
+   d.h.revision++
+  }else if(p){
+   if(!confirm('Remplacer la grille et les dimensions de ta fresque Studio par celles de Matsuri classique ? Les calculs et les affectations seront à refaire.'))return
+   const nouveau=enrich(initial(S.context,{})).p
+   for(const k of ['cells','n','mm','rows','cols','title'])nouveau[k]=p[k]
+   nouveau.lines=p.n
+   nouveau.id=d.p.id;nouveau.revision=d.p.revision+1
+   d.p=nouveau
+  }else return
+  const valide=cleanState(d,S.context)
+  if(p)allocate(valide.p)
+  S=valide;openTab(h?'hoshi':'pixel',h?2:0)
+  toast('Copie terminée. Le projet classique est conservé.')
+ }catch{toast('Copie impossible. Vérifie ton projet classique.')}
+}
+</script><script>const $ = (id) => document.getElementById(id),
+  dialog = document.querySelector('dialog'),
+  esc = (x) =>
+    String(x)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll('>', '&gt;')
+const btn = (t, js, cl = '') =>
+  `<button class="${cl}" onclick="${esc(js)}">${esc(t)}</button>`
+const num = (t, v, min, max, js) =>
+  `<label>${t}<input required type="number" value="${v}" min="${min}" max="${max}" onchange="${esc(js)}"></label>`
+const options = (a, v) =>
+  a
+    .map(
+      (x, i) =>
+        `<option value="${i}" ${v === i ? 'selected' : ''}>${esc(x)}</option>`,
+    )
+    .join('')
+const next = (t) => btn(t + ' →', 'go(' + (step + 1) + ')', 'primary')
+const palSelect = () =>
+  `<label>Palette<select onchange="pal=+this.value;render()">${options(['Été indien', 'Cerisiers', 'Rivage'], pal)}</select></label>`
+const registry = {
+  hoshi: [
+    'Hoshi Matsuri',
+    'Explore les médianes et trouve le point d’équilibre de ta lanterne.',
+    ['Équilibre', 'Médianes', 'Décoration', 'Fabrication'],
+  ],
+  pixel: [
+    'Pixel Matsuri',
+    'Transforme une grille miniature en fresque collective grâce à la proportionnalité.',
+    ['Dessin', 'Agrandissement', 'Équipes', 'Fabrication'],
+  ],
+  book: [
+    'Carnet d’inspiration',
+    'Un répertoire de motifs originaux à transformer, du papier translucide au pixel géant.',
+  ],
+  museum: [
+    'Imagine Museum',
+    'Visite le jardin des lanternes et le mur de la salle NSI.',
+  ],
+}
+let tab = 'hoshi',
+  step = 0,
+  S,
+  key,
+  timer,
+  room = 'hoshi',
+  pos = 0,
+  config = {},
+  localReview = false
+function toast(t) {
+  clearTimeout(timer)
+  $('toast').textContent = t
+  timer = setTimeout(() => ($('toast').textContent = ''), 3800)
+}
+function current() {
+  return S.extra[tab] || (tab === 'hoshi' ? S.h : S.p)
+}
+function initial(context, params) {
+  const shape = inRange(params.shape, 0, 3) ? params.shape : 3
+  let common = { photo: null, note: '', tries: 0 }
+  let n = [8, 12, 16, 24, 32].includes(params.grid) ? params.grid : 16
+  return {
+    schema: 'imagine.matsuri',
+    version: release,
+    context,
+    h: {
+      ...common,
+      title: 'Lumière du soir',
+      shape,
+      v: structuredClone(shapes[shape]),
+      height: inRange(params.height, 70, 160) ? params.height : 120,
+      pin: shape === 3 ? [92, 82] : mean(shapes[shape]),
+      card: 250,
+      rod: 2,
+      paper: 70,
+      weight: 0,
+      corner: 0,
+      faces: params.faces !== false,
+      done: 0,
+      first: null,
+      assisted: false,
+      help: false,
+      yaw: -43,
+      tint: '#ffdb94',
+      art: bitmap(sprite(1), 16),
+    },
+    p: {
+      ...common,
+      title: 'Renard du festival',
+      n,
+      cells: sprite(0, n),
+      mm: inRange(params.mm, 5, 100) ? params.mm : 30,
+      rows: inRange(params.rows, 1, 8) ? params.rows : 2,
+      cols: inRange(params.cols, 1, 8) ? params.cols : 2,
+      names: {},
+      pass: false,
+      errors: [],
+      answers: [],
+    },
+    gallery: [],
+  }
+}
+function inRange(v, a, b) {
+  return Number.isInteger(v) && v >= a && v <= b
+}
+const color = (x) => typeof x === 'string' && /^#[a-f0-9]{6}$/i.test(x)
+function verify(s) {
+  let ok = (x) => {
+    if (!x) throw Error('Document incompatible')
+  }
+  let str = (x) => typeof x === 'string' && x.length < 500
+  ok(
+    s.schema === 'imagine.matsuri' &&
+      ['1.0.0', '2.0.0', '2.1.0', release].includes(s.version) &&
+      ['niveau', 'classe', 'eleve'].every((k) => str(s.context[k])),
+  )
+  function check(o, h) {
+    ok(str(o.title) && str(o.note) && inRange(o.tries, 0, 1e8))
+    let pic = (x) =>
+      typeof x === 'string' &&
+      /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(x)
+    ok(o.photo === null || pic(o.photo))
+    if (h) {
+      ok(
+        Array.isArray(o.v) &&
+          [...o.v, o.pin].every(
+            (p) =>
+              Array.isArray(p) && p.length === 2 && p.every(Number.isFinite),
+          ) &&
+          valid(o.v) &&
+          pic(o.art) &&
+          color(o.tint),
+      )
+      let signs = o.v.map(([x, y], i) => {
+        let [a, b] = o.v[(i + 1) % 3]
+        return (a - x) * (o.pin[1] - y) - (b - y) * (o.pin[0] - x)
+      })
+      ok(Math.min(...signs) >= -1e-5 || Math.max(...signs) <= 1e-5)
+      ok(
+        [
+          ['height', 70, 160],
+          ['weight', 0, 50],
+          ['corner', 0, 2],
+          ['done', 0, 7],
+          ['shape', 0, 4],
+          ['card', 1, 600],
+          ['rod', 1, 50],
+          ['paper', 1, 250],
+          ['yaw', -180, 180],
+        ].every(([k, a, b]) => inRange(o[k], a, b)),
+      )
+    } else {
+      ok(
+        [8, 12, 16, 24, 32].includes(o.n) &&
+          Array.isArray(o.cells) &&
+          (o.lines === undefined || inRange(o.lines, 8, 32)) &&
+          o.cells.length === o.n * (o.lines || o.n) &&
+          o.cells.every((c) => c === '' || color(c)) &&
+          inRange(o.mm, 5, 100) &&
+          inRange(o.rows, 1, 8) &&
+          inRange(o.cols, 1, 8) &&
+          Array.isArray(o.answers) &&
+          o.answers.every((x) => x === null || str(x)) &&
+          Array.isArray(o.errors) &&
+          Object.values(o.names).every(str),
+      )
+    }
+  }
+  check(s.h, true)
+  check(s.p, false)
+  ok(Array.isArray(s.gallery) && s.gallery.length <= 24)
+  for (let a of s.gallery) {
+    ok(
+      ['hoshi', 'pixel'].includes(a.type) &&
+        ['pending', 'approved', 'revise', 'refused'].includes(a.status),
+    )
+    check(a.work, a.type === 'hoshi')
+  }
+  delete s.portfolio
+  delete s.results
+  validateExtra(s)
+  return s
+}
+function report() {
+  let f = physics(S.h)
+  return {
+    ...structuredClone(S),
+    portfolio: [
+      ...snapshot(),
+      ...Object.entries(S.extra).map(([type, o]) => ({
+        type,
+        id: o.id,
+        author: o.author,
+        version: release,
+        revision: o.revision,
+        context: S.context,
+        preview: extraSVG(type, o),
+        status: o.status,
+        parameters: 'extra.' + type,
+      })),
+    ],
+    results: {
+      ...Object.fromEntries(
+        Object.entries(S.extra).map(([t, o]) => [
+          t,
+          { completed: o.pass, manual: !!o.manual, attempts: o.tries },
+        ]),
+      ),
+      hoshi: {
+        manual: !!S.h.manual,
+        completed: S.h.done === 7,
+        assisted: S.h.assisted,
+        attempts: S.h.tries,
+        centroid: geometry(S.h.v).g,
+        center: [...f.c, f.z],
+        grams: f.total,
+        degrees: f.angle,
+      },
+      pixel: {
+        manual: !!S.p.manual,
+        completed: S.p.pass,
+        attempts: S.p.tries,
+        values: metrics(S.p),
+        counts: counts(S.p.cells),
+        zones: zones(S.p),
+        teams: roster(S.p),
+        target: expected(S.p),
+      },
+    },
+  }
+}
+function emit(event, id) {
+  if(channel && ['validation','submission'].includes(event))channel.postMessage({type:'journal',event,id})
+  window.dispatchEvent(
+    new CustomEvent('matsuri:' + event, { detail: { id, data: report() } }),
+  )
+}
+function exportJSON() {
+  let a = document.createElement('a')
+  a.href = URL.createObjectURL(
+    new Blob([JSON.stringify(report(), null, 2)], { type: 'application/json' }),
+  )
+  a.download = 'Imagine-Create-v2.json'
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000)
+}
+function fileButton(t, k) {
+  return `<label>${t}<input type="file" accept="${['json', 'collection'].includes(k) ? '.json' : 'image/png,image/jpeg,image/webp'}" onchange="readFile(this.files[0],'${k}')"></label>`
+}
+async function readFile(file, k) {
+  if (!file) return
+  try {
+    if (file.size > 16000000) throw Error()
+    if (k === 'collection' && localReview) {
+      let data = verify(JSON.parse(await file.text()))
+      let incoming = data.gallery.filter((a) => a.status === 'pending')
+      if (!incoming.length)
+        return toast('Aucune proposition en attente dans ce fichier.')
+      if (incoming.length + S.gallery.length > 24)
+        return toast('Capacité de 24 œuvres dépassée.')
+      S.gallery.push(
+        ...incoming.map((a) => ({
+          type: a.type,
+          status: 'pending',
+          work: a.work,
+        })),
+      )
+      render()
+      return
+    }
+    if (k === 'json') {
+      const source=JSON.parse(await file.text())
+      let data=cleanState(source,S.context)
+      if (confirm('Remplacer les ateliers de '+S.context.eleve+' par les créations de '+String(source.context.eleve)+' ? Les décisions de validation ne sont pas importées.')) {
+        suspended=false
+        S=data
+        dialog.close()
+        openTab(tab)
+      }
+      return
+    }
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type))
+      throw Error()
+    let owner = current(),
+      img = await createImageBitmap(file),
+      c = document.createElement('canvas'),
+      ctx = c.getContext('2d'),
+      n = k === 'cells' ? S.p.n : k === 'photo' ? 640 : 384
+    c.width = n
+    c.height = k === 'cells' ? owner.lines || n : n
+    if (k === 'photo') {
+      let ratio = n / Math.max(img.width, img.height)
+      c.width = Math.max(1, Math.round(img.width * ratio))
+      c.height = Math.max(1, Math.round(img.height * ratio))
+    }
+    ctx.drawImage(img, 0, 0, c.width, c.height)
+    img.close()
+    if (owner !== current()) return
+    if (k === 'photo') owner.photo = c.toDataURL('image/jpeg', 0.78)
+    else if (k === 'art') {
+      remember()
+      owner.art = c.toDataURL()
+    } else {
+      remember()
+      let a = ctx.getImageData(0, 0, n, c.height).data
+      let delta = (col, i) =>
+        col
+          .slice(1)
+          .match(/../g)
+          .reduce((s, v, j) => s + (parseInt(v, 16) - a[4 * i + j]) ** 2, 0)
+      owner.cells = owner.cells.map((_, i) =>
+        a[4 * i + 3] < 100
+          ? ''
+          : palettes[pal].reduce((x, y) => (delta(x, i) < delta(y, i) ? x : y)),
+      )
+      invalidate()
+    }
+    render()
+  } catch {
+    toast('Import refusé. Vérifie le format et la taille (16 Mo maximum).')
+  }
+}
+function book() {
+  return `${inspiration()}<div class="cards">${themes.map(([name, t, desc], i) => `<section class="tile"><img class="pixelated" src="${bitmap(motif(i, 32, pal), 32, [4, 5, 10].includes(i) ? '#665179' : '#f4e3cd')}"><h3>${name} <small> · ${t}</small></h3><p>${desc}</p><div class="row">${btn('Lanterne', 'applyArt(' + i + ',true)')}${btn('Pixel art', 'applyArt(' + i + ',false)')}</div></section>`).join('')}</div>`
+}
+function applyArt(i, h) {
+  if (!confirm('Remplacer le motif actuel de cet atelier ?')) return
+  if (h) {
+    if (S.h.kind === 1 || S.h.kind === 2) S.h.kind = 4
+    S.h.art = bitmap(motif(i, 32, pal), 32)
+    S.h.faces = true
+  } else {
+    delete S.p.lines
+    S.p.cells = motif(i, S.p.n, pal)
+    invalidate()
+  }
+  openTab(h ? 'hoshi' : 'pixel', h ? 2 : 0)
+}
+function submitWork() {
+  if (S.course.mode === 1 && requirements().some((i) => !done(i)))
+    return toast('Termine les étapes obligatoires avant de soumettre.')
+  current().revision++
+
+  if (S.gallery.length >= 24) return toast('Musée plein. Retire une copie.')
+  if (!current().title.trim()) return toast('Ajoute un titre.')
+  S.gallery.push({
+    type: tab,
+    work: structuredClone(current()),
+    status: 'pending',
+  })
+  room = tab
+  emit('submission', tab)
+  openTab('museum')
+}
+function review(i, status) {
+  if (!localReview || config.params?.review === false) return
+  if (status) S.gallery[i].status = status
+  else S.gallery.splice(i, 1)
+  render()
+}
+function museum() {
+  let h = room === 'hoshi',
+    list = S.gallery.filter((x) => x.type === room && x.status === 'pending')
+  if (!list.length)
+    list = [
+      { work: enrich(initial(S.context, {}))[h ? 'h' : 'p'], example: true },
+    ]
+  pos = (pos + list.length) % list.length
+  let a = list[pos],
+    o = a.work
+  return `<div class="tools">${btn('Jardin des lanternes', "room='hoshi';pos=0;render()", h ? 'on' : '')}${btn('Mur de la salle NSI', "room='pixel';pos=0;render()", h ? '' : 'on')}</div>
+ ${list.length > 1 ? '<div class="rail">' + list.map(({ work: w }, i) => `<button class="${pos === i ? 'on' : ''}" aria-label="Œuvre ${i + 1}" onclick="pos=${i};render()">${h ? lantern(w, 'mini' + i) : '<img class="pixelated" width="100" src="' + bitmap(w.cells, w.n, '#ffffff') + '">'}</button>`).join('') + '</div>' : ''}
+ <div class="split"><section class="box">${h ? `<div class="scene" id="exhibit">${lantern(o)}</div><label>Tourner autour de la lanterne<input type="range" min="-180" max="180" value="${o.yaw}" id="orbit"></label>` : `<div style="background:linear-gradient(#bdcfc5 75%,#9a735e 75%);padding:36px;text-align:center;border-radius:16px"><img class="pixelated" style="width:72%;border:12px solid #fff9ee;box-shadow:0 12px 25px #372b4055" src="${bitmap(o.cells, o.n, '#ffffff')}"></div>`}<div class="between">${btn('← Précédente', 'pos--;render()')}${pos + 1} / ${list.length}${btn('Suivante →', 'pos++;render()')}</div></section>
+ <section class="box"><small>${a.example ? 'EXEMPLE FICTIF · AUCUNE PROPOSITION' : 'APERÇU PRIVÉ · ' + esc(S.context.eleve)}</small><h2>${esc(o.title)}</h2><p>${h ? models[o.kind] + ' · ' + fmt(physics(o).angle) + '°' : metrics(o)[2] + ' carrés · ' + fmt(metrics(o)[1]) + ' cm de côté'}</p><p>${esc(o.note)}</p>${o.photo ? `<img width="100%" src="${o.photo}">` : ''}
+ <hr><p>Aperçu privé. Aucune œuvre n’est envoyée ou publiée. Exporte tes ateliers pour les remettre à ton enseignant.</p>${config.params?.review === false ? '' : btn(localReview ? 'Quitter la relecture' : 'Simuler la relecture (' + S.gallery.length + ')', 'localReview=!localReview;render()')}
+ </section></div>${localReview ? fileButton('Ajouter les propositions d’un autre JSON', 'collection') + '<hr><div class="cards">' + S.gallery.map(({ type, work: w, status }, i) => `<section class="tile">${type === 'hoshi' ? `<div class="scene" style="height:215px">${lantern(w, 'r' + i)}</div>` : `<img class="pixelated" src="${bitmap(w.cells, w.n)}">`}<b>${esc(w.title)}</b> · ${{ pending: 'À relire', approved: 'Validée', revise: 'À corriger', refused: 'Refusée' }[status]}<p>${esc(w.note)}</p>${w.photo ? `<img src="${w.photo}">` : ''}<div class="tools">${['approved', 'revise', 'refused', ''].map((s, j) => btn(['Valider', 'À corriger', 'Refuser', 'Supprimer'][j], 'review(' + i + ",'" + s + "')")).join('')}</div></section>`).join('') + '</div>' : ''}`
+}
+function openTab(t, s = 0) {
+  localReview = false
+  marks = []
+  anchor = null
+  instrument = 0
+  tab = t
+  tool = 0
+  undo = []
+  redo = []
+  go(s)
+}
+function go(i) {
+  if (
+    tab === 'pixel' &&
+    i >= 2 &&
+    (!(S.p.pass || S.p.manual) || !S.p.cells.some(Boolean))
+  ) {
+    toast('Colorie au moins une case et valide les calculs.')
+    i = S.p.cells.some(Boolean) ? 1 : 0
+  }
+  instrument = 0
+  anchor = null
+  step = i
+  render()
+  scrollTo(0, 0)
+}
+function render() {
+  document.querySelector('article').replaceChildren()
+  let [title, desc, steps] = registry[tab]
+  for (let o of Object.values(S.extra))
+    if (o.status !== 'draft' && o.fingerprint !== signature(o)) {
+      o.status = 'draft'
+      delete o.fingerprint
+    }
+  document.querySelector('header').innerHTML =
+    `<div class="brand"><svg width="37" height="37" viewBox="0 0 40 40">${[0, 72, 144, 216, 288].map((a) => `<path transform="rotate(${a} 20 20)" fill="#a34653" d="M20 20Q7 7 17 2L20 6 23 2Q33 7 20 20"/>`).join('')}<circle cx="20" cy="20" r="4" fill="#ffce78"/></svg>Imagine Campus</div>
+ <nav>${Object.keys(registry)
+   .slice(0, 4)
+   .map((k, i) =>
+     btn(
+       ['Hoshi Matsuri', 'Pixel Matsuri', 'Carnet', 'Exposition'][i],
+       "openTab('" + k + "')",
+       tab === k ? 'on' : '',
+     ),
+   )
+   .join(
+     '',
+   )}<select aria-label="Studios" onchange="if(this.value)openTab(this.value)"><option value="">Studios +</option>${Object.entries(
+   extraNames,
+ )
+   .map(
+     ([id, t]) =>
+       `<option value="${id}" ${tab === id ? 'selected' : ''}>${t}</option>`,
+   )
+   .join(
+     '',
+   )}</select></nav><div class="row">${btn(channel?'✿ Mon espace':'✿ ' + S.context.eleve, 'profile()')}${btn('↓ Ateliers', 'exportJSON()')}</div>`
+  document.querySelector('main').innerHTML =
+    `<div class="hero"><svg viewBox="0 0 1220 170" preserveAspectRatio="xMaxYMid slice">${sky('hero')}</svg><span class="tag">${tab === 'museum' ? 'Imagine Museum' : 'Imagine Create'}　 /　 ${esc(S.context.niveau)}</span><h1>${title}</h1><p>${desc}</p></div>
+ ${steps ? ribbon() + '<div class="steps">' + steps.map((t, i) => btn(i + 1 + '　' + t, 'go(' + i + ')', step === i ? 'on' : '')).join('') + '</div><div class="split">' + (tab === 'hoshi' ? hoshi() : pixel()) + '</div>' : tab === 'book' ? book() : tab === 'museum' ? museum() + extraGallery() : extraViews[tab](current())}`
+  if (S.extra[tab])
+    document
+      .querySelector('.hero')
+      .insertAdjacentHTML('afterend', extensionRibbon())
+  bindExtension()
+  if ($('board')) bindGeo()
+  if ($('draw') || ($('grid') && !step)) bindPaint()
+  else if ($('grid')) drawGrid()
+  if ($('orbit'))
+    $('orbit').oninput = (e) => {
+      let o =
+        S.gallery.filter((x) => x.type === room && x.status === 'pending')[pos]
+          ?.work || enrich(initial(S.context, {})).h
+      $('exhibit').innerHTML = lantern(o, 'live', +e.target.value)
+    }
+  save()
+}
+function validateByTeacher(id) {
+  if(config.params?.review===false)return false
+  if (S.extra[id]) S.extra[id].manual = true
+  else if (id === 'pixel') S.p.manual = true
+  else if (id === 'hoshi') S.h.manual = true
+  else throw Error('Atelier inconnu')
+  save()
+  emit('manual', id)
+  render()
+}
+Object.entries(extraNames).forEach(
+  ([k, t], i) =>
+    (registry[k] = [
+      t,
+      [
+        'Explore les faces et replie le patron.',
+        'Compose une figure à partir de transformations.',
+        'Construis un arbre à partir de triangles rectangles.',
+        'Relie les trajectoires au prototypage 3D.',
+      ][i],
+    ]),
+)
+window.ImagineCreate = window.Matsuri = {
+  start,
+  report,
+  validateByTeacher,
+  registry,
+  version: release,
+}
+bootCreate()
+</script></body></html>

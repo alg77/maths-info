@@ -6,7 +6,7 @@ import { local, onglet } from '../noyau/stockage.js';
 
 const CLE = 'imc.session';
 const boite = () => (onglet.lire(CLE) ? onglet : local);
-const lue = () => onglet.lire(CLE) || local.lire(CLE);
+const lue = () => config.serveur ? onglet.lire(CLE) || local.lire(CLE) : null;
 const ecoute = new Set();
 const prevenir = () => ecoute.forEach((f) => { try { f(eleve()); } catch (e) { console.warn(e); } });
 

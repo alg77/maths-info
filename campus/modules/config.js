@@ -1,7 +1,7 @@
 // Imagine Campus — réglages généraux des modules.
 // C'est le seul fichier à modifier pour brancher ou débrancher une fonction.
 export default {
-  version: '2.2.0',
+  version: '3.0.0-rc.1',
 
   // Adresse de la collecte « Campus » (Google Apps Script, se termine par /exec).
   // Tant qu'elle est vide, rien n'apparaît côté élève : ni connexion, ni espace, ni galerie.

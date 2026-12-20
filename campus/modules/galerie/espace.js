@@ -1,4 +1,5 @@
 // Page « Mon espace » : ateliers ouverts, créations de l'élève, galerie de la classe, galerie du campus.
+import {profils} from '../noyau/stockage.js';
 import * as session from '../identite/session.js';
 import { formulaire } from '../identite/panneau.js';
 import { el, dialogue } from '../noyau/ui.js';
@@ -21,7 +22,7 @@ let vue = 'miennes', tour = 0;
 function dessiner() {
   const e = session.eleve(); tour++;
   $('sortir').hidden = !e; $('qui').textContent = e ? `${e.prenom} · ${e.nomClasse}` : 'Imagine Campus';
-  if (!session.estActif()) { contenu.replaceChildren(el('div', { class: 'vide' }, 'Les espaces personnels ne sont pas encore ouverts.')); return; }
+  if (!session.estActif()) { contenu.replaceChildren(el('div', { class: 'vide' }, 'Espace local · les créations restent sur cet appareil.',el('p',{},profils.liste().some(p=>p.id===profils.actif())?el('a',{class:'imc-b fort',href:lienActivite(activite('imagine-create'))},'Mes ateliers et mon musée privé'):el('a',{class:'imc-b',href:$('retour').href},'Choisir mon personnage')))); return; }
   if (!e) { contenu.replaceChildren(el('div', { class: 'carte' }, formulaire(async () => {}))); return; }
   const zone = el('div', { id: 'zone', role: 'tabpanel', 'aria-live': 'polite' });
   contenu.replaceChildren(el('div', { class: 'onglets', role: 'tablist' }, [['miennes', 'Mes créations'], ['classe', 'Galerie de ma classe'], ['campus', 'Galerie du campus']].map(([id, t]) =>

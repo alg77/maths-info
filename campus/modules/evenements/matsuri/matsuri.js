@@ -90,7 +90,10 @@ export function installer({ monde, edition, eleve }) {
     const page = edition === 'eleves' ? 'eleves.html' : 'index.html';
     const lien = (module, titre, detail, fort) => el('a', { class: 'imc-b ' + (fort ? 'fort' : ''), 'data-module': module, href: `ateliers/matsuri/?module=${module}&retour=../../${page}`, onclick: () => onglet.effacer('imc.retour') }, titre, el('small', {}, detail));
     const d = dialogue({ id: 'matsuriDlg', titre: '🏮 Les ateliers Matsuri', sousTitre: '祭り · Fabriquer, calculer, exposer' },
-      el('div', { class: 'imc-grille' }, lien('hoshi', 'Hoshi Matsuri', 'trouver l’équilibre d’une lanterne', true), lien('pixel', 'Pixel Matsuri', 'agrandir un dessin en fresque', true), lien('book', 'Carnet de motifs', 'douze idées de départ'), lien('museum', 'Exposition', 'les créations validées')),
+      el('div', { class: 'imc-grille' }, lien('hoshi', 'Hoshi Matsuri', 'trouver l’équilibre d’une lanterne', true), lien('pixel', 'Pixel Matsuri', 'agrandir un dessin en fresque', true), lien('book', 'Carnet de motifs', 'douze idées de départ'), lien('museum', 'Exposition', 'les créations validées'),
+      el('a',{class:'imc-b fort',href:'ateliers/create/?module=hoshi'},'Hoshi · Studio',el('small',{},'Six modèles, lest et support')),
+      el('a',{class:'imc-b fort',href:'ateliers/create/?module=pixel'},'Pixel · Studio',el('small',{},'Grilles rectangles, mur et équipes')),
+      el('a',{class:'imc-b',href:'ateliers/create/'},'Imagine Create',el('small',{},'Reprendre ou découvrir les quatre studios en expérimentation'))),
       el('div', { class: 'imc-rang' }, depuisHall ? el('button', { class: 'imc-b', onclick: () => { d.fermer(); monde.joueur.teleport(X, Z - 6.5, 0); } }, 'Aller au jardin des lanternes') : el('span'), el('button', { class: 'imc-b leger', onclick: () => d.fermer() }, 'Fermer')),
       session.estActif() && edition === 'eleves' && !eleve() ? el('p', { class: 'imc-note' }, 'Sans carte élève, ton travail reste sur cet appareil.') : null);
   }

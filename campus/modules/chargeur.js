@@ -15,7 +15,14 @@ if (EDITION === 'famille' && /\/escape\//.test(document.referrer) && onglet.lire
 }
 
 onglet.ecrire('imc.edition', EDITION);
-if (EDITION === 'eleves') import('./identite/accueil.js').then((a) => a.installerReprise()).catch((e) => console.warn('[campus] accueil', e));
+// Conserver le monde en mémoire, sans charger le studio avant le premier clic.
+document.addEventListener('click', e=>{
+ const a=e.target.closest?.('a[href^="ateliers/create/"]');
+ if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ e.preventDefault();
+ import('./ateliers/create.js').then(m=>m.ouvrir(new URL(a.href).searchParams.get('module')||'')).catch(()=>location.assign(a.href));
+});
+import('./identite/accueil.js').then((a) => a.installerReprise()).catch((e) => console.warn('[campus] accueil', e));
 
 // Écran d'accueil : la connexion n'apparaît que dans l'édition élèves, et seulement si la collecte est branchée.
 const avecEleves = EDITION === 'eleves' && !!config.serveur;

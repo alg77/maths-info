@@ -1,7 +1,7 @@
 // Passeport du personnage : un fichier que l'élève garde. Il contient sa progression dans le campus et dans les ateliers.
 // Tout se passe sur l'appareil : rien n'est envoyé, aucun compte n'est nécessaire.
 import { el, dialogue } from '../noyau/ui.js';
-import { local, profils } from '../noyau/stockage.js';
+import { local, profils, PREFIXE } from '../noyau/stockage.js';
 import { lireLabos, remettreLabos } from '../avancee/suivi.js';
 
 const FAMILLES = /^imc\.((?:atelier|progres)\.[a-z0-9-]{2,40}|journal|contrat)\.(.+)$/, NOM = /^[\w.:-]{1,80}$/, IMAGE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
@@ -18,8 +18,17 @@ export function importer(id, f) { for (const [k, v] of Object.entries(f.modules 
 /** Un fichier peut venir de n'importe où : seuls les champs connus, de taille raisonnable, sont gardés. */
 export function verifier(f) {
   if (!estObjet(f) || f.format !== 'imagine-campus') throw new Error('Ce fichier n’est pas un passeport du campus.');
+  if (f.version != null && ![1,2].includes(f.version)) throw Error('Version de passeport inconnue. Conserve le fichier.');
+  if (!['profil','famille'].includes(f.type)) throw Error('Type de passeport inconnu.');
+  const autre = local.lire((PREFIXE==='campus.'?'campusE.':'campus.')+'profiles',[]);
   const propre = (x) => {
     if (!estObjet(x) || !estObjet(x.profile)) throw new Error('Ce passeport est abîmé.'); const p = x.profile, r = { ...x, profile: { id: /^p[a-z0-9]{4,24}$/.test(p.id) ? p.id : 'p' + Date.now().toString(36), name: texte(p.name, 18) || 'Joueur', avatar: texte(p.avatar, 8) || '🐾', created: Number(p.created) || Date.now(), kids: p.kids === true } };
+    // Les clés j-id du SDK sont communes aux deux éditions. Une copie change de propriétaire.
+    if(autre.some(a=>a.id===r.profile.id))r.profile.id='p'+crypto.getRandomValues(new Uint32Array(2)).join('');
+    if(x.data?.imagineCreate!=null){
+      const o=x.data.imagineCreate;
+      if(o.schema!=='imagine.matsuri'||!['1.0.0','2.0.0','2.1.0','2.2.0'].includes(o.version)||!estObjet(o.h)||!estObjet(o.p)||!estObjet(o.context)||!Array.isArray(o.gallery))throw Error('Ateliers incompatibles. Conserve le fichier.');
+    }
     if (p.icon) r.profile.icon = texte(p.icon, 12); if (IMAGE.test(p.portrait || '')) r.profile.portrait = p.portrait; if (p.recovery === true) r.profile.recovery = true;
     r.data = {}; for (const [k, v] of Object.entries(estObjet(x.data) ? x.data : {})) if (NOM.test(k)) r.data[k] = v;
     r.photos = (Array.isArray(x.photos) ? x.photos : []).filter((q) => estObjet(q) && IMAGE.test(q.url || '')).slice(0, 300).map((q) => ({ id: texte(q.id, 30), url: q.url, caption: texte(q.caption, 200), tag: texte(q.tag, 30), date: Number(q.date) || 0 }));
