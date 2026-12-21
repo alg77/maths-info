@@ -15,4 +15,7 @@ export default {
 
   // Adresse du jeu Sakura Escape, relative au dossier campus/.
   escape: 'escape/',
+
+  // Sakura Cyber Lab : salle réseau du fablab. false la retire partout (porte, carte, tableau), sans effacer la progression.
+  cyberLab: true,
 };

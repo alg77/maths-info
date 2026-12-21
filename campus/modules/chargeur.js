@@ -35,7 +35,7 @@ if (EDITION === 'famille' && config.petitCampus && !document.querySelector('scri
 quandPret(async (C) => {
   const moteur = demarrerEvenements(C, { eleve: () => (avecEleves ? session.eleve() : null) });
   window.campusModules = { version: config.version, edition: EDITION, get evenements() { return moteur.actifs; }, evaluer: moteur.evaluer };
-  import('./lieux/hall.js').then((l) => l.installerLieux(creerMonde(C, 'lieux'), { evenements: () => moteur.actifs })).then((l) => { window.campusModules.lieux = l; }).catch((e) => console.warn('[campus] lieux', e));
+  import('./lieux/hall.js').then((l) => l.installerLieux(creerMonde(C, 'lieux'), { evenements: () => moteur.actifs })).then((l) => { window.campusModules.lieux = l; if (config.cyberLab) import('./cyberlab/installer.js').then((c) => { window.campusModules.cyberLab = c.installer(creerMonde(C, 'cyberlab'), { guide: l.guide }); }).catch((e) => console.warn('[campus] cyber lab', e)); }).catch((e) => console.warn('[campus] lieux', e));
   if (!avecEleves) return;
   import('./identite/panneau.js').then((p) => p.installerCampus(C)).catch((e) => console.warn('[campus] espace', e));
   import('./avancee/suivi.js').then((a) => a.suivre()).catch((e) => console.warn('[campus] avancée', e));

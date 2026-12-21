@@ -10,7 +10,7 @@ export const PORTE_JARDIN = { x: 0, z: 12 };
 export const annee = () => Number((jourParis() || '').slice(0, 4)) || new Date().getFullYear();
 
 /** Lien vers un atelier, avec retour au bon campus. */
-export const lienAtelier = (dossier) => `ateliers/${dossier}/?retour=../../${EDITION === 'famille' ? 'index.html' : 'eleves.html'}`;
+export const lienAtelier = (dossier) => `ateliers/${dossier}/?retour=../../${EDITION === 'famille' ? 'famille.html' : 'index.html'}`;
 
 export function pieces(monde) {
   const { T } = monde;

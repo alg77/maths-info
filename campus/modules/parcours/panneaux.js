@@ -1,6 +1,6 @@
 // Panneaux du tableau des activités et du journal de bord. Tout texte saisi ailleurs passe par des nœuds texte.
 import { el, dialogue } from '../noyau/ui.js';
-import { profils, EDITION, onglet } from '../noyau/stockage.js';
+import { profils, EDITION } from '../noyau/stockage.js';
 import * as session from '../identite/session.js';
 import { resume, resumeLocal } from '../avancee/suivi.js';
 import { ACTIVITES, FESTIVALS, PALIERS, activite, convient } from './activites.js';
@@ -9,10 +9,8 @@ import { RECOMPENSES, estGagnee } from './recompenses.js';
 
 const fr = (j) => (j ? j.split('-').reverse().join('/') : '');
 const ETATS = { attente: 'en attente de validation', correction: 'correction demandée', validee: 'validée', exposee: 'exposée', archivee: 'archivée', refusee: 'non retenue' };
-const retour = () => (EDITION === 'eleves' ? 'eleves.html' : 'index.html');
-export const lienActivite = (a, detail) => { const p = a.page + (detail ? `${a.page.includes('?') ? '&' : '?'}partie=${detail}` : ''); return p.startsWith('atelier.html') ? `${p}&retour=${retour()}` : p.startsWith('ateliers/') ? `${p}${p.includes('?') ? '&' : '?'}retour=../../${retour()}` : p; };
-// Sakura Escape revient toujours à index.html : on note de quelle édition vient l'élève (voir chargeur.js).
-document.addEventListener('click', (e) => { if (e.target.closest?.('a[href^="escape/"]') && (EDITION === 'eleves' || session.eleve())) onglet.ecrire('imc.retour', 'eleves.html'); }, true);
+const retour = () => (EDITION === 'eleves' ? 'index.html' : 'famille.html');
+export const lienActivite = (a, detail) => { const p = a.page + (detail ? `${a.page.includes('?') ? '&' : '?'}partie=${detail}` : ''); if (/^(escape\/|sql\.html|poo\.html)/.test(p)) return p + (p.includes('?') ? '&' : '?') + 'retour=' + retour(); return p.startsWith('atelier.html') ? `${p}&retour=${retour()}` : p.startsWith('ateliers/') ? `${p}${p.includes('?') ? '&' : '?'}retour=../../${retour()}` : p; };
 const lancer = (a, texte, detail, fort) => el('a', { class: 'imc-b ' + (fort ? 'fort' : ''), href: lienActivite(a, detail), 'data-activite': a.id }, texte);
 
 export function journalCourant() { return journal.lire(session.eleve() ? resume() : resumeLocal()); }

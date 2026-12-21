@@ -1,7 +1,7 @@
 // Événement de Noël : sapin, guirlandes, Grelot le lutin et portail vers Sakura Escape (Mission Noël).
 // Reprend le comportement de l'ancien mission-noel.js (bonnet, dialogue, choix de la classe).
 import { el, dialogue } from '../../noyau/ui.js';
-import { profils, onglet } from '../../noyau/stockage.js';
+import { profils } from '../../noyau/stockage.js';
 import config from '../../config.js';
 
 const LUTIN = { x: -1.9, z: 3.3, nom: 'Grelot' };
@@ -138,9 +138,8 @@ export function installer({ monde, edition, eleve }) {
     const repliques = [...REPLIQUES, fin];
     let i = direct || profils.lire('noel.mission', null) ? repliques.length - 1 : 0;
     const dit = el('div', { class: 'imc-dit', 'aria-live': 'polite' }), zone = el('div');
-    const partir = (m, fort) => el('a', { class: 'imc-b ' + (fort ? 'noel' : ''), href: config.escape + '#' + m.id, 'data-mission': m.id, onclick: () => {
+    const partir = (m, fort) => el('a', { class: 'imc-b ' + (fort ? 'noel' : ''), href: config.escape + (edition === 'famille' ? '?retour=famille.html' : '') + '#' + m.id, 'data-mission': m.id, onclick: () => {
       profils.ecrire('noel.mission', { classe: m.id, date: new Date().toISOString().slice(0, 10) }); profils.ecrire('noel.bonnet', true);
-      if (edition === 'eleves') onglet.ecrire('imc.retour', 'eleves.html'); // voir chargeur.js
     } }, m.titre, el('small', {}, m.detail));
     const d = dialogue({ id: 'noelDlg', titre: `🎄 ${LUTIN.nom}, lutin du pôle Nord`, sousTitre: 'クリスマス・ミッション · Sakura Escape, Mission Noël', couleur: '#b92c34' }, dit, zone);
     const montrer = () => {

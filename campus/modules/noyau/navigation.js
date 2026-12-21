@@ -2,7 +2,7 @@
 // Sert aujourd'hui au guidage (« M'y conduire ») ; prêt pour le déplacement automatique, les téléporteurs et le petit train.
 export const DESTINATIONS = {
   hall: { nom: 'Hall d’accueil', x: 0, z: 5 }, maths: { nom: 'Salle de mathématiques', x: -20, z: 2 }, nsi: { nom: 'Laboratoire NSI', x: 0, z: -20 }, jeux: { nom: 'Club de jeux', x: -20, z: -17 },
-  dojo: { nom: 'Dojo', x: 15, z: 0 }, fablab: { nom: 'Fablab', x: 21, z: -19 }, jardin: { nom: 'Jardin japonais', x: 0, z: 14 }, cafe: { nom: 'Café Komorebi', x: 28, z: 22 }, matsuri: { nom: 'Jardin des lanternes', x: 21, z: 33 }, fete: { nom: 'Fête foraine', x: 0, z: 52 },
+  dojo: { nom: 'Dojo', x: 15, z: 0 }, fablab: { nom: 'Fablab', x: 21, z: -19 }, jardin: { nom: 'Jardin japonais', x: 0, z: 14 }, cafe: { nom: 'Café Komorebi', x: 28, z: 22 }, matsuri: { nom: 'Jardin des lanternes', x: 21, z: 33 }, fete: { nom: 'Fête foraine', x: 0, z: 52 }, reseau: { nom: 'Salle réseau', x: 16.7, z: -12.7 },
 };
 const PAS = 0.6, X0 = -32, X1 = 48, Z0 = -30, Z1 = 64, W = Math.ceil((X1 - X0) / PAS) + 1, H = Math.ceil((Z1 - Z0) / PAS) + 1, R2 = Math.SQRT2;
 

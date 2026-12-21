@@ -52,7 +52,7 @@ export async function installerLieux(monde, { evenements }) {
   }
 
   // ---- club de jeux et café : entrées des deux ateliers permanents
-  const retour = EDITION === 'eleves' ? 'eleves.html' : 'index.html', ouvrirAt = (id) => { location.href = `ateliers/${id}/?retour=../../${retour}`; };
+  const retour = EDITION === 'eleves' ? 'index.html' : 'famille.html', ouvrirAt = (id) => { location.href = `ateliers/${id}/?retour=../../${retour}`; };
   { const [x, z] = [-22, -17], table = monde.forme('Cylinder', [0.75, 0.75, 0.08, 28], bois, [0, 0.78, 0]), c2 = O.toile(256, 256, (t) => { for (let i = 0; i < 64; i++) { t.fillStyle = ((i & 7) + (i >> 3)) % 2 ? '#c99f72' : '#fbf1dc'; t.fillRect((i & 7) * 32, (i >> 3) * 32, 32, 32); } }), plateau = O.tableau(c2, 0.9, 0.9, [0, 0.83, 0]); plateau.rotation.x = -Math.PI / 2; const noir = monde.matiere('#3d3934'), roi = [monde.forme('Cylinder', [0.07, 0.1, 0.3, 12], noir, [0.17, 0.98, -0.17]), monde.forme('Sphere', [0.08, 12, 10], noir, [0.17, 1.16, -0.17]), monde.forme('Cylinder', [0.06, 0.09, 0.2, 12], creme, [-0.17, 0.93, 0.17]), monde.forme('Sphere', [0.07, 12, 10], creme, [-0.17, 1.06, 0.17])];
     const dos = O.tableau(O.enseigne('École d’échecs', 'チェス教室', '#3d3934'), 1.5, 0.47, [0, 2.15, 0]); O.poser(x, 0, z, Math.PI / 2, table, monde.forme('Cylinder', [0.08, 0.2, 0.78, 12], bois, [0, 0.39, 0]), plateau, roi, monde.forme('Cylinder', [0.03, 0.03, 1.2, 8], bois, [-0.7, 1.5, 0]), monde.forme('Cylinder', [0.03, 0.03, 1.2, 8], bois, [0.7, 1.5, 0]), dos); monde.mur(x, z, 0.8);
     monde.interaction({ id: 'echecs', x, z, rayon: 2.1, texte: 'École d’échecs', icone: '♞', salle: 'jeux', action: () => ouvrirAt('echecs') }); }

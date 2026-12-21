@@ -22,7 +22,7 @@ export function installer({ monde, edition, eleve }) {
   }
   exposer().catch((e) => console.warn('[campus:coeurs] exposition', e)); monde.animer((_, t) => coeurs.forEach((c, i) => { c.rotation.y = Math.sin(t * 0.8 + i) * 0.45; }));
   function ouvrir() {
-    const page = edition === 'eleves' ? 'eleves.html' : 'index.html', lien = (p, t, s, f) => el('a', { class: 'imc-b ' + (f ? 'fort' : ''), 'data-partie': p, href: `ateliers/cartes-coeurs/?partie=${p}&retour=../../${page}` }, t, el('small', {}, s)), d = dialogue({ id: 'coeursDlg', titre: '💗 Festival des cœurs', sousTitre: 'Amitié, créativité, bienveillance' }, el('p', {}, 'Un festival inventé pour le campus. Une carte peut dire merci, bravo, ou simplement bonne journée.'),
+    const page = edition === 'eleves' ? 'index.html' : 'famille.html', lien = (p, t, s, f) => el('a', { class: 'imc-b ' + (f ? 'fort' : ''), 'data-partie': p, href: `ateliers/cartes-coeurs/?partie=${p}&retour=../../${page}` }, t, el('small', {}, s)), d = dialogue({ id: 'coeursDlg', titre: '💗 Festival des cœurs', sousTitre: 'Amitié, créativité, bienveillance' }, el('p', {}, 'Un festival inventé pour le campus. Une carte peut dire merci, bravo, ou simplement bonne journée.'),
       el('div', { class: 'imc-grille' }, lien('carte', 'Créer une carte', 'compléter un motif par symétrie', true), lien('defis', 'Défis de géométrie', 'axes, aires, agrandissements'), lien('origami', 'Cœur en origami', 'huit étapes à suivre')), el('div', { class: 'imc-rang' }, el('button', { class: 'imc-b', onclick: () => { d.fermer(); window.campusModules?.lieux?.musee.entrer(); } }, 'Voir l’exposition au musée'), el('button', { class: 'imc-b leger', onclick: () => d.fermer() }, 'Fermer')));
   }
 }

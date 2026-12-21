@@ -1,0 +1,113 @@
+// Déroulé d'une salle du Cyber Lab : accueil, étapes, code du poste, bilan. Le même code sert dans le campus (fenêtre) et en page directe.
+// Contenus : ateliers/<salle>/contenus/ · correction : moteur/validation.js · affichage des étapes : composants/ · dessins : graphismes.js
+import { cadre, el } from '../atelier-cadre.js';
+import { problemes } from './moteur/schema.js';
+import { valider, estBonCode } from './moteur/validation.js';
+import { nouvellePartie, relire, equipier, hasardId } from './moteur/partie.js';
+import { resultat, csv } from './moteur/resultats.js';
+import { COMPOSANTS } from './composants/index.js';
+import { siteFictif, planEtAnnuaire, tampon, nagi } from './graphismes.js';
+
+const MODES = { entrainement: ['Entraînement', 'on voit tout de suite quoi revoir'], mission: ['Mission', 'on sait seulement combien de points sont à revoir'] };
+const bouton = (t, f, c = '') => el('button', { type: 'button', class: 'b ' + c, onclick: f }, t);
+
+export async function demarrer(salle) {
+  const { campus, main } = await cadre({ id: salle.id, titre: salle.titre, sousTitre: salle.sousTitre });
+  // Dans le campus, l'atelier est affiché dans une fenêtre : le retour la ferme et l'élève retrouve la salle 3D.
+  const hote = () => (window.parent !== window ? window.hoteCyberLab : null), quitterPage = campus.quitter;
+  campus.quitter = () => { compter(); hote() ? hote().fermer() : quitterPage(); };
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && hote()) { e.preventDefault(); campus.quitter(); } });
+
+  // ---- missions publiées seulement, vérifiées avant d'être montrées
+  const missions = [];
+  for (const x of salle.missions.filter((m) => m.statut === 'pret')) {
+    const m = (await x.charger()).default, p = [...problemes(m), ...m.etapes.filter((e) => !COMPOSANTS[e.type]).map((e) => `composant absent : ${e.type}`)];
+    if (m.statut === 'pret' && !p.length) missions.push(m); else console.warn(`[cyberlab] ${x.id} non affichée`, p);
+  }
+  const lu = await campus.charger(), S = { v: 1, anonyme: /^anonyme-[0-9a-f]{12}$/.test(lu?.anonyme || '') ? lu.anonyme : hasardId(), missions: {}, autres: {} };
+  for (const [id, p] of Object.entries(lu?.missions || {})) { const m = missions.find((y) => y.id === id); if (m) { const r = relire(m, p); if (r) S.missions[id] = r; } else S.autres[id] = p; }
+  Object.assign(S.autres, lu?.autres && typeof lu.autres === 'object' ? lu.autres : {}); // mission retirée ou future : sa sauvegarde est gardée telle quelle
+  let M = missions[0], P = S.missions[M?.id] || null, depuis = 0;
+
+  const garder = () => { campus.sauver(S); };
+  const compter = () => { if (depuis && P && !P.fin) { P.secondes = Math.min(86400, P.secondes + Math.round((Date.now() - depuis) / 1000)); depuis = Date.now(); garder(); } };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { compter(); depuis = 0; } else if (P && !P.fin && P.ecran !== 'accueil') depuis = Date.now(); });
+  addEventListener('pagehide', compter);
+  const avancee = () => { const total = missions.reduce((t, m) => t + m.etapes.length, 0); campus.progres({ fait: missions.reduce((t, m) => t + (S.missions[m.id]?.reussites ? m.etapes.length : Math.min(m.etapes.length - 1, S.missions[m.id]?.valides.length || 0)), 0), total }); };
+
+  /** Remplace l'écran et place le focus sur son titre : lecteur d'écran et clavier repartent du bon endroit. */
+  function ecran(...contenu) { main.replaceChildren(...contenu.flat().filter(Boolean)); const h = main.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } scrollTo(0, 0); }
+  const parle = (...c) => el('div', { class: 'cyb-parle' }, nagi(), el('div', {}, el('b', {}, 'Nagi, gardienne du réseau'), ...c.map((t) => el('p', {}, t))));
+  const temps = () => { const s = P.secondes + (depuis ? Math.round((Date.now() - depuis) / 1000) : 0); return `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')}`; };
+  const fragments = (petit) => el('div', { class: 'cyb-fragments' + (petit ? ' petit' : ''), role: 'img', 'aria-label': `Fragments du code : ${P.valides.map((id) => M.etapes.find((e) => e.id === id).fragment).join(', ') || 'aucun'}` }, M.etapes.map((e) => el('span', { class: P.valides.includes(e.id) ? '' : 'vide' }, P.valides.includes(e.id) ? e.fragment : '?')));
+
+  function fil() {
+    const noms = [...M.etapes.map((e) => e.titre), 'Ouvrir le poste'], ici = P.ecran === 'code' ? noms.length - 1 : P.etape, chrono = P.chrono ? el('li', { id: 'cyb-chrono' }, `⏱ ${temps()}`) : null;
+    if (chrono) { const t = setInterval(() => { if (!chrono.isConnected) return clearInterval(t); chrono.textContent = `⏱ ${temps()}`; }, 1000); }
+    return el('ol', { class: 'cyb-fil', 'aria-label': 'Avancée' }, noms.map((n, i) => el('li', { class: i < P.valides.length ? 'fait' : '', 'aria-current': i === ici ? 'step' : null }, `${i < P.valides.length ? '✓ ' : ''}${i + 1}. ${n}`)), chrono);
+  }
+
+  // ---------------------------------------------------------------- accueil
+  function accueil() {
+    depuis = 0;
+    if (!M) { ecran(el('section', { class: 'carte' }, el('h2', {}, 'La salle est en préparation'), el('p', {}, 'Reviens bientôt !'))); return; }
+    const reprise = P && !P.fin && P.ecran !== 'accueil', choix = { equipe: P?.equipe || 1, mode: P?.mode || 'entrainement', chrono: P?.chrono || false };
+    const groupe = (titre, nom, l) => el('fieldset', {}, el('legend', {}, titre), l.map(([v, t, d]) => el('label', { class: 'cyb-choix' }, el('input', { type: 'radio', name: nom, value: String(v), checked: choix[nom] === v, onchange: () => { choix[nom] = v; } }), el('span', {}, t, d ? el('small', {}, d) : null))));
+    const lancer = () => { P = S.missions[M.id] = nouvellePartie(M, { ...choix, reussites: P?.reussites || 0 }); garder(); etape(); };
+    ecran(missions.length > 1 ? el('div', { class: 'rang', role: 'group', 'aria-label': 'Missions' }, missions.map((m) => el('button', { type: 'button', class: 'b', 'aria-pressed': String(m === M), onclick: () => { M = m; P = S.missions[m.id] || null; accueil(); } }, m.titre))) : null,
+      el('section', { class: 'carte cyb-accueil' }, el('div', {}, el('h2', {}, `${M.sousTitre} : ${M.titre.toLowerCase()}`), parle(M.intro.dit)), siteFictif(M.intro.annonce)),
+      reprise ? el('section', { class: 'carte' }, el('h2', {}, 'Une enquête est en cours'), el('p', {}, `Étapes réussies : ${P.valides.length} sur ${M.etapes.length}.`), el('div', { class: 'rang' }, bouton('Reprendre l’enquête', etape, 'fort'), bouton('Recommencer', () => { P = { ...P, ecran: 'accueil' }; accueil(); }, 'leger')))
+        : el('section', { class: 'carte' }, el('h2', {}, P?.reussites ? 'Refaire l’enquête' : 'Former l’équipe'), el('div', { class: 'cyb-reglages' },
+          groupe('Combien êtes-vous ?', 'equipe', [[1, 'Je joue seul·e'], [2, 'À deux'], [3, 'À trois']]), groupe('Quel mode ?', 'mode', M.modes.map((m) => [m, ...MODES[m]])), groupe('Avec le temps affiché ?', 'chrono', [[false, 'Sans chrono', 'prends ton temps'], [true, 'Afficher le temps', 'sans limite']])),
+        el('div', { class: 'rang' }, bouton('Commencer l’enquête', lancer, 'fort'), P?.fin ? bouton('Revoir le bilan', () => { P.ecran = 'bilan'; bilan(); }) : null, el('span', { class: 'note' }, `Durée : ${M.duree[0]} à ${M.duree[1]} minutes. Tout est fictif et reste sur cet appareil.`))));
+  }
+
+  // ---------------------------------------------------------------- étape
+  function etape() {
+    if (P.ecran === 'code') return code(); P.ecran = 'etape'; depuis ||= Date.now();
+    const E = M.etapes[P.etape], fait = P.valides.includes(E.id), dit = el('div', { class: 'dit', role: 'status' }), zone = el('div', { class: 'rang' }), aide = el('ol', { class: 'cyb-indices', 'aria-live': 'polite' }), C = COMPOSANTS[E.type]({ etape: E, reponse: P.reponses[E.id], fige: fait, changer: (r) => { P.reponses[E.id] = r; dit.className = 'dit'; dit.textContent = ''; garder(); } });
+    const bIndice = bouton('', () => { P.indices[E.id] = Math.min(4, (P.indices[E.id] || 0) + 1); garder(); indices(); });
+    function indices() { const n = P.indices[E.id] || 0; aide.replaceChildren(...E.indices.slice(0, n).map((t) => el('li', {}, t))); bIndice.textContent = n >= 4 ? 'Tous les indices sont affichés' : n === 3 ? '💡 Voir la réponse expliquée' : `💡 Indice ${n + 1} sur 4`; bIndice.disabled = n >= 4; }
+    const retours = (d) => el('ul', { class: 'cyb-retours' }, d.map((x) => el('li', {}, `${x.juste ? '✓' : '↻'} ${x.retour}`)));
+    function reussie(v) {
+      dit.className = 'dit ok'; dit.replaceChildren(el('b', {}, 'Bien vu !'), retours(v.details), el('p', {}, E.suite), el('p', {}, `Fragment du code gagné : ${E.fragment}`));
+      const suite = bouton(P.etape < M.etapes.length - 1 ? 'Étape suivante' : 'Ouvrir le poste', () => { if (P.etape < M.etapes.length - 1) { P.etape++; garder(); etape(); } else { P.ecran = 'code'; garder(); code(); } }, 'fort'); zone.replaceChildren(suite); return suite;
+    }
+    function verifier() {
+      const v = valider(E, P.reponses[E.id]); if (!v.complet) { dit.className = 'dit non'; dit.textContent = v.message; return; }
+      P.essais[E.id] = (P.essais[E.id] || 0) + 1; campus.journal(1);
+      if (v.juste) { P.valides.push(E.id); garder(); avancee(); etape(); main.querySelector('.dit.ok')?.scrollIntoView({ block: 'nearest' }); main.querySelector('.rang .fort')?.focus({ preventScroll: true }); return; }
+      const faux = v.details.filter((d) => !d.juste), conseil = P.essais[E.id] >= M.tentatives.aideApres && (P.indices[E.id] || 0) < 4 ? 'Besoin d’un coup de main ? Prends un indice, il ne coûte rien.' : 'Rien n’est perdu : change ta réponse et vérifie à nouveau.';
+      dit.className = 'dit non'; if (P.mode === 'entrainement') C.montrer(v.details);
+      dit.replaceChildren(el('b', {}, faux.length > 1 ? `${faux.length} points à revoir.` : 'Un point à revoir.'), P.mode === 'entrainement' ? retours(E.type === 'trier' ? v.details.filter((d) => d.juste) : v.details) : '', el('p', {}, conseil)); garder();
+    }
+    indices(); const n = P.equipe;
+    ecran(fil(), el('section', { class: 'carte' }, el('h2', {}, `Étape ${P.etape + 1} : ${E.titre.toLowerCase()}`), el('p', {}, E.consigne),
+      n > 1 ? el('ul', { class: 'cyb-roles', 'aria-label': 'Rôles de l’étape' }, Array.from({ length: n }, (_, k) => el('li', {}, el('b', {}, `Équipier ${k + 1} : `), M.roles.map((r, i) => [r, i]).filter(([, i]) => equipier(i, P.etape, n) === k + 1).map(([r]) => `${r.icone} ${r.nom.toLowerCase()} (${E.roles[r.id]})`).join(' ; ')))) : null,
+      C.noeud, planEtAnnuaire(M.plan), dit, zone, fait ? null : aide), el('p', { class: 'note' }, 'Fragments du code'), fragments(true));
+    if (fait) { const v = valider(E, P.reponses[E.id]); if (v.juste) { C.montrer(v.details); reussie(v); } else { P.valides = P.valides.slice(0, P.etape); garder(); etape(); } } // réponse absente d'une sauvegarde abîmée : l'étape est à refaire
+    else zone.append(bouton('Vérifier', verifier, 'fort'), bIndice);
+  }
+
+  // ---------------------------------------------------------------- code du poste
+  function code() {
+    P.ecran = 'code'; depuis ||= Date.now(); const n = M.etapes.length, dit = el('div', { class: 'dit', role: 'status' }), champ = el('input', { class: 'cyb-code', inputmode: 'numeric', autocomplete: 'off', maxlength: n, 'aria-label': `Code de jeu à ${n} chiffres`, oninput: () => { champ.value = champ.value.replace(/\D/g, ''); } });
+    const ouvrir = (e) => { e?.preventDefault(); if (!champ.value) { dit.className = 'dit non'; dit.textContent = 'Recopie les fragments gagnés, dans l’ordre des étapes.'; return; } if (!estBonCode(M, champ.value)) { P.codeEssais++; garder(); dit.className = 'dit non'; dit.textContent = 'Ce n’est pas ce code. Inutile de deviner : les fragments sont affichés au-dessus.'; champ.select(); return; }
+      compter(); depuis = 0; P.fin = new Date().toISOString(); P.reussites++; P.ecran = 'bilan'; garder(); avancee(); campus.journal(M.validation === 'auto' ? M.recompense.palier : 1); hote()?.maj?.(); bilan(true); };
+    const touche = (t, f, nom) => el('button', { type: 'button', class: 'b', 'aria-label': nom, onclick: f }, t);
+    ecran(fil(), el('section', { class: 'carte' }, el('h2', {}, 'Ouvrir le poste 1'), el('p', {}, 'Le poste s’ouvre avec le code gagné pendant l’enquête. C’est un code de jeu, pas le mot de passe d’un compte.'), fragments(),
+      el('form', { onsubmit: ouvrir }, champ, el('div', { class: 'cyb-pave', role: 'group', 'aria-label': 'Pavé numérique' }, [1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => touche(String(k), () => { if (champ.value.length < n) champ.value += k; })), touche('⌫', () => { champ.value = champ.value.slice(0, -1); }, 'Effacer un chiffre'), touche('0', () => { if (champ.value.length < n) champ.value += 0; })), el('button', { class: 'b fort' }, '🔓 Déverrouiller')), dit));
+  }
+
+  // ---------------------------------------------------------------- bilan
+  function enregistrer(contenu, nom, type) { const u = URL.createObjectURL(new Blob([contenu], { type })), a = el('a', { href: u, download: nom }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000); }
+  function bilan(nouveau) {
+    const B = M.bilan, R = resultat(M, P, S.anonyme), nom = `${M.id}-${S.anonyme}`, colonne = (t, l) => el('div', {}, el('h3', {}, t), el('ul', {}, l.map((x) => el('li', {}, x)))), manuel = M.validation === 'enseignante';
+    ecran(el('section', { class: 'carte' }, el('div', { class: 'cyb-fin' }, tampon(M.recompense.tampon), el('div', {}, el('h2', {}, M.poste.titre), el('p', {}, M.poste.texte), el('p', { class: 'note' }, manuel ? 'Montre cet écran à ta professeure pour valider la mission.' : nouveau ? 'Ta réussite est inscrite dans ton passeport, à la page « Mes apprentissages ».' : 'Ta réussite est inscrite dans ton passeport.')))),
+      el('section', { class: 'carte' }, el('h2', {}, 'Le point sur l’enquête'), el('div', { class: 'cyb-bilan' }, colonne('Ce qu’on sait', B.sait), colonne('Ce qu’on ne sait pas', B.ignore), colonne('Ce qu’on fait ensuite', B.ensuite)), parle(B.question),
+        el('div', { class: 'rang' }, bouton('Revenir au campus', () => campus.quitter(), 'fort'), bouton('Refaire l’enquête', () => { P.ecran = 'accueil'; garder(); accueil(); }, 'leger'))),
+      el('details', { class: 'cyb-plan' }, el('summary', {}, 'Enregistrer mes résultats sans mon nom'), el('p', {}, `Vérifications : ${R.attempts}. Indices : ${R.hintsUsed}. Temps : ${temps()}. Le fichier ne contient ni pseudo, ni classe. Il n’est envoyé à personne.`), el('div', { class: 'rang' }, bouton('Fichier CSV (tableur)', () => enregistrer(csv(R), nom + '.csv', 'text/csv;charset=utf-8')), bouton('Fichier JSON', () => enregistrer(JSON.stringify(R, null, 2), nom + '.json', 'application/json')))));
+  }
+
+  if (P?.ecran === 'bilan') bilan(); else accueil();
+}

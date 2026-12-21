@@ -1,6 +1,7 @@
 // Catalogue des activités du campus. Une activité ajoutée ici apparaît dans le tableau du hall, le journal
 // et l'interface professeur (missions). nature : 'apprentissage' ou 'loisir'.
 // lieu : point de destination de noyau/navigation.js ; page : ouverture directe, sans passer par la 3D.
+import config from '../config.js';
 export const ACTIVITES = [
   { id: 'mission-noel', titre: 'Sakura Escape, Mission Noël', icone: '🎄', nature: 'apprentissage', domaine: 'Maths et NSI', page: 'escape/', lieu: 'hall', evenement: 'noel', reussite: 'finale réussie' },
   { id: 'hoshi-matsuri', titre: 'Hoshi Matsuri', icone: '🏮', nature: 'apprentissage', domaine: 'Géométrie', page: 'ateliers/matsuri/?module=hoshi', lieu: 'matsuri', competence: 'Construire les médianes et le centre de gravité d’un triangle', reussite: 'centre de gravité construit sans la correction' },
@@ -9,6 +10,7 @@ export const ACTIVITES = [
   { id: 'cartes-coeurs', titre: 'Cartes du Festival des cœurs', icone: '💗', nature: 'apprentissage', domaine: 'Symétrie', page: 'ateliers/cartes-coeurs/', lieu: 'hall', evenement: 'coeurs', competence: 'Compléter une figure par symétrie axiale', reussite: 'les défis de symétrie et d’aire réussis' },
   { id: 'sql', titre: 'Laboratoire SQL', icone: '🗄️', nature: 'apprentissage', domaine: 'NSI', page: 'sql.html', lieu: 'nsi', niveaux: ['Tle'], competence: 'Écrire des requêtes d’interrogation', reussite: '10 exercices réussis' },
   { id: 'poo', titre: 'Laboratoire POO', icone: '🧩', nature: 'apprentissage', domaine: 'NSI', page: 'poo.html', lieu: 'nsi', niveaux: ['Tle'], competence: 'Écrire des classes et des méthodes', reussite: '10 exercices réussis' },
+  ...(config.cyberLab ? [{ id: 'salle-reseau', titre: 'Salle réseau : alerte au Campus', icone: '📡', nature: 'apprentissage', domaine: 'Cybersécurité', page: 'ateliers/salle-reseau/', lieu: 'reseau', competence: 'Repérer des indices dans un message et vérifier auprès d’un contact connu', reussite: 'poste 1 déverrouillé avec le code de l’enquête' }] : []),
   { id: 'echecs', titre: 'École d’échecs', icone: '♞', nature: 'loisir', domaine: 'Logique', page: 'ateliers/echecs/', lieu: 'jeux', competence: 'Appliquer les règles des échecs et trouver un mat en un coup', reussite: 'les sept leçons terminées', maitrise: 'épreuve finale sans erreur',
     details: [['reperage', 'Repérage'], ['deplacements', 'Déplacements'], ['prises', 'Prises'], ['echec', 'Échec'], ['mat', 'Échec et mat'], ['regles', 'Règles particulières'], ['mat-en-un', 'Mats en un coup'], ['epreuve', 'Épreuve finale']] },
   { id: 'hiragana', titre: 'Atelier des hiragana', icone: 'あ', nature: 'loisir', domaine: 'Japonais', page: 'ateliers/hiragana/', lieu: 'cafe', competence: 'Lire les 46 hiragana de base', reussite: '25 hiragana reconnus', maitrise: 'les 46 hiragana retenus après révisions espacées' },

@@ -1,5 +1,6 @@
 // Registre des ateliers. L'équipe d'un atelier livre un dossier campus/ateliers/<id>/ ; l'ajouter ici le rend accessible.
 // statut 'brouillon' : jamais visible des élèves. 'pret' : visible des classes choisies dans l'interface professeur.
+import config from '../config.js';
 export default [
   { id: 'hoshi-matsuri', titre: 'Hoshi Matsuri', icone: '🎋', statut: 'pret', page: 'ateliers/matsuri/?module=hoshi' },
   { id: 'pixel-matsuri', titre: 'Pixel Matsuri', icone: '👾', statut: 'pret', page: 'ateliers/matsuri/?module=pixel' },
@@ -7,6 +8,7 @@ export default [
   { id: 'cartes-coeurs', titre: 'Cartes du Festival des cœurs', icone: '💗', statut: 'pret', page: 'ateliers/cartes-coeurs/' },
   // libre : ouvert à toutes les classes, sans réglage (loisirs)
   { id: 'echecs', titre: 'École d’échecs', icone: '♞', statut: 'pret', libre: true, page: 'ateliers/echecs/' },
+  ...(config.cyberLab ? [{ id: 'salle-reseau', titre: 'Salle réseau : alerte au Campus', icone: '📡', statut: 'pret', libre: true, page: 'ateliers/salle-reseau/' }] : []),
   { id: 'hiragana', titre: 'Atelier des hiragana', icone: 'あ', statut: 'pret', libre: true, page: 'ateliers/hiragana/' },
 
 ];

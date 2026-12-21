@@ -3,7 +3,7 @@ import {profils,local,EDITION,PREFIXE} from '../noyau/stockage.js';
 import {el} from '../noyau/ui.js';
 import {noter} from '../parcours/journal.js';
 const titres={hoshi:'Lanterne',pixel:'Fresque',book:'Carnet',museum:'Musée privé',toy:'Paper Toy',geo:'Géométrie',tree:'Fractales',maker:'Code & Maker'};
-const retour=EDITION==='eleves'?'eleves.html':'index.html';
+const retour=EDITION==='eleves'?'index.html':'famille.html';
 const base=new URL('../../',import.meta.url);
 const btn=(t,f)=>el('button',{type:'button',onclick:f,style:{minHeight:'44px',padding:'8px 12px',font:'bold 14px system-ui',cursor:'pointer',borderRadius:'16px',background:'#812e44',color:'#fff',border:'none'}},t);
 export async function ouvrir(module='',id=profils.actif(),page=false){

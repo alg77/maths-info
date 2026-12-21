@@ -405,7 +405,7 @@ function renderTools(){const t=document.getElementById('tools');t.replaceChildre
     r('label',{class:'tool',style:'cursor:pointer'},'📂 Importer ma progression',r('input',{type:'file',accept:'.py,.txt',class:'sr',onchange:importAll})),
     r('button',{class:'tool',onclick:()=>zoomBy(-.1),'aria-label':'Réduire le texte'},'A−'),r('button',{class:'tool',onclick:()=>zoomBy(.1),'aria-label':'Agrandir le texte'},'A+'),
     r('button',{class:'tool','aria-pressed':document.body.classList.contains('proj')?'true':'false',onclick:toggleProj,title:'Agrandir le texte, le code et les tableaux'},'📽️ Projection'),r('button',{class:'tool',onclick:fullscreen,title:'Plein écran'},'⛶'));
-  if(PROF&&window.parent===window)t.append(r('a',{class:'tool',href:'index.html',style:'text-decoration:none'},'🏯 Campus'))}
+  if(PROF&&window.parent===window)t.append(r('a',{class:'tool',href:(()=>{const r=new URLSearchParams(location.search).get("retour");if(r)return r==="famille.html"?"famille.html":"index.html";try{if(JSON.parse(sessionStorage.getItem("imc.edition"))==="famille")return "famille.html"}catch{}return "index.html"})(),style:'text-decoration:none'},'🏯 Campus'))}
 function whoPanel(){document.querySelector('.who')?.remove();const inp=r('input',{type:'text',placeholder:'Prénom',value:USER,'aria-label':'Prénom'});
   const p=r('div',{class:'who card fade-in'},r('h3',{style:'margin-top:0'},'👤 Qui travaille sur cet ordinateur ?'),r('p',{class:'small muted'},"Sur un ordinateur partagé, indique ton prénom : ton code et tes exercices réussis sont rangés à part. Rien n'est envoyé sur Internet."),
    r('div',{class:'row'},inp,r('button',{class:'btn',onclick:()=>{USER=inp.value.trim();raw.set('user',USER);load();p.remove();render()}},'Valider')),

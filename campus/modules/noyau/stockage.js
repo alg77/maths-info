@@ -3,9 +3,11 @@
 // Les pages annexes (ateliers, espace, labos) suivent l'édition d'où vient l'élève.
 function trouverEdition() {
   if (typeof location === 'undefined') return 'famille'; const p = location.pathname;
-  if (/eleves/i.test(p) || (typeof document !== 'undefined' && document.body?.classList.contains('eleves'))) return 'eleves';
-  if (!/\/(ateliers\/|atelier\.html|espace\.html|sql\.html|poo\.html)/.test(p)) return 'famille';
-  const r = new URLSearchParams(location.search).get('retour') || ''; if (/eleves\.html/.test(r)) return 'eleves'; if (/index\.html/.test(r)) return 'famille';
+  if (/\/famille\.html$/i.test(p)) return 'famille';
+  if (!/\/(ateliers\/|atelier\.html|espace\.html|sql\.html|poo\.html)/.test(p)) return 'eleves';
+  const r = new URLSearchParams(location.search).get('retour') || '';
+  if (/(?:^|\/)famille\.html$/.test(r)) return 'famille';
+  if (/(?:^|\/)(?:eleves|index)\.html$/.test(r)) return 'eleves';
   try { return JSON.parse(sessionStorage.getItem('imc.edition')) === 'famille' ? 'famille' : 'eleves'; } catch { return 'eleves'; }
 }
 export const EDITION = trouverEdition();
