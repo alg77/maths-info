@@ -1,6 +1,8 @@
+import {promenade} from './allee.js'
 // Ateliers Matsuri dans le campus : une affiche dans le hall et, au jardin, un stand où sont accrochées
 // les créations validées de la classe (lanternes en vrai volume, inclinées comme dans la simulation, et pixel art).
 import { el, dialogue } from '../../noyau/ui.js';
+import {choisir,travaux,classique} from '../../ateliers/porte.js'
 import { onglet } from '../../noyau/stockage.js';
 import * as session from '../../identite/session.js';
 import { fabriqueLanterne } from '../../lieux/lanterne.js';
@@ -85,16 +87,16 @@ export function installer({ monde, edition, eleve }) {
   monde.animer((_, t) => suspendues.forEach((g, i) => { g.rotation.y = Math.sin(t * 0.35 + i * 1.3) * 0.55; })); // le fil se vrille doucement ; l'inclinaison reste celle du calcul
 
   // ---------------------------------------------------------------- choix de l'atelier
+  window.ouvrirFestival=()=>ouvrir(true);promenade({monde,tableau,panneau,image,fabrique,ouvrir})
   function ouvrir(depuisHall) {
     if (document.getElementById('matsuriDlg')) return;
-    const page = edition === 'eleves' ? 'eleves.html' : 'index.html';
-    const lien = (module, titre, detail, fort) => el('a', { class: 'imc-b ' + (fort ? 'fort' : ''), 'data-module': module, href: `ateliers/matsuri/?module=${module}&retour=../../${page}`, onclick: () => onglet.effacer('imc.retour') }, titre, el('small', {}, detail));
-    const d = dialogue({ id: 'matsuriDlg', titre: '🏮 Les ateliers Matsuri', sousTitre: '祭り · Fabriquer, calculer, exposer' },
-      el('div', { class: 'imc-grille' }, lien('hoshi', 'Hoshi Matsuri', 'trouver l’équilibre d’une lanterne', true), lien('pixel', 'Pixel Matsuri', 'agrandir un dessin en fresque', true), lien('book', 'Carnet de motifs', 'douze idées de départ'), lien('museum', 'Exposition', 'les créations validées'),
-      el('a',{class:'imc-b fort',href:'ateliers/create/?module=hoshi'},'Hoshi · Studio',el('small',{},'Six modèles, lest et support')),
-      el('a',{class:'imc-b fort',href:'ateliers/create/?module=pixel'},'Pixel · Studio',el('small',{},'Grilles rectangles, mur et équipes')),
-      el('a',{class:'imc-b',href:'ateliers/create/'},'Imagine Create',el('small',{},'Reprendre ou découvrir les quatre studios en expérimentation'))),
-      el('div', { class: 'imc-rang' }, depuisHall ? el('button', { class: 'imc-b', onclick: () => { d.fermer(); monde.joueur.teleport(X, Z - 6.5, 0); } }, 'Aller au jardin des lanternes') : el('span'), el('button', { class: 'imc-b leger', onclick: () => d.fermer() }, 'Fermer')),
+    const carte=(k,t,desc,action)=>el('button',{class:'imc-b',style:{minHeight:'108px',fontSize:'19px',textAlign:'left'},'data-module':k,onclick:()=>{d.fermer();action()}},t,el('small',{},desc))
+    const texte=(k,msg)=>{const a=travaux(k);return a.length?'Reprendre '+(k==='hoshi'?'ta lanterne':'ton pixel art')+(a.length>1?' · Mes créations':' · étape '+(1+(Number(a[0][2])||0))+' sur 4'):msg}
+    const d=dialogue({id:'matsuriDlg',titre:'🏮 Festival Matsuri',sousTitre:'À toi de créer !',largeur:650},el('div',{class:'imc-grille',style:{gridTemplateColumns:'repeat(2,minmax(0,1fr))'}},
+    carte('hoshi','🏮 Lanterne',texte('hoshi','Trouve où accrocher le fil et décore ta lanterne.'),()=>choisir('hoshi')),
+    carte('pixel','🎨 Pixel art',texte('pixel','Dessine sur une grille et prépare ta fresque.'),()=>choisir('pixel')),
+    carte('book','🌸 Motifs','Invente un motif ou trouve une idée dans le carnet.',()=>classique('book')),
+    carte('museum','✨ Exposition','Parcours l’allée et découvre les créations.',()=>{const v=dialogue({titre:'Exposition'},el('button',{class:'imc-b fort',onclick:()=>{v.fermer();window.alleeHoshi()}},'Aller au jardin des lanternes'),el('button',{class:'imc-b',onclick:()=>{v.fermer();classique('museum')}},'Galerie'))})),
       session.estActif() && edition === 'eleves' && !eleve() ? el('p', { class: 'imc-note' }, 'Sans carte élève, ton travail reste sur cet appareil.') : null);
   }
 }

@@ -64,15 +64,15 @@ function initial(params = {}) {
     n = [8, 12, 16, 24, 32].includes(params.grid) ? params.grid : 16
   return {
     h: {
-      note: '', tries: 0, title: 'Lumière du soir', shape,
-      v: structuredClone(shapes[shape]), pin: shape === 3 ? [92, 82] : mean(shapes[shape]),
-      height: inRange(params.height, 40, 160) ? params.height : 120,
-      card: 250, top: 250, rod: 2, paper: 70, weight: 0, corner: 0, faces: true, calque: false,
-      pieces: [0, 1, 2, 0, 1, 2], dessous: false,
+      uid:uid31(),rev:0,phase:0,started:false,found:false,order:[],lines:[],best:null,attempts:0,prior:null,tiles:[],free:false,archives:[],note: '', tries: 0, title: 'Lumière du soir', shape,
+      v: guideShape(shape), pin: depart(guideShape(shape)),
+      height: inRange(params.height, 40, 160) ? params.height : 50,
+      card: 250, top: 90, rod: 0.1, paper: 70, weight: 0, corner: 0, faces: false, calque: true,
+      pieces: [0, 1, 1, 2, 0, 0], dessous: false,
       done: 0, first: null, assisted: false, help: false, yaw: -43, tint: '#ffdb94', art: bitmap(sprite(1), 16),
     },
     p: {
-      note: '', tries: 0, title: 'Renard du festival', n, cells: sprite(0, n),
+      phase:0,note: '', tries: 0, title: 'Renard du festival', n, cells: sprite(0, n),
       mm: inRange(params.mm, 5, 100) ? params.mm : 30,
       rows: inRange(params.rows, 1, 8) ? params.rows : 2, cols: inRange(params.cols, 1, 8) ? params.cols : 2,
       names: {}, pass: false, errors: [], answers: [],
@@ -93,14 +93,21 @@ function verify(o, h) {
   ok(o && typeof o === 'object')
   if (h && o.top === undefined) o = { ...o, top: o.card }
   for (let k of Object.keys(modele)) d[k] = o[k] === undefined ? modele[k] : structuredClone(o[k]) // rien d'inconnu ne passe
-  ok(texte(d.title) && texte(d.note) && inRange(d.tries, 0, 1e8))
+  ok(inRange(d.phase,0,3));ok(texte(d.title) && texte(d.note) && inRange(d.tries, 0, 1e8))
   if (h) {
     ok(Array.isArray(d.v) && Array.isArray(d.pin) && [...d.v, d.pin].every((p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)) && valid(d.v) && image(d.art) && color(d.tint))
     let signs = d.v.map(([x, y], i) => { let [a, b] = d.v[(i + 1) % 3]; return (a - x) * (d.pin[1] - y) - (b - y) * (d.pin[0] - x) })
     ok(Math.min(...signs) >= -1e-5 || Math.max(...signs) <= 1e-5)
     ok([['height', 40, 160], ['weight', 0, 50], ['card', 1, 600], ['top', 1, 600], ['rod', 0.1, 50], ['paper', 1, 250], ['yaw', -180, 180]].every(([k, a, b]) => nombre(d[k], a, b)))
     ok([['corner', 0, 2], ['done', 0, 7], ['shape', 0, 4]].every(([k, a, b]) => inRange(d[k], a, b)))
-    ok(Array.isArray(d.pieces) && d.pieces.length === 6 && d.pieces.every((k) => inRange(k, 0, 2)))
+    d.found=d.done===7||d.done>=5&&d.found===true;if(o.started===undefined)d.started=true
+    if(!o.order)d.order=ids.slice(0,d.done)
+    if(!o.lines)d.lines=ids.slice(0,Math.max(0,d.done-3))
+    ok([d.lines,d.order].every(a=>Array.isArray(a)&&a.every(i=>ids.includes(i))&&new Set(a).size===a.length))
+    ok(/^[a-z0-9-]{1,60}$/.test(d.uid)&&inRange(d.rev,0,1e8)&&inRange(d.attempts,0,1e8))
+    ok(!d.best||Array.isArray(d.best)&&d.best.length===2&&d.best.every(Number.isFinite))
+    ok(Array.isArray(d.archives)&&Array.isArray(d.tiles)&&d.tiles.length<=24&&d.tiles.every(t=>image(t.art)&&(!t.layers||t.layers.base===t.art&&Array.isArray(t.layers.images)&&t.layers.images.length<=5&&t.layers.images.every(image))&&(!t.palette||Array.isArray(t.palette)&&t.palette.every(color))))
+    ok(Array.isArray(d.pieces) && d.pieces.length === 6 && d.pieces.every((k) => inRange(k, 0, 2+d.tiles.length)))
     for (let k of ['faces', 'calque', 'dessous', 'assisted', 'help']) d[k] = !!d[k]
     d.first = null
   } else {
@@ -115,11 +122,13 @@ function start({ module, niveau, params, hoshi, pixel, liens } = {}) {
   if (liens) liaison = liens
   S = { niveau: String(niveau || liaison.eleve?.niveau || ''), ...initial(params) }
   let souci = false
-  for (let [k, o] of [['h', hoshi], ['p', pixel]]) if (o) try { S[k] = verify(o, k === 'h') } catch { souci = true }
+  for (let [k, o] of [['h', hoshi], ['p', pixel]]) if (o) try { S[k] = verify(o, k === 'h') } catch { souci = true;protege31.add(k==='h'?'hoshi':'pixel') }
   openTab(Object.hasOwn(registry, module) ? module : 'hoshi')
   if (souci) toast('Une ancienne sauvegarde n’a pas pu être relue.')
 }
+const protege31=new Set()
 function save() {
+  if(protege31.has(tab)){toast('Ancien travail illisible, sauvegarde automatique suspendue.');return}
   if (tab === 'hoshi') liaison.sauver('hoshi', S.h)
   else if (tab === 'pixel') liaison.sauver('pixel', S.p)
 }
@@ -225,9 +234,9 @@ function alleger(c, fond) {
   return d.toDataURL('image/jpeg', 0.5)
 }
 function profile() {
-  dialog.innerHTML = `<div class="between"><h2>Mon travail</h2>${btn('Fermer', 'dialog.close()')}</div><p>${liaison.eleve ? 'Ton travail est enregistré dans ton espace, à ton nom.' : 'Ton travail est enregistré sur cet appareil. Avec ta carte élève, tu le retrouveras partout.'}</p>
- <div class="tools">${btn('Exporter un fichier (JSON)', 'exportJSON()')}</div>${fileButton('Reprendre un fichier exporté', 'json')}
- <hr>${btn('Recommencer cet atelier', "if(confirm('Effacer le travail en cours dans cet atelier ?')){let k=tab==='pixel'?'p':'h';S[k]=initial()[k];dialog.close();openTab(k==='p'?'pixel':'hoshi')}")}`
+  dialog.innerHTML = `<div class="between"><h2>Mon travail</h2>${btn('Fermer', 'dialog.close()')}</div><p>${liaison.eleve ? 'Ton travail est enregistré dans ton espace, à ton nom.' : 'Sur un poste partagé, les autres utilisateurs du navigateur peuvent voir les travaux locaux.'}</p>
+ <div class="tools">${window.hoteMatsuri?'':btn('Enregistrer mon projet', 'exportJSON()')}</div>${fileButton('Reprendre un fichier exporté', 'json')}
+ <hr>${archives31()}`
   dialog.showModal()
 }
 const charger = (src) => new Promise((ok, non) => { let i = new Image(); i.onload = () => ok(i); i.onerror = non; i.src = src })
@@ -288,8 +297,7 @@ function applyArt(i, h) {
   if (!confirm('Remplacer le motif actuel de cet atelier ?')) return
   if (h) {
     S.h.art = bitmap(sprite(i, 16, pal), 16)
-    if (S.h.calque) modeleLanterne(false)
-    S.h.faces = true
+    if(S.h.calque){openTab('hoshi',2);return choixZones({art:S.h.art})}
   } else {
     S.p.cells = sprite(i, S.p.n, pal)
     invalidate()
@@ -354,7 +362,7 @@ function museum() {
  ${reelle ? '' : `<div class="note">${!liaison.eleve ? 'Voici des exemples. Entre avec ta carte élève depuis le campus pour voir les créations de ta classe.' : e?.etat || 'Aucune création validée pour l’instant. Voici des exemples en attendant.'}</div>`}
  <div class="tools">${btn(h ? 'Créer ma lanterne' : 'Créer mon pixel art', `openTab('${h ? 'hoshi' : 'pixel'}')`, 'primary')}</div></section></div>`
 }
-function openTab(t, s = 0) {
+function openTab(t, s = t==='hoshi'?S.h.phase:t==='pixel'?S.p.phase:0) {
   tab = t
   tool = 0
   undo = []
@@ -371,6 +379,7 @@ function go(i) {
     i = S.p.cells.some(Boolean) ? 1 : 0
   }
   step = i
+  if(['hoshi','pixel'].includes(tab)) current().phase=i
   render()
   scrollTo(0, 0)
 }
@@ -382,17 +391,18 @@ function render() {
  <nav>${Object.keys(registry)
    .map((k, i) =>
      btn(
-       ['Hoshi Matsuri', 'Pixel Matsuri', 'Carnet', 'Exposition'][i],
+       ['Lanterne', 'Pixel art', 'Motifs', 'Exposition'][i],
        "openTab('" + k + "')",
        tab === k ? 'on' : '',
      ),
    )
    .join(
      '',
-   )}</nav><div class="row"><small id="etat" role="status">${esc(liaison.etat?.() || '')}</small>${btn(liaison.eleve ? liaison.eleve.prenom : 'Mon travail', 'profile()')}${liaison.quitter ? btn('← Campus', 'liaison.quitter()') : ''}</div>`
+   )}</nav><div class="row"><small id="etat" role="status">${esc(liaison.etat?.() || '')}</small>${btn(liaison.eleve ? liaison.eleve.prenom : 'Mes créations', 'profile()')}${liaison.quitter ? btn('← Campus', 'retour31()') : ''}</div>`
   document.querySelector('main').innerHTML =
     `<div class="hero"><svg viewBox="0 0 1220 170" preserveAspectRatio="xMaxYMid slice">${sky('hero')}</svg><span class="tag">${tab === 'museum' ? 'Exposition' : 'Atelier'}${S.niveau ? '　 /　 ' + esc(S.niveau) : ''}</span><h1>${title}</h1><p>${desc}</p></div>
  ${steps ? '<div class="steps">' + steps.map((t, i) => btn(i + 1 + '　' + t, 'go(' + i + ')', step === i ? 'on' : '')).join('') + '</div><div class="split">' + (tab === 'hoshi' ? hoshi() : pixel()) + '</div>' : tab === 'book' ? book() : museum()}`
+  enrich31()
   if ($('board')) bindGeo()
   if ($('draw') || ($('grid') && !step)) bindPaint()
   else if ($('grid')) drawGrid()
@@ -404,10 +414,10 @@ function render() {
   for (let m of document.querySelectorAll('#morceaux [data-m]')) {
     m.setAttribute('tabindex', 0)
     m.setAttribute('role', 'button')
-    m.setAttribute('aria-label', 'Morceau ' + (+m.dataset.m + 1) + ', ' + motifs[S.h.pieces[m.dataset.m]].nom)
+    m.setAttribute('aria-label', 'Morceau ' + (+m.dataset.m + 1) + ', ' + (motifs[S.h.pieces[m.dataset.m]]?.nom||'Mon dessin'))
     m.onclick = () => changerMorceau(+m.dataset.m)
     m.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); changerMorceau(+m.dataset.m) } }
   }
   save()
 }
-window.Matsuri = { start, report, registry, version: '2.0.0' }
+window.Matsuri = { retour:retour31,actualiser:()=>S&&render(),start, report, registry, version: '2.0.0' }

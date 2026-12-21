@@ -72,6 +72,13 @@ export function creerMonde(C, nom) {
     ouvrirCarte() { document.getElementById('bMap')?.click(); },
     obstacles: () => ctx.colliders,
     camera: () => ctx.camera,
+    // Caméra temporaire de l’atelier. L’état du joueur et la caméra de jeu restent inchangés.
+    photoDepuis(position,cible){
+      const cam=ctx.camera.clone()
+      cam.position.set(...position);cam.lookAt(...cible);cam.fov=49;cam.updateProjectionMatrix()
+      try{ctx.renderer.render(ctx.scene,cam);return ctx.renderer.domElement.toDataURL('image/jpeg',.91)}
+      finally{ctx.renderer.render(ctx.scene,ctx.camera)}
+    },
     estTactile: () => !!ctx.isTouch,
     /** Nom de lieu affiché en haut à gauche, pour les lieux que le campus ne connaît pas. */
     nommerLieu(jp, nom, detail) { for (const [id, t] of [['locJp', jp], ['locFr', nom], ['locSub', detail]]) { const e = document.getElementById(id); if (e) e.textContent = t; } },

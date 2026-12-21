@@ -39,13 +39,13 @@ export function verifier(f) {
 }
 if (typeof window !== 'undefined') window.campusPasseport = { exporter, importer, verifier };
 
-const jour = () => new Date().toLocaleDateString('fr-CA'), nomFichier = (n) => `passeport-${n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'campus'}-${jour()}.json`;
+const jour = () => new Date().toLocaleDateString('fr-CA'), nomFichier = () => 'imagine-passeport-'+new Date().toISOString().slice(0,19).replace('T','-').replaceAll(':','')+'.json';
 const bilan = (f) => { const s = Object.keys(f.data?.stamps || {}).length, a = Object.keys(f.modules?.journal || {}).filter((k) => !k.startsWith('festival-')).length; return [`Salles visitées : ${s}`, `Activités commencées : ${a}`, f.photos?.length ? `Photos : ${f.photos.length}` : ''].filter(Boolean).join(' · '); };
 
 /** Fenêtre « Sauvegarder mon passeport ». Le fichier est préparé d'avance : Safari exige un partage immédiat après le toucher. */
-export async function sauvegarder() {
-  const id = profils.actif(), p = profils.liste().find((x) => x.id === id), d = dialogue({ id: 'imcSauver', titre: 'Sauvegarder mon passeport', sousTitre: p?.name || '', largeur: 520 }, el('p', {}, 'Préparation…')); let fichier = null, contenu = null; avecLabos = false;
-  const autres = Object.values(lireLabos(null)).filter((l) => !Object.values(lireLabos(p?.name || '')).some((m) => m.qui === l.qui)), preparer = async () => { contenu = await window.campusSauvegarde.exporter(id); fichier = new File([JSON.stringify(contenu)], nomFichier(p.name), { type: 'application/json' }); };
+export async function sauvegarder(id=profils.actif()) {
+  const p = profils.liste().find((x) => x.id === id), d = dialogue({ id: 'imcSauver', titre: 'Sauvegarder mon passeport', sousTitre: p?.name || '', largeur: 520 }, el('p', {}, 'Préparation…')); let fichier = null, contenu = null; avecLabos = false;
+  const autres = [].filter((l) => !Object.values(lireLabos(p?.name || '')).some((m) => m.qui === l.qui)), preparer = async () => { contenu = await window.campusSauvegarde.exporter(id); fichier = new File([JSON.stringify(contenu)], nomFichier(p.name), { type: 'application/json' }); };
   const note = () => profils.ecrire('sauvegarde', jour()), fini = (t) => { note(); etat.textContent = t; }, etat = el('p', { class: 'imc-note', role: 'status' });
   const telecharger = () => { const u = URL.createObjectURL(fichier), a = el('a', { href: u, download: fichier.name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000); fini(`Fichier créé : ${fichier.name}`); };
   try { await preparer(); } catch (e) { console.warn('[campus] passeport', e); d.corps.replaceChildren(el('p', { class: 'imc-err' }, 'Le passeport n’a pas pu être préparé. Recharge la page et réessaie.')); return; }
@@ -69,3 +69,14 @@ export function reprendre(surReussite) {
 }
 /** Vérifie qu'il reste assez de place avant d'écrire quoi que ce soit. */
 function placer(x) { const n = JSON.stringify([x.profile, x.data, x.modules, x.labos]).length; try { localStorage.setItem('imc.place', 'x'.repeat(n)); } catch { throw new Error('Il n’y a plus assez de place sur cet appareil. Supprime un ancien joueur, puis réessaie.'); } finally { try { localStorage.removeItem('imc.place'); } catch { /* rien */ } } }
+
+export async function telechargerProfil(id){
+ try{
+  const contenu=await window.campusSauvegarde.exporter(id)
+  if(!contenu||contenu.profile?.id!==id)throw Error()
+  const url=URL.createObjectURL(new Blob([JSON.stringify(contenu)],{type:'application/json'}))
+  const a=el('a',{href:url,download:nomFichier()})
+  ;(document.querySelector('dialog[open]')||document.body).append(a)
+  a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),12000)
+ }catch{alert('Passeport indisponible. Garde la page ouverte et réessaie.')}
+}

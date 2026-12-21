@@ -22,37 +22,38 @@ export async function ouvrir(module='',id=profils.actif(),page=false){
   if(page)location.assign(new URL(retour,base));
  }
  function quitter(){if(!pret)return sortir();port.postMessage({type:'flush'});clearTimeout(delai);delai=setTimeout(()=>{sale=true;sortir()},3500)}
- async function exporter(){
-  if(!window.campusSauvegarde){bande.textContent='Ferme puis télécharge ton passeport depuis le campus.';return}
-  try{
-   const pack=await window.campusSauvegarde.exporter(id);
-   if(etat)pack.data.imagineCreate=etat;
-   const url=URL.createObjectURL(new Blob([JSON.stringify(pack)],{type:'application/json'}));
-   const a=el('a',{href:url,download:'passeport-campus.json'});d.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
-  }catch{bande.textContent='Export impossible. Utilise ↓ Ateliers.'}
+ let attente
+ function synchroniser(action){
+   if(attente||!pret)return
+   const token=crypto.getRandomValues(new Uint32Array(2)).join('-')
+   attente={token,action};port.postMessage({type:'sync',token})
+   setTimeout(()=>{if(attente?.token===token){attente=null;bande.textContent='Enregistrement trop long. Réessaie.'}},4000)
  }
+ async function exporter(){(await import('../identite/passeport.js')).telechargerProfil(id)}
  async function fiche(){
   try{
    const {brouillon}=await import('./brouillon.js');
    const obj=brouillon(etat,etat.cursor.tab,'local-'+crypto.getRandomValues(new Uint32Array(2)).join(''));
    const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));
    const a=el('a',{href:url,download:obj.activityId+'-fiche.json'});d.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
-  }catch{bande.textContent='Fiche indisponible. Utilise ↓ Ateliers pour conserver ton projet.'}
+  }catch(e){bande.textContent=e.name==='TypeError'?'Chargement impossible. Réessaie.':'Paramètres incomplets. Vérifie ton projet.'}
  }
- const ficheBtn=btn('↓ Fiche JSON',fiche);ficheBtn.hidden=true;
+ const ficheBtn=btn('Fiche technique JSON',()=>synchroniser(fiche));ficheBtn.hidden=true;
  ficheBtn.title='Paramètres du projet actif uniquement, sans photos. Pour reprendre, utilise le passeport.';
  const barre=el('div',{style:{background:'#fff9ee',color:'#382139',padding:'6px',display:'flex',gap:'6px',alignItems:'center',flexWrap:'wrap'}},btn('← Campus',quitter),bande);
+ barre.append(el('details',{},el('summary',{},'Options'),ficheBtn));
+ const visiter=btn('Allée',()=>synchroniser(async()=>{let h=etat.h;let o=null;if(etat.cursor.tab==='hoshi'&&h.kind>=2&&!h.weight2&&(!h.weight||h.level===50)&&h.faces){const {encoder,decoder}=await import('../../ateliers/matsuri/src/modele.js');const model=encoder({...h,top:h.card,calque:false});if(decoder(model))o={model,png:h.art,studio:true}}if(!o&&etat.cursor.tab==='hoshi'&&!confirm('Ce modèle spécial ne peut pas être accroché ici. Visiter sans le modifier ?'))return;sortir();window.alleeHoshi(o)}));if(!page&&window.alleeHoshi)barre.append(visiter);
  for(const [k,nom] of [['h','hoshi'],['p','pixel']]){
-  const projet=local.lire('imc.atelier.'+nom+'-matsuri.j-'+id)?.donnees;
-  if(projet)barre.append(btn(k==='h'?'Copier le motif classique':'Copier la grille classique',()=>port.postMessage({type:'classic',[k]:k==='h'?{art:projet.art}:Object.fromEntries(['n','mm','cells','title','rows','cols'].map(a=>[a,projet[a]]))})));
+ const projet=local.lire('imc.atelier.'+nom+'-matsuri.j-'+id)?.donnees
+ if(projet)barre.querySelector('details').append(btn(k==='h'?'Copier le motif':'Copier la grille',()=>port.postMessage({type:'classic',[k]:k==='h'?{art:projet.art}:Object.fromEntries(['n','mm','cells','title','rows','cols'].map(a=>[a,projet[a]]))})))
  }
- barre.append(ficheBtn);
- if(!page)barre.append(btn('↓ Passeport',exporter));
+ if(!page)barre.append(btn('Sauvegarder mon passeport',()=>synchroniser(exporter)));
  if(page)barre.append(el('a',{href:'../matsuri/?retour=../../'+retour},'Matsuri classique'));
  const d=el('dialog',{id:'imcCreate',style:{position:'fixed',inset:0,width:'100%',height:'100%',maxWidth:'none',maxHeight:'none',border:0,padding:0,margin:0,display:'flex',flexDirection:'column',background:'#fff9ee'}},barre);
  document.body.append(d);d.showModal();d.oncancel=e=>{e.preventDefault();quitter()};
  let delai;
  port.onmessage=({data:m})=>{
+  if(m?.type==='ack'&&attente&&m.token===attente.token){const a=attente;attente=null;if(!sale&&m.ok)a.action();else bande.textContent='Sauvegarde impossible. Vérifie le stockage et réessaie.';return}
   if(m?.type==='close')return sortir();
   if(m?.type==='export')return exporter();
   if(m?.type==='journal'&&Object.hasOwn(titres,m.id)&&profils.actif()===id){

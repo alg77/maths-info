@@ -2154,8 +2154,8 @@ function ribbon() {
             .join(' · ') || 'au choix')
         : 'Brouillon privé'
   } </div>
- <div class="row">${h ? `<select aria-label="Modèle" onchange="setModel(+this.value)">${options(models, o.kind)}</select><small>${modelTimes[o.kind]}</small>` : ''}
- ${btn('Studio artistique', 'studio()', 'primary')}${btn('Portfolio', 'portfolio()')}</div></div>`
+ <div class="row">${h ? `<select aria-label="Modèle" onchange="setModel(+this.value)">${options(models, o.kind)}</select>` : ''}
+ ${btn('Dessiner', 'studio()', 'primary')}${btn('Mes créations', 'portfolio()')}</div></div>`
 }
 function snapshot(s = S) {
   return ['hoshi', 'pixel'].map((type, i) => {
@@ -2203,7 +2203,7 @@ function portfolio() {
     .map((t) => btn(extraNames[t], "dialog.close();openTab('" + t + "')"))
     .join(
       ' ',
-    )}<hr>${btn('Exporter le dossier JSON', 'exportJSON()', 'primary')} ${btn('Nouvelle version de cet atelier', 'current().revision++;dialog.close();render()')}`
+    )}<hr>${channel?'':btn('Enregistrer mon projet', 'exportJSON()', 'primary')} ${btn('Nouvelle version de cet atelier', 'current().revision++;dialog.close();render()')}`
   dialog.showModal()
 }
 function savePng(i) {
@@ -2422,7 +2422,7 @@ async function studio() {
   }
   if (!restore) a.push(blank())
   if (o !== current()) return
-  dialog.innerHTML = `<div class="between"><h2>Studio artistique · ${h ? 'Papier' : 'Pixels'}</h2><button id="leave">Annuler et fermer</button></div><div class="split"><div><canvas id="studio" width="576" height="576"></canvas><small>${!h && o.lines && o.lines !== o.n ? 'Seule la zone claire en haut à gauche sera conservée. ' : ''}Travaille sur le calque sélectionné. Les zones transparentes laissent voir les calques inférieurs. La translation coupe ce qui sort du cadre.</small></div>
+  dialog.innerHTML = `<div class="between"><h2>Dessiner · ${h ? 'Papier' : 'Pixels'}</h2><button id="leave">Annuler et fermer</button></div><div class="split"><div><canvas id="studio" width="576" height="576"></canvas><small>${!h && o.lines && o.lines !== o.n ? 'Seule la zone claire en haut à gauche sera conservée. ' : ''}Travaille sur le calque sélectionné. Les zones transparentes laissent voir les calques inférieurs. La translation coupe ce qui sort du cadre.</small></div>
  <div><div class="tools"><select id="layer"></select><button id="addLayer">+ Calque</button><button id="empty">Vider</button></div>
  <div class="row"><label>Outil<select id="pen">${options(['Crayon', 'Pinceau', 'Gomme', 'Pot', 'Segment', 'Rectangle', 'Ellipse', 'Motif', 'Pipette'], 0)}</select></label><label>Épaisseur<input id="thick" type="range" min="1" max="${h ? 25 : 5}" value="${h ? 8 : 2}"></label></div>
  <div id="swatches" class="tools"></div><input type="color" value="${pen}" id="paintColor"> <button id="keep">Ajouter à ma palette</button>
@@ -3204,10 +3204,10 @@ function makerUI(o) {
 }
 </script><script>let ecoPrint = false
 const extraNames = {
-  toy: 'Paper Toy Studio',
+  toy: 'Jouets en papier',
   geo: 'Origami & Geometry',
-  tree: 'Fractal Studio',
-  maker: 'Code & Maker',
+  tree: 'Fractales',
+  maker: 'Programmer et fabriquer',
 }
 function extensions(s) {
   let common = () => ({
@@ -3530,7 +3530,7 @@ function extensionRibbon() {
     tree: 'Teste la profondeur 1 avant de faire grandir l’arbre.',
     maker: 'Commence par une boucle fermée, puis teste un tracé ouvert.',
   }
-  return `<div class="between ribbon"><div class="row">${config.params?.locked ? modes[S.course.mode] : '<select onchange="S.course.mode=+this.value;render()">' + options(modes, S.course.mode) + '</select>'}${S.course.mode === 0 ? text[tab] : S.course.mode === 1 ? 'Défi obligatoire avant soumission' : 'Création privée'}</div>${btn('Portfolio', 'portfolio()')}</div>`
+  return `<div class="between ribbon"><div class="row">${config.params?.locked ? modes[S.course.mode] : '<select onchange="S.course.mode=+this.value;render()">' + options(modes, S.course.mode) + '</select>'}${S.course.mode === 0 ? text[tab] : S.course.mode === 1 ? 'Défi obligatoire avant soumission' : 'Création privée'}</div>${btn('Mes créations', 'portfolio()')}</div>`
 }
 </script><script>// Le canal est privé à la fenêtre d'atelier ouverte par le campus.
 let channel, suspended=false, restored, localKey='imagine.create.2.2.recent'
@@ -3585,8 +3585,8 @@ function save(){
 function profile(){
  dialog.innerHTML=`<div class="between"><h2>${channel?'Imagine Create':esc(S.context.eleve)} · Mes ateliers</h2>${btn('Fermer','dialog.close()')}</div>
  <p>Tes brouillons et tes propositions restent sur cet appareil. Sur un poste partagé, les autres utilisateurs du navigateur peuvent les ouvrir.</p>
- ${channel?btn('Exporter mon passeport complet',"channel.postMessage({type:'export'})",'primary'):`<form onsubmit="event.preventDefault();dialog.close();start({...Object.fromEntries(new FormData(this))})"><label>Pseudo<input name="eleve" required maxlength="18" value="${esc(S.context.eleve)}"></label><label>Niveau<input name="niveau" maxlength="16" value="${esc(S.context.niveau)}"></label><button>Ouvrir cet espace local</button></form><p>Le même pseudo et le même niveau rouvrent le même espace. Pour ton avatar et ton passeport complet, passe par le campus.</p>`}
- <hr>${btn('Exporter mes ateliers','exportJSON()')} ${fileButton('Importer mes ateliers','json')}
+ ${channel?'Utilise le bouton du campus pour changer d’ordinateur.':`<form onsubmit="event.preventDefault();dialog.close();start({...Object.fromEntries(new FormData(this))})"><label>Pseudo<input name="eleve" required maxlength="18" value="${esc(S.context.eleve)}"></label><label>Niveau<input name="niveau" maxlength="16" value="${esc(S.context.niveau)}"></label><button>Ouvrir cet espace local</button></form><p>Le même pseudo et le même niveau rouvrent le même espace. Pour ton avatar et ton passeport complet, passe par le campus.</p>`}
+ <hr>${channel?'':btn('Enregistrer mon projet','exportJSON()')} ${fileButton('Importer mes ateliers','json')}
  <p>Le fichier inclut toutes les créations et les images jointes. Pour remettre un travail, utilise le canal prévu par ton enseignant.</p>
  ${btn('Réinitialiser mes ateliers',"if(confirm('Effacer les créations de cet espace local ?')){suspended=false;S=enrich(initial(S.context,config.params),config.params);dialog.close();openTab('hoshi')}")}`
  dialog.showModal()
@@ -3600,6 +3600,7 @@ function bootCreate(){
   restored=e.data.state
   channel.onmessage=({data})=>{
     if(data?.type==='classic')copierClassique(data)
+    if(data?.type==='sync'){save();channel.postMessage({type:'ack',token:data.token,ok:!suspended})}
     if(data?.type==='flush'){save();channel.postMessage({type:'close'})}
   }
   start({eleve:'Visiteur',niveau:e.data.grade,module:e.data.module})
@@ -4055,7 +4056,7 @@ function render() {
    )
    .join(
      '',
-   )}<select aria-label="Studios" onchange="if(this.value)openTab(this.value)"><option value="">Studios +</option>${Object.entries(
+   )}<select aria-label="Autres ateliers" onchange="if(this.value)openTab(this.value)"><option value="">Autres ateliers</option>${Object.entries(
    extraNames,
  )
    .map(
@@ -4064,10 +4065,10 @@ function render() {
    )
    .join(
      '',
-   )}</select></nav><div class="row">${btn(channel?'✿ Mon espace':'✿ ' + S.context.eleve, 'profile()')}${btn('↓ Ateliers', 'exportJSON()')}</div>`
+   )}</select></nav><div class="row">${btn(channel?'✿ Mon espace':'✿ ' + S.context.eleve, 'profile()')}${channel?'':btn('Enregistrer mon projet', 'exportJSON()')}</div>`
   document.querySelector('main').innerHTML =
-    `<div class="hero"><svg viewBox="0 0 1220 170" preserveAspectRatio="xMaxYMid slice">${sky('hero')}</svg><span class="tag">${tab === 'museum' ? 'Imagine Museum' : 'Imagine Create'}　 /　 ${esc(S.context.niveau)}</span><h1>${title}</h1><p>${desc}</p></div>
- ${steps ? ribbon() + '<div class="steps">' + steps.map((t, i) => btn(i + 1 + '　' + t, 'go(' + i + ')', step === i ? 'on' : '')).join('') + '</div><div class="split">' + (tab === 'hoshi' ? hoshi() : pixel()) + '</div>' : tab === 'book' ? book() : tab === 'museum' ? museum() + extraGallery() : extraViews[tab](current())}`
+    `<div class="hero"><svg viewBox="0 0 1220 170" preserveAspectRatio="xMaxYMid slice">${sky('hero')}</svg><span class="tag">${tab === 'museum' ? 'Imagine Museum' : 'Imagine Create'}</span><h1>${title}</h1><p>${desc}</p></div>
+ ${steps ? (tab==='pixel'&&!step?'<p class="note">Ta mission • Colorie la grille, puis calcule les dimensions de ta fresque.</p>':'')+ribbon() + '<div class="steps">' + steps.map((t, i) => btn(i + 1 + '　' + t, 'go(' + i + ')', step === i ? 'on' : '')).join('') + '</div><div class="split">' + (tab === 'hoshi' ? hoshi() : pixel()) + '</div>' : tab === 'book' ? book() : tab === 'museum' ? museum() + extraGallery() : extraViews[tab](current())}`
   if (S.extra[tab])
     document
       .querySelector('.hero')

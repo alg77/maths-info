@@ -457,3 +457,10 @@ td span { margin-right: 6px; }
 .sheet small { font-size: 9.5pt; }
 #morceaux [data-m] { outline: none; }
 progress { accent-color: var(--wine); width: 100%; max-width: 320px; }
+.akari,.entre{background:#ffefd6;color:#633047;padding:14px 18px;border-radius:17px;font-weight:650;margin:10px 0}
+.entre{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:#fff9ed}
+.triptyque{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}.triptyque svg{border-radius:16px;width:100%}
+.schema31{width:min(100%,360px);margin:auto}dialog{max-height:91dvh;width:min(92vw,930px);overflow:auto}
+#studio{width:100%;touch-action:none;background:white;image-rendering:pixelated}
+#geo path[stroke-dasharray]{animation:trait .7s ease-out}@keyframes trait{from{stroke-dashoffset:50;opacity:.1}}
+@media print{.sheet .schema31{width:88mm}.sheet .schema31 svg{width:100%}.sheet p{margin:2mm 0}.sheet{font-size:10pt}.sheet h2{margin:2mm 0}}

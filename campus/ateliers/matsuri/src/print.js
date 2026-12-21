@@ -4,9 +4,9 @@ function fabrication(o) {
   let h = tab === 'hoshi'
   return `<section class="box"><h2>${h ? 'La lanterne à suspendre' : 'La fresque de la classe'}</h2>${h ? `<div class="scene" id="view">${lantern(o, 'live', o.yaw, o.calque)}</div><p>Inclinaison prévue · ${fmt(physics(o).angle)}°</p>` : `<img class="pixelated" style="width:100%" src="${bitmap(o.cells, o.n, '#ffffff')}"><p>Support carré de ${fmt(metrics(o)[1])} cm de côté</p>`}
  <label>Observation après fabrication<input maxlength="140" placeholder="Qu’as-tu constaté ?" value="${esc(o.note)}" onchange="current().note=this.value;save()"></label></section>
- <section class="box"><h2>Fichiers de fabrication</h2><p>${h ? o.calque ? 'Le dessous décoré, le dessus à décalquer, la notice et la fiche de recherche.' : 'Deux bases, trois parois, notice et fiche de recherche.' : 'Modèle, plan général, quantités, découpe et une fiche par zone.'}</p>
- <div class="row"><label>Papier<select onchange="format=this.value"><option>A4</option><option ${format === 'A3' ? 'selected' : ''}>A3</option></select></label><label>Encre<select onchange="eco=!!+this.value">${options(['Couleur', 'Économique'], +eco)}</select></label></div>
- <div class="note">Choisis « Taille réelle » ou 100 %, désactive les en-têtes et mesure le trait de 50 mm avant découpe.</div><div class="tools">${btn('Tout imprimer', 'printSet()', 'primary')}${h ? btn('Patron vierge', 'printSet("blank")') : btn('Plan seul', 'printSet("plan")')}</div>
+ <section class="box"><h2>Fichiers de fabrication</h2><p>${h ? o.calque ? 'Le carton décoré, le calque et la notice. Seul le dessus reçoit le fil.' : 'Deux bases, trois parois et une notice.' : 'Modèle, plan général, quantités, découpe et une fiche par zone.'}</p>
+ <div class="row"><label>Papier<select onchange="format=this.value"><option>A4</option><option ${format === 'A3' ? 'selected' : ''}>A3</option></select></label><label>Encre<select onchange="eco=!!+this.value">${options(['Couleur', 'Contours · économique'], +eco)}</select></label></div>
+ <div class="note">Choisis « Taille réelle » ou 100 %, désactive les en-têtes et mesure le trait de 50 mm avant découpe.</div><div class="tools">${btn('Imprimer à 100 %', 'printSet()', 'primary')}${h ? btn('Patron vierge', 'printSet("blank")') : btn('Plan seul', 'printSet("plan")')}</div>
  ${
    !h
      ? `<select id="zone">${zones(o)
@@ -17,7 +17,7 @@ function fabrication(o) {
      : ''
  }
  <hr><h3>Exposer ma création</h3><label>Titre<input maxlength="45" value="${esc(o.title)}" onchange="current().title=this.value;save()"></label>
- ${liaison.eleve ? `<p>Elle sera visible par la classe quand Mme Le Guern l’aura validée.</p><div class="tools">${btn('Déposer dans mon espace', 'deposer(this)', 'primary')}${fileButton(h ? 'Déposer la photo de la lanterne fabriquée' : 'Déposer la photo de la fresque fabriquée', 'photo')}</div><small>Sur la photo, seulement l’objet : aucune personne.</small>` : `<p>Pour la déposer dans ton espace, entre d’abord avec ta carte élève depuis le campus. Ton travail reste enregistré sur cet appareil.</p>`}
+ ${liaison.eleve ? `<p>Elle sera visible par la classe quand Mme Le Guern l’aura validée.</p><div class="tools">${btn('Déposer dans mon espace', 'deposer(this)', 'primary')}${fileButton(h ? 'Déposer la photo de la lanterne fabriquée' : 'Déposer la photo de la fresque fabriquée', 'photo')}</div><small>Sur la photo, seulement l’objet : aucune personne.</small>` : `<p>Garde ton passeport pour reprendre ton travail. Seule ta création est à rendre.</p>`}
  <div class="tools">${btn('Télécharger l’image', 'telechargerImage()')}</div><p id="depot" role="status"></p></section>`
 }
 function page(title, body) {
@@ -33,22 +33,19 @@ function printCalque(h, blank) {
   const mesures = `<p>AB = ${fmt(lengths[0])} mm　 BC = ${fmt(lengths[1])} mm　 CA = ${fmt(lengths[2])} mm</p>`
   const traits = eco || blank ? geometry(w).mids.map((m, i) => `<path d="M${point(w[i])}L${point(m)}" stroke="#888" stroke-width=".25" fill="none"/>`).join('') : `<g transform="matrix(-1 0 0 1 160 0)">${decorDessous(h, 'pr')}</g>`
   return (
-    page('01  /  Le dessous, vu d’en bas', `<p>${blank ? 'Décore les six morceaux.' : 'À colorier ou à coller sur le carton, décor vers le sol.'} Les sommets sont inversés : c’est normal, on regarde par en dessous.</p>${svg((blank ? '' : traits) + contour(w) + noms(w) + trou(s))}${mesures}`) +
+    page('01  /  Le dessous, vu d’en bas', `<p>${blank ? 'Décore les six morceaux.' : 'À colorier ou à coller sur le carton, décor vers le sol.'} Les sommets sont inversés : c’est normal, on regarde par en dessous.</p>${svg((blank ? '' : traits) + contour(w) + noms(w) )}${mesures}`) +
     page('02  /  Le dessus, à décalquer', `<p>Pose le calque sur cette page. Trace le contour au crayon et les trois médianes en rouge.</p>${svg((blank ? '' : medianes(h.v, 0.5)) + contour(h.v) + noms(h.v) + trou(h.pin))}${mesures}<p>${blank ? 'Construis les milieux I, J et K, puis les trois médianes. Place G.' : 'Vérifie à la règle que les trois médianes se coupent bien en un seul point.'}</p>`) +
-    page('Hoshi Matsuri · Monter et tester', `<h3>Matériel</h3>Carton fin, papier calque, 3 cure-dents coupés à ${fmt(h.height)} mm, colle vinylique, fil, 2 perles, pâte à modeler.
- <h3>1 · Coller</h3>Colle le dessous décoré sur le carton, décor vers l’extérieur, puis découpe. Mets une toute petite goutte de colle à chaque sommet, sur la face non décorée. Dresse les trois cure-dents et cale-les avec la pâte à modeler pendant le séchage.
- <h3>2 · Fermer</h3>Pose le calque sur les cure-dents, sommet sur sommet, avec une goutte de colle à chaque fois. Laisse sécher.
- <h3>3 · Suspendre</h3>Perce en S avec une aiguille, sur une gomme. Passe le fil : un nœud et une perle sous le carton, une perle au-dessus du calque.
- <h3>Fiche de recherche</h3><p>Pourquoi deux médianes suffisent-elles pour construire G ?</p><hr class="ecrire"><hr class="ecrire"><p>Inclinaison prévue ______ °　　 Inclinaison observée ______ °</p><p>Ma lanterne penche un peu. Explique ce qui a pu se passer.</p><hr class="ecrire"><hr class="ecrire">${blank ? '' : `<p>Simulation : masse ${fmt(f.total)} g, inclinaison ${fmt(f.angle)}°.</p>`}`)
+    noticePage(h)
   )
 }
+function noticePage(h){return page('Hoshi Matsuri',materiel31(h,1)+notice31(h))}
 function printH(h, blank) {
   if (h.calque) return printCalque(h, blank)
   let { g, mids, lengths } = geometry(h.v),
     f = physics(h)
   let base = (top) =>
     page(
-      top ? '01  /  Base supérieure' : '02  /  Base inférieure',
+      top ? '02  /  Base supérieure' : '01  /  Base inférieure',
       `<p>Découpe le contour noir. ${top ? 'S indique le point de fixation choisi.' : 'Garde la même orientation que le dessus.'}</p>
  <svg width="174mm" height="154mm" viewBox="-7 -7 174 154"><polygon points="${h.v.map(point).join(' ')}" fill="none" stroke="black" stroke-width=".28"/>${h.v.map(([x, y], i) => `<text x="${x}" y="${y + (y > 75 ? 7 : -3)}" text-anchor="middle" font-size="4">${abc[i]}</text>`).join('')}
  ${top && !blank ? `<circle cx="${h.pin[0]}" cy="${h.pin[1]}" r="1" stroke="black" stroke-width=".25" fill="none"/><text x="${h.pin[0] + 2}" y="${h.pin[1]}" font-size="4">S</text>` : ''}</svg>
@@ -67,19 +64,9 @@ function printH(h, blank) {
   return (
     base(true) +
     base(false) +
-    panels +
-    page(
-      'Hoshi Matsuri · Monter et tester',
-      `
- <svg width="162mm" height="56mm" viewBox="0 0 162 56"><g stroke="#463743" fill="none" stroke-width=".65"><path d="M2 40H45L18 10ZM2 40L31.5 25M45 40L10 25M18 10L23.5 40M60 17H104L78 4ZM60 17v33h44V17M78 4V37L60 50M78 37L104 50M120 18H160L136 7ZM120 18V50H160V18M139 0V14"/></g><text font-size="13" x="132" y="39">✧</text></svg>
- <h3>1 · Préparer</h3>Reporte deux triangles identiques sur du carton de ${h.card} g/m². Marque S sur le dessus. Fixe un fil en S avec un petit morceau de ruban. Utilise uniquement du papier décoratif, sans flamme.
- <h3>2 · Assembler</h3>Relie les sommets correspondants avec trois tiges identiques de ${h.height} mm, ${h.rod} g chacune. Maintiens les bases parallèles. ${h.faces ? 'Ajoute les parois de ' + h.paper + ' g/m².' : ''} ${h.weight ? 'Fixe ' + h.weight + ' g au milieu de la tige ' + abc[h.corner] + '.' : ''}
- <h3>3 · Expérimenter</h3>Suspends par le fil. Compare le bord le plus incliné à l’horizontale puis déplace le fil. Pour mesurer l’angle du plan, observe de profil suivant la plus grande pente.
- <h3>Fiche de recherche</h3><p>Explique pourquoi deux médianes suffisent à construire G.</p><hr><p>Prévision pour S ______ °　 Observation ______ °</p><p>Le fil passe-t-il au-dessus du centre de masse ? Justifie les écarts avec le modèle.</p><hr><hr>${blank ? '' : 'Simulation · ' + fmt(f.total) + ' g, inclinaison ' + fmt(f.angle) + '°.'}`,
-    )
+    panels + noticePage(h)
   )
 }
-/** Regroupe les parois pour ne pas gaspiller de papier : autant que la feuille en contient. */
 function parPages(blocs, hauteur) {
   let n = Math.max(1, Math.floor((format === 'A4' ? 232 : 355) / hauteur)), r = ''
   for (let i = 0; i < blocs.length; i += n) r += page('Parois', '<p>Découpe sur le trait. Assemble au ruban adhésif fin, sans languettes.</p>' + blocs.slice(i, i + n).join(''))
@@ -199,7 +186,7 @@ function printSet(which) {
   style.id = 'paper'
   style.textContent = '@page{size:' + format + ' portrait;margin:12mm}'
   document.querySelector('article').innerHTML =
-    tab === 'hoshi' ? printH(S.h, which) : printP(S.p, which)
+    tab === 'hoshi' ? which==='notice'?noticePage(S.h):printH(S.h, which) : printP(S.p, which)
   if (tab === 'pixel' && S.p.pass) liaison.progres('pixel', { fait: 3, total: 3 })
   setTimeout(() => window.print(), 150)
 }

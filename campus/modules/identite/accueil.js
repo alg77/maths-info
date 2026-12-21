@@ -11,14 +11,7 @@ export function installerReprise() {
   const dessiner = () => {
     const p = session.estActif() && session.eleve() ? null : dernier(); zone.replaceChildren(...(p ? [el('button', { class: 'imc-continuer', type: 'button', onclick: () => continuer(p) }, p.portrait ? el('img', { src: p.portrait, alt: '' }) : el('span', { 'aria-hidden': 'true' }, p.avatar), el('div', {}, el('b', {}, `Continuer avec ${p.name}`), el('small', {}, 'reprendre là où tu t’étais arrêté')))] : []));
     if(p)zone.append(el('button',{class:'btn ghost sm',id:'ouvrirCreate',onclick:()=>import('../ateliers/create.js').then(m=>m.ouvrir('',p.id))},'✿ Mes ateliers'));
-    if(p)zone.append(el('button',{class:'btn ghost sm',id:'exportCreate',onclick:async()=>{
-     try{
-      const data=await window.campusSauvegarde.exporter(p.id);
-      if(!data)throw Error();
-      const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
-      const a=el('a',{href:url,download:'passeport-campus.json'});zone.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
-     }catch{alert('Export impossible. Essaie depuis le journal du campus.')}
-    }},'↓ Mon passeport'));
+    if(p)zone.append(el('button',{class:'btn ghost sm',id:'exportCreate',onclick:()=>import('./passeport.js').then(m=>m.telechargerProfil(p.id))},'Sauvegarder mon passeport'));
     titre.replaceChildren(...(p ? ['Ou choisir un autre personnage'] : texteTitre.map((n) => n.cloneNode(true))));
   };
   titre.before(zone); const b = el('button', { class: 'btn ghost sm', type: 'button', id: 'imcPasseport', onclick: () => reprendre((id) => { onglet.ecrire('imc.direct', id); profils.choisir(id); location.reload(); }) }, '📂 J’ai un passeport'); $('bFamily').before(b);
