@@ -59,12 +59,12 @@ export function installer(campus, { guide } = {}) {
   const fiches = CONCOURS.filter((c) => c.visible);
   if (fiches.length) { O.poser(9.1, 0, 2.2, -Math.PI / 2, monde.forme('Box', [1.3, 1, 0.6], M.bord, [0, 0.5, 0]), monde.forme('Box', [1.4, 0.03, 0.03], lueur, [0, 1.01, 0.3]), monde.forme('Box', [0.3, 0.34, 0.3], monde.matiere('#ffd27a', { lueur: '#f2a33c', force: 0.4 }), [0, 1.2, 0]), O.tableau(enseigne('Concours', '大会'), 1.9, 0.6, [0, 2.1, 0.02])); monde.bloc(8.7, 9.6, 1.5, 2.9); monde.interaction({ id: 'concours', x: 7.8, z: 2.2, rayon: 1.6, texte: 'Borne des concours', icone: '🏆', salle: 'jardin', action: () => ouvrirConcours(fiches) }); }
 
-  // ---- Kori et Nagi
+  // ---- Frissou et Nagi
   const K = creerKori(monde), koriPos = [1.9, -2.6]; K.racine.position.set(koriPos[0], 0, koriPos[1]); K.racine.rotation.y = -0.25; K.racine.scale.setScalar(1.12); O.ajouter(K.racine); monde.mur(...koriPos, 0.42);
   const bulleK = campus.bulle(X + koriPos[0], 1.95, Z + koriPos[1], () => parlerKori()), kori = { dire: (t, s = 8) => { bulleK.dire(t, s); K.saluer(); } };
-  monde.interaction({ id: 'kori', x: koriPos[0], z: koriPos[1] + 0.9, rayon: 1.6, texte: 'Parler à Kori', icone: '🐧', salle: 'jardin', action: () => parlerKori() });
+  monde.interaction({ id: 'kori', x: koriPos[0], z: koriPos[1] + 0.9, rayon: 1.6, texte: 'Parler à Frissou', icone: '🐧', salle: 'jardin', action: () => parlerKori() });
   function parlerKori() {
-    K.saluer(); const d = dialogue({ titre: 'Kori, manchot pygmée', sousTitre: 'Geek officiel du Cyber Lab', largeur: 560, couleur: TURQUOISE }, el('p', { class: 'imc-dit' }, 'Salut ! Moi, je suis petit, bleu, et je parle binaire. Tu veux essayer quoi ?'),
+    K.saluer(); const d = dialogue({ titre: 'Frissou, manchot pygmée', sousTitre: 'Geek officiel du Cyber Lab', largeur: 560, couleur: TURQUOISE }, el('p', { class: 'imc-dit' }, 'Salut ! Moi, je suis petit, bleu, et je parle binaire. Tu veux essayer quoi ?'),
       el('div', { class: 'imc-grille' }, espaces.map((e) => el('button', { class: 'imc-b', type: 'button', onclick: () => { d.fermer(); fenetre.ouvrir(e); } }, `${e.icone} ${e.titre}`, el('small', {}, estReussi(e.id) ? '✓ réussi' : e.agir)))));
   }
   const nagi = creerNagi(campus, { reussi, entrer: () => entrer(), conduire: () => conduire() });

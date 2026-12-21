@@ -21,8 +21,9 @@ export function creerNagi(campus, { reussi, entrer, conduire }) {
     const loin = !labo && Math.hypot(J.pos.x - p.x, J.pos.z - p.z) > 26; ch.root.visible = !loin; if (loin) { b.hidden = true; if (etat === 'course' || etat === 'appel') calmer(); return; }
     if (labo || etat === 'calme') { ch.update?.(dt, 0); }
     else if (etat === 'attente') {
-      ch.update?.(dt, 0); if (campus.estCommence() && !reussi()) debut ||= Date.now();
-      if (debut && Date.now() - debut > 3500 && !campus.estOccupe() && !document.querySelector('.imc-guide') && dHall() < 1) { etat = 'course'; mur.r = 0.01; ch.mode = 'walk'; calcul = 0; crier('Au secours ! Au secours !', 6); campus.son('pop'); }
+      ch.update?.(dt, 0); if (!campus.estCommence() || reussi() || campus.estOccupe() || document.querySelector('.imc-guide')) debut = 0;
+      else debut ||= Date.now();
+      if (debut && Date.now() - debut > 11000 && !campus.estOccupe() && !document.querySelector('.imc-guide') && dHall() < 1) { etat = 'course'; mur.r = 0.01; ch.mode = 'walk'; calcul = 0; crier('Au secours ! Au secours !', 6); campus.son('pop'); }
     } else if (etat === 'course') {
       calcul -= dt; if (calcul <= 0) { calcul = 0.7; mur.x = mur.z = 999; route = chemin(grille(campus.obstacles(), 0.35), p, J.pos)?.slice(1) || []; } // le joueur bouge : on recalcule
       const d = Math.hypot(J.pos.x - p.x, J.pos.z - p.z); let reste = VITESSE * dt;
@@ -35,11 +36,11 @@ export function creerNagi(campus, { reussi, entrer, conduire }) {
       if (cris > 60) calmer(); // une minute suffit : elle retourne à sa place
     }
     poser();
-    if (bulle > 0) bulle -= dt; const cache = !(bulle > 0) || campus.estOccupe(); if (!cache) { v.set(p.x, 1.95 + ch.root.position.y, p.z).project(campus.camera()); const w = innerWidth, h = innerHeight; b.style.left = Math.max(125, Math.min(w - 125, (v.x + 1) / 2 * w)) + 'px'; b.style.top = Math.max(90, (1 - v.y) / 2 * h) + 'px'; } b.hidden = cache || v.z > 1;
+    if (bulle > 0) bulle -= dt; const cache = !(bulle > 0) || campus.estOccupe() || (!labo && document.querySelector('.imc-guide')); if (!cache) { v.set(p.x, 1.95 + ch.root.position.y, p.z).project(campus.camera()); const w = innerWidth, h = innerHeight; b.style.left = Math.max(125, Math.min(w - 125, (v.x + 1) / 2 * w)) + 'px'; b.style.top = Math.max(90, (1 - v.y) / 2 * h) + 'px'; } b.hidden = cache || v.z > 1;
   });
   function alerte() {
     const fait = reussi(); if (etat === 'attente') etat = 'calme';
-    const d = dialogue({ titre: fait ? 'Merci pour ton aide !' : 'Alerte au Campus !', sousTitre: 'Nagi, gardienne du réseau', largeur: 520, couleur: '#25b5a8', surFermeture: () => { if (etat !== 'calme') calmer(); } }, el('p', { class: 'imc-dit' }, fait ? 'Grâce à toi, la bonne annonce est affichée. Kori a d’autres défis pour toi au Cyber Lab !' : 'Le site du campus annonce que la fête est annulée… et personne n’a validé ce message ! Viens m’aider au Cyber Lab, il est entre le labo NSI et le fablab.'),
+    const d = dialogue({ titre: fait ? 'Merci pour ton aide !' : 'Alerte au Campus !', sousTitre: 'Nagi, gardienne du réseau', largeur: 520, couleur: '#25b5a8', surFermeture: () => { if (etat !== 'calme') calmer(); } }, el('p', { class: 'imc-dit' }, fait ? 'Grâce à toi, la bonne annonce est affichée. Frissou a d’autres défis pour toi au Cyber Lab !' : 'Le site du campus annonce que la fête est annulée… et personne n’a validé ce message ! Viens m’aider au Cyber Lab, il est entre le labo NSI et le fablab.'),
       el('div', { class: 'imc-rang' }, el('button', { class: 'imc-b leger', type: 'button', onclick: () => d.fermer() }, 'Plus tard'), el('button', { class: 'imc-b', type: 'button', onclick: () => { d.fermer(); conduire(); } }, 'M’y conduire'), el('button', { class: 'imc-b fort', type: 'button', onclick: () => { d.fermer(); entrer(); } }, 'On y va !')));
     d.corps.querySelector('.fort').focus();
   }

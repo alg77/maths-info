@@ -114,13 +114,14 @@ export function installer({ monde, edition, eleve }) {
     lutin.root.position.y = Math.abs(Math.sin(t * (signe > 0 ? 6 : 2))) * (signe > 0 ? 0.08 : 0.015);
     const bras = lutin.J && (lutin.J.armR || lutin.J.shR || lutin.J.elR);
     if (bras) { if (signe > 0) { signe -= dt; bras.rotation.z = 2.4 + Math.sin(t * 12) * 0.4; } else bras.rotation.z *= 0.9; }
-    if (monde.estCommence() && !salue) { salue = true; monde.minuterie(saluer, 2200); }
+    if (!monde.estCommence() || monde.estOccupe() || d >= 3.2 || document.querySelector('.imc-guide,.imc-bulle:not([hidden]),#pcBubble:not(.hide)')) return;
+    if (!salue) { salue = true; saluer(); }
     if (salue && d < 3.2 && !bulle.visible && Math.random() < dt * 0.15) bulle.dire('Tu viens sauver Noël ? ⭐', 4);
   });
   function saluer() {
     signe = 3; monde.son('chime');
     bulle.dire(profils.lire('noel.mission', null) ? 'Re-bonjour ! On retourne au pôle Nord ? 🛷' : 'Psst ! Hé, toi ! Viens vite, c’est urgent ! 🎄', 9);
-    monde.minuterie(() => { if (!monde.estOccupe()) monde.message('Un portail vers le pôle Nord s’est ouvert dans le hall !', '🌟', 4200); }, 7000);
+
   }
 
   // ---------------------------------------------------------------- dialogue et départ

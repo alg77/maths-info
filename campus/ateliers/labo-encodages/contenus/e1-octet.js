@@ -25,7 +25,7 @@ export default {
       roles: { lampes: 'nomme les lampes allumées', calcul: 'additionne leurs valeurs', decision: 'écrit le résultat' },
       donnees: { octets: ['01001011'], nombre: true, champ: 'Le nombre' }, solution: { texte: '75' }, retours: { juste: '64 + 8 + 2 + 1 = 75.', faux: 'Additionne seulement les lampes allumées.' },
       indices: ['Un 1 est une lampe allumée, un 0 une lampe éteinte.', 'Écris 128, 64, 32, 16, 8, 4, 2, 1 au-dessus des chiffres.', 'Les lampes 64 et 8 sont allumées. Il en reste deux, à droite.', '64 + 8 + 2 + 1 = 75.'],
-      suite: 'Et 75, dans le tableau des lettres, c’est le K… comme Kori !',
+      suite: 'Et 75, dans le tableau des lettres, c’est le K… comme Kawa !',
     },
     {
       id: 'mot', type: 'texte', objectif: 'coder-lettres', fragment: '1', titre: 'Décoder un mot', consigne: 'Quatre octets, quatre lettres. Trouve chaque nombre, puis cherche la lettre dans le tableau.',
@@ -35,7 +35,7 @@ export default {
       suite: 'Ce tableau s’appelle ASCII. Il a été conçu aux États-Unis dans les années 1960, sans lettres accentuées.',
     },
     {
-      id: 'accents', type: 'choisir', objectif: 'comprendre-accents', fragment: '0', titre: 'Le mystère de l’accent', consigne: 'Sur une affiche du campus, le mot « fête » apparaît comme « fÃªte ». Aide Kori à comprendre.',
+      id: 'accents', type: 'choisir', objectif: 'comprendre-accents', fragment: '0', titre: 'Le mystère de l’accent', consigne: 'Sur une affiche du campus, le mot « fête » apparaît comme « fÃªte ». Aide Frissou à comprendre.',
       roles: { lampes: 'relit l’affiche', calcul: 'compte les octets', decision: 'choisit une explication' },
       donnees: { questions: [
         { id: 'cause', texte: 'Que s’est-il passé ?', choix: [['faute', 'Quelqu’un a fait une faute de frappe'], ['tableau', 'Le texte a été lu avec un autre tableau de caractères'], ['virus', 'Un virus a abîmé le fichier'], ['police', 'L’ordinateur n’a pas la bonne police d’écriture']] },

@@ -54,8 +54,10 @@
     function tick() { const n = performance.now(), dt = Math.min(0.1, (n - last) / 1000); last = n; t += dt;
       const dx = P.pos.x - SPOT.x, dz = P.pos.z - SPOT.z, d = Math.hypot(dx, dz);
       if (lamp) { lamp.material.emissiveIntensity = 0.6 + Math.sin(t * 3) * 0.25; lamp.rotation.z = Math.sin(t * 1.5) * 0.08; }
-      if (ctx.isStarted?.() && !greeted) { greeted = true; setTimeout(() => { bubbleUntil = Date.now() + 8000; }, XMAS ? 6000 : 2000); }
-      if (greeted && d < 3 && Date.now() > bubbleUntil && !document.getElementById('pcDlg') && Math.random() < dt * 0.12) { bubble.textContent = 'Le Petit Campus : on joue ? 🏮'; bubbleUntil = Date.now() + 4000; }
+      const libre = ctx.isStarted?.() && d < 3 && !document.querySelector('.imc-guide,.imc-fond,.imc-bulle:not([hidden]),#pcDlg');
+      if (!libre) bubbleUntil = 0;
+      else if (!greeted) { greeted = true; bubbleUntil = Date.now() + 4500; }
+      if (libre && greeted && Date.now() > bubbleUntil && !document.getElementById('pcDlg') && Math.random() < dt * 0.12) { bubble.textContent = 'Le Petit Campus : on joue ? 🏮'; bubbleUntil = Date.now() + 4000; }
       place(); requestAnimationFrame(tick); }
     requestAnimationFrame(tick);
     function openDialog() {

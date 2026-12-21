@@ -24,6 +24,7 @@ export function installerReprise() {
   const normal = () => { clearInterval(minuterie); suite.classList.remove('imc-direct'); panneau.hidden = true; };
   /** Passe l'éditeur de personnage. auto : entre dès que le campus est chargé. */
   function direct(p, auto) {
+    if ($('niveauBox') && !$('niveauBox').querySelector('.on')) { normal(); return; }
     suite.classList.add('imc-direct'); panneau.hidden = false; panneau.replaceChildren(p.portrait ? el('img', { src: p.portrait, alt: '' }) : el('span', { 'aria-hidden': 'true' }, p.avatar), el('h3', {}, `Bon retour, ${p.name} !`), el('button', { class: 'btn ghost sm', type: 'button', onclick: normal }, 'Modifier mon personnage'));
     if (auto) minuterie = setInterval(() => { const e = $('enter'); if (!suite.classList.contains('hidden') && !e.disabled) { clearInterval(minuterie); e.click(); } }, 250);
   }

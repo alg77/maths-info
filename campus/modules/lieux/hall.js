@@ -60,6 +60,11 @@ export async function installerLieux(monde, { evenements }) {
     O.poser(x, 0, z, -Math.PI / 2, k, monde.forme('Box', [1.84, 1.42, 0.06], bois, [0, 1.45, 0]), monde.forme('Cylinder', [0.05, 0.05, 2.1, 10], bois, [-0.8, 1.05, -0.06]), monde.forme('Cylinder', [0.05, 0.05, 2.1, 10], bois, [0.8, 1.05, -0.06])); monde.mur(x, z, 0.6); monde.interaction({ id: 'hiragana', x: x - 0.6, z, rayon: 2, texte: 'Apprendre les hiragana', icone: 'あ', salle: 'cafe', action: () => ouvrirAt('hiragana') }); }
 
   // ---- visite guidée : courte, facultative, rejouable
+  // Laisser les consignes du guide lisibles, y compris si on relance la visite.
+  const calme = document.createElement('style');
+  calme.textContent = 'body:has(.imc-guide) :is(.imc-bulle,#pcBubble){visibility:hidden!important}';
+  document.head.append(calme);
+  monde.quandRanger(() => calme.remove());
   let carte = null, fin = 0; const fermerVisite = (etat) => { carte?.remove(); carte = null; clearInterval(fin); guide.arreter(); if (etat) profils.ecrire('visite', etat); };
   function etape(titre, corps, boutons, attendre) {
     carte?.remove(); clearInterval(fin); carte = el('div', { class: 'imc-guide', role: 'region', 'aria-label': 'Visite guidée', 'aria-live': 'polite' }, el('b', {}, titre), el('div', {}, corps), el('div', { class: 'imc-rang' }, boutons)); document.body.append(carte);
@@ -85,7 +90,7 @@ export async function installerLieux(monde, { evenements }) {
     for (const id of evenements()) if (id !== 'matsuri') dansFestival(id);
     if (prio && activite(prio.activite)) { const a = activite(prio.activite); etape('À faire maintenant', `${a.icone} ${a.titre}${prio.consigne ? ' : ' + prio.consigne : ''}`, [b('Plus tard', () => fermerVisite()), el('a', { class: 'imc-b fort', href: lienActivite(a, prio.detail) }, 'Commencer')]); }
     else if (!profils.lire('visite', null) && Object.keys(profils.lire('stamps', {}) || {}).length < 3) etape('Nouveau ici ?', 'Kawa te fait visiter en deux minutes.', [b('Non merci', () => fermerVisite('passee')), b('Commencer la visite', () => visite(0), true)]);
-    if (!monde.estOccupe()) bulle.dire('Bonjour ! Le tableau est derrière moi.', 8);
+    if (!carte && !monde.estOccupe()) bulle.dire('Bonjour ! Le tableau est derrière moi.', 5);
   })();
   function dansFestival(id) { // une vraie participation : rester deux minutes dans le campus décoré
     let t = 0; monde.animer((dt) => { if (t < 120 && (t += dt) >= 120) journal.noter('festival-' + id, 1); });

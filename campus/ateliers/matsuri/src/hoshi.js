@@ -119,7 +119,8 @@ function hoshi() {
   if(d===5)target=h.found?'G est bien placé. Vérifie-le avec la troisième médiane.':'Tu peux déjà placer G au croisement ou tracer la troisième médiane.';if(d<5)target='Par exemple • '+target+' Tu peux choisir un autre '+(d<3?'côté.':'sommet.')
   const setup = `<label>Triangle<select onchange="changeShape(+this.value)">${options(['Équilatéral', 'Isocèle', 'Rectangle', 'Quelconque', 'Personnel'], h.shape)}</select></label>
  ${h.shape === 4 ? `<p>Coordonnées en mm depuis le coin haut gauche. Le bas correspond aux y croissants.</p>` + h.v.map(([x, y], j) => `<div class="row"><b>${abc[j]}</b>${num('x', x, 5, 155, 'vertex(' + j + ',0,this)')}${num('y', y, 5, 135, 'vertex(' + j + ',1,this)')}</div>`).join('') : ''}`
-  const drawing = `<section class="box"><div class="between"><h2>${step ? 'Plan de construction' : 'Point de suspension'}</h2>${setup}</div><div id="board">${diagram(h, step)}</div><small>1 carreau = 5 mm · ${step ? 'Sélectionne les points sur la figure.' : 'Déplace S dans le triangle. Observe le fil et le bord du carton.'}</small><details><summary>Saisir un point au clavier</summary><form id="coords" class="row"><label>x (mm)<input type="number" step="any" min="0" max="160" required></label><label>y (mm)<input type="number" step="any" min="0" max="140" required></label><button>Placer</button></form><small>${h.v.map((p, i) => abc[i] + ' (' + p.map(fmt).join(' ; ') + ')').join(' · ')}</small></details></section>`
+  const taille = step ? '' : tailleTriangle(h)
+  const drawing = `<section class="box"><div class="between"><h2>${step ? 'Plan de construction' : 'Point de suspension'}</h2>${setup}</div>${taille}<div id="board">${diagram(h, step)}</div><small>1 carreau = 5 mm · ${step ? 'Sélectionne les points sur la figure.' : 'Déplace S dans le triangle. Observe le fil et le bord du carton.'}</small><details><summary>Saisir un point au clavier</summary><form id="coords" class="row"><label>x (mm)<input type="number" step="any" min="0" max="160" required></label><label>y (mm)<input type="number" step="any" min="0" max="140" required></label><button>Placer</button></form><small>${h.v.map((p, i) => abc[i] + ' (' + p.map(fmt).join(' ; ') + ')').join(' · ')}</small></details></section>`
   if (step)
     return (
       drawing +
@@ -176,6 +177,35 @@ function resetGeo() {
     assisted: false,
   })
 }
+// Une homothétie conserve les angles et la position relative du fil.
+function triangleDimension(h, longueur) {
+  const ratio = longueur / Math.max(...geometry(h.v).lengths)
+  const centre = [0,1].map(i => {
+    const valeurs = h.v.map(p => p[i])
+    return (Math.min(...valeurs) + Math.max(...valeurs)) / 2
+  })
+  const image = p => add([80,70], mul(sub(p, centre), ratio))
+  return { v: h.v.map(image), pin: image(h.pin) }
+}
+function tailleTriangle(h) {
+  const actuel = Math.max(...geometry(h.v).lengths)
+  const choix = [90,110,140].filter(n => valid(triangleDimension(h,n).v))
+  if (!choix.length) return ''
+  return `<label>Plus grand côté du triangle<select id="tailleTriangle" onchange="redimensionnerTriangle(+this.value)">
+    <option value="" selected disabled>${fmt(actuel)} mm · taille actuelle</option>
+    ${choix.map(n=>`<option value="${n}">${n} mm · ${n/10} cm</option>`).join('')}</select></label>
+    <small>Choisis la taille avant de tracer. Les motifs sont conservés.</small>`
+}
+function redimensionnerTriangle(n) {
+  const h=S.h, taille=triangleDimension(h,n)
+  if (!valid(taille.v) || Math.abs(Math.max(...geometry(h.v).lengths)-n)<1e-6) return
+  if (h.done && !confirm('Changer la taille efface les tracés de construction. Garder les motifs et continuer ?')) return render()
+  Object.assign(h,taille,{best:null})
+  resetGeo()
+  render()
+  save()
+}
+
 function changeShape(i) {
   let h = S.h
   h.shape = i

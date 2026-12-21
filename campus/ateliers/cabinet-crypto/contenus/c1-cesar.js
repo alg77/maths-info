@@ -11,7 +11,7 @@ export default {
   competences: ['Raisonner avec un décalage qui revient à zéro après 26', 'Comprendre le rôle d’une clé', 'Expliquer pourquoi un chiffre est fragile'],
   modes: ['entrainement', 'mission'], tentatives: { aideApres: 2 }, validation: 'auto',
   recompense: { palier: 2, tampon: { titre: 'Cryptographie', jp: '暗号', icone: '🗝️' } },
-  intro: { dit: 'Salut, moi c’est Kori ! Jules César protégeait ses messages en décalant toutes les lettres. Le nombre de rangs du décalage, c’est la clé. À toi de coder… puis de casser le code !' },
+  intro: { dit: 'Salut, moi c’est Frissou ! Jules César protégeait ses messages en décalant toutes les lettres. Le nombre de rangs du décalage, c’est la clé. À toi de coder… puis de casser le code !' },
   roles: [{ id: 'roue', icone: '⚙️', nom: 'Roue' }, { id: 'lecture', icone: '🔎', nom: 'Lecture du message' }, { id: 'decision', icone: '⚖️', nom: 'Décision et justification' }],
   aide: { type: 'memo', titre: '🗝️ Mémo du chiffreur', lignes: [['Chiffrer', 'On avance dans l’alphabet du nombre de rangs donné par la clé.'], ['Déchiffrer', 'On recule du même nombre de rangs.'], ['Après Z', 'On repart à A. Il y a 26 lettres, donc 25 clés utiles.'], ['Lettres fréquentes en français', 'Le E arrive loin devant, puis A, S, I, N, T.']] },
   etapes: [
@@ -23,7 +23,7 @@ export default {
       suite: 'Avec la même clé, ton équipe peut lire ce message. Sans la clé, on ne voit que des lettres mélangées.',
     },
     {
-      id: 'lire', type: 'cesar', objectif: 'dechiffrer', fragment: '2', titre: 'Lire un message', consigne: 'Kori t’envoie ce message, chiffré avec la clé 5. Que dit-il ?',
+      id: 'lire', type: 'cesar', objectif: 'dechiffrer', fragment: '2', titre: 'Lire un message', consigne: 'Frissou t’envoie ce message, chiffré avec la clé 5. Que dit-il ?',
       roles: { roue: 'règle la clé et montre les lettres', lecture: 'dicte le message secret', decision: 'écrit le message clair' },
       donnees: { sens: 'dechiffrer', message: decaler('VIENS VITE', 5) }, solution: { texte: 'viensvite' }, retours: { juste: 'Le message dit : VIENS VITE.', faux: 'Pour lire, on recule de 5 rangs.' },
       indices: ['Cette fois, on part de la lettre secrète pour retrouver la lettre claire.', 'Règle la roue sur 5. Cherche la lettre secrète à l’intérieur, puis lis à l’extérieur.', 'A recule de cinq rangs : Z, Y, X, W, V. La première lettre est V.', 'ANJSX ANYJ veut dire VIENS VITE.'],
@@ -41,10 +41,10 @@ export default {
       roles: { roue: 'compare la hauteur des barres', lecture: 'lit le texte décodé', decision: 'explique le choix' },
       donnees: { message: decaler(LONG, 7) }, solution: { lettre: 'l' }, retours: { juste: 'Le E est caché par le L : c’est un décalage de 7.', faux: 'Avec cette lettre à la place du E, le texte ne veut rien dire.' },
       indices: ['Une lettre fréquente donne une barre haute.', 'Touche une barre : le texte se décode comme si elle cachait le E.', 'Cherche la barre la plus haute de toutes.', 'C’est le L : il apparaît le plus souvent, donc il remplace le E. De E à L, il y a 7 rangs.'],
-      suite: 'Et voilà la carte d’identité de Kori ! Un savant de Bagdad, Al-Kindi, a décrit cette méthode au IXe siècle. Compter les lettres suffit pour casser César, sans essayer toutes les clés.',
+      suite: 'Et voilà la carte d’identité de Frissou ! Un savant de Bagdad, Al-Kindi, a décrit cette méthode au IXe siècle. Compter les lettres suffit pour casser César, sans essayer toutes les clés.',
     },
   ],
-  poste: { ouvrir: 'Ouvrir le coffre', titre: 'Coffre ouvert', texte: 'Tu sais coder, décoder et casser un message de César. Kori range ta roue dans la vitrine.' },
+  poste: { ouvrir: 'Ouvrir le coffre', titre: 'Coffre ouvert', texte: 'Tu sais coder, décoder et casser un message de César. Frissou range ta roue dans la vitrine.' },
   bilan: {
     sait: ['La clé est le nombre de rangs du décalage.', 'Il n’existe que 25 décalages utiles.', 'La lettre la plus fréquente trahit le E.'],
     ignore: ['Un code qui change de clé à chaque lettre serait-il plus solide ?', 'Comment se transmettre une clé sans se la faire voler ?'],

@@ -4,9 +4,9 @@ function fabrication(o) {
   let h = tab === 'hoshi'
   return `<section class="box"><h2>${h ? 'La lanterne à suspendre' : 'La fresque de la classe'}</h2>${h ? `<div class="scene" id="view">${lantern(o, 'live', o.yaw, o.calque)}</div><p>Inclinaison prévue · ${fmt(physics(o).angle)}°</p>` : `<img class="pixelated" style="width:100%" src="${bitmap(o.cells, o.n, '#ffffff')}"><p>Support carré de ${fmt(metrics(o)[1])} cm de côté</p>`}
  <label>Observation après fabrication<input maxlength="140" placeholder="Qu’as-tu constaté ?" value="${esc(o.note)}" onchange="current().note=this.value;save()"></label></section>
- <section class="box"><h2>Fichiers de fabrication</h2><p>${h ? o.calque ? 'Le carton décoré, le calque et la notice. Seul le dessus reçoit le fil.' : 'Deux bases, trois parois et une notice.' : 'Modèle, plan général, quantités, découpe et une fiche par zone.'}</p>
+ <section class="box"><h2>Fichiers de fabrication</h2><p>${h ? 'Page 1 · les deux gabarits. Page 2 · la notice de ton projet. Pour la classe, imprime uniquement les gabarits.' + (o.calque?' La fiche commune convient à toutes les formes avec calque, tiges de 5 cm et sans perle.':'') : 'Modèle, plan général, quantités, découpe et une fiche par zone.'}</p>
  <div class="row"><label>Papier<select onchange="format=this.value"><option>A4</option><option ${format === 'A3' ? 'selected' : ''}>A3</option></select></label><label>Encre<select onchange="eco=!!+this.value">${options(['Couleur', 'Contours · économique'], +eco)}</select></label></div>
- <div class="note">Choisis « Taille réelle » ou 100 %, désactive les en-têtes et mesure le trait de 50 mm avant découpe.</div><div class="tools">${btn('Imprimer à 100 %', 'printSet()', 'primary')}${h ? btn('Patron vierge', 'printSet("blank")') : btn('Plan seul', 'printSet("plan")')}</div>
+ <div class="note">Choisis « Taille réelle » ou 100 %, désactive les en-têtes et mesure le trait de 50 mm avant découpe.</div><div class="tools">${btn(h?'Gabarits + notice · 2 pages':'Imprimer à 100 %', 'printSet()', 'primary')}${h ? btn('Gabarits seuls · 1 page','printSet("bases")')+btn('Notice seule','printSet("notice")')+(o.calque?btn('Fiche commune · Classroom','printSet("classe")'):'')+btn('Patron vierge', 'printSet("blank")')+(o.faces?btn('Parois séparées','printSet("parois")'):'') : btn('Plan seul', 'printSet("plan")')}</div>
  ${
    !h
      ? `<select id="zone">${zones(o)
@@ -25,47 +25,103 @@ function page(title, body) {
  <svg width="54mm" height="6mm" viewBox="0 0 54 6"><path d="M2 1v4M2 3h50M52 1v4" stroke="black" stroke-width=".25"/><text x="27" y="2.5" text-anchor="middle" font-size="2.6">50 mm</text></svg></section>`
 }
 /** Lanterne « Un jardin suspendu » : carton décoré dessous, calque dessus, trois cure-dents. */
-function printCalque(h, blank) {
-  let { g, lengths } = geometry(h.v), f = physics(h), w = h.v.map(([x, y]) => [160 - x, y]), s = [160 - h.pin[0], h.pin[1]], G = [160 - g[0], g[1]]
-  const noms = (v) => v.map(([x, y], i) => `<text x="${x}" y="${y + (y > 75 ? 7 : -3)}" text-anchor="middle" font-size="4">${abc[i]}</text>`).join('')
-  const trou = (p) => blank ? '' : `<circle cx="${p[0]}" cy="${p[1]}" r="1.1" fill="white" stroke="black" stroke-width=".3"/><text x="${p[0] + 2}" y="${p[1] - 1}" font-size="4">S</text>`
-  const svg = (x) => `<svg width="174mm" height="154mm" viewBox="-7 -7 174 154">${x}</svg>`, contour = (v) => `<polygon points="${v.map(point).join(' ')}" fill="none" stroke="black" stroke-width=".3"/>`
-  const mesures = `<p>AB = ${fmt(lengths[0])} mm　 BC = ${fmt(lengths[1])} mm　 CA = ${fmt(lengths[2])} mm</p>`
-  const traits = eco || blank ? geometry(w).mids.map((m, i) => `<path d="M${point(w[i])}L${point(m)}" stroke="#888" stroke-width=".25" fill="none"/>`).join('') : `<g transform="matrix(-1 0 0 1 160 0)">${decorDessous(h, 'pr')}</g>`
-  return (
-    page('01  /  Le dessous, vu d’en bas', `<p>${blank ? 'Décore les six morceaux.' : 'À colorier ou à coller sur le carton, décor vers le sol.'} Les sommets sont inversés : c’est normal, on regarde par en dessous.</p>${svg((blank ? '' : traits) + contour(w) + noms(w) )}${mesures}`) +
-    page('02  /  Le dessus, à décalquer', `<p>Pose le calque sur cette page. Trace le contour au crayon et les trois médianes en rouge.</p>${svg((blank ? '' : medianes(h.v, 0.5)) + contour(h.v) + noms(h.v) + trou(h.pin))}${mesures}<p>${blank ? 'Construis les milieux I, J et K, puis les trois médianes. Place G.' : 'Vérifie à la règle que les trois médianes se coupent bien en un seul point.'}</p>`) +
-    noticePage(h)
-  )
+// Les unités du viewBox sont des millimètres. Aucun ajustement à la taille du papier.
+function plancheHoshi(h, blank, mobile = false) {
+  const {lengths, mids} = geometry(h.v)
+  const calque = !!h.calque
+  const milieu = [0,1].map(i => {
+    const a=h.v.map(p=>p[i])
+    return (Math.min(...a)+Math.max(...a))/2
+  })
+  const mesures = lengths.map((x,i)=>['AB','BC','CA'][i]+' '+fmt(x)+' mm').join('   ·   ')
+  const titre = esc(String(h.title || 'Hoshi Matsuri').slice(0,22))
+  function piece(top, y) {
+    const miroir = !top && calque ? -1 : 1
+    const centre = 103
+    const xy = ([x,z]) => [centre + miroir*(x-milieu[0]), y+z-milieu[1]]
+    const v=h.v.map(xy)
+    const [sx,sy]=xy(h.pin)
+    const nom=mobile?'Mobile':top?(calque?'Calque':'Carton'):'Carton'
+    const cote=mobile?'Patron':top?'Dessus':'Dessous'
+    const motif = !top && calque && !blank && !eco
+      ? `<g transform="translate(${centre} ${y}) scale(${miroir} 1) translate(${-milieu[0]} ${-milieu[1]})">${decorDessous(h,'fiche')}</g>` : ''
+    const lignes = !blank && calque && !motif ? mids.map((m,i)=>`<path d="M${v[i]}L${xy(m)}" stroke="${eco?'#666':'#ac2840'}" stroke-width=".34" fill="none"/>`).join('') : ''
+    const lettres = v.map(([x,z],i)=>{
+      const sens=x<centre?-1:1
+      return `<text x="${x+3.4*sens}" y="${Math.max(y-63,Math.min(y+65,z+1.35))}" text-anchor="middle" font-weight="bold" stroke="white" stroke-width="1" paint-order="stroke">${abc[i]}${top&&!mobile?'′':''}</text>`
+    }).join('')
+    return `<g transform="translate(6 ${y+53}) rotate(-90)" fill="#513040">
+      <text font-size="4.3" font-weight="bold">${cote} · ${nom}</text>
+      <text y="5.2" font-size="3.1">${top?(mobile?'Report sur le support':blank?'Construire les médianes':'S indique la suspension choisie'):calque?'Décor vers le sol · vue inversée':'Reporter sur le carton'}</text></g>
+      ${motif}${lignes}<polygon points="${v.join(' ')}" fill="none" stroke="#151515" stroke-width=".32"/>
+      ${lettres}
+      ${top&&!blank?`<circle cx="${sx}" cy="${sy}" r="1.15" fill="white" stroke="black" stroke-width=".32"/><text x="${sx+2}" y="${sy>y?sy-2:sy+4}" font-weight="bold" stroke="white" stroke-width=".85" paint-order="stroke">S</text>`:''}`
+  }
+  return `<section class="sheet" style="width:190mm">
+  <svg xmlns="http://www.w3.org/2000/svg" width="190mm" height="278mm" viewBox="0 0 190 278" style="width:190mm;height:278mm;margin:0 auto;max-width:none;display:block" font-family="Arial,sans-serif" font-size="3.8" fill="#222">
+  <text x="1" y="4.6" font-size="4.1" font-weight="bold" fill="#72263d">HOSHI　/　${titre}</text>
+  <text x="1" y="10.6" font-size="3.3">${mesures}</text>
+  <text x="96" y="4.6" font-size="3.1">Pseudo _____________</text>
+  <text x="163" y="4.5" text-anchor="middle" font-size="3.2">100 % · vérifier 50 mm</text>
+  <path d="M138 7v4M138 9h50M188 7v4" stroke="black" stroke-width=".28"/>
+  <path d="M1 13H189${mobile?'':'M1 145H189'}" stroke="#aaa" stroke-width=".18" stroke-dasharray="2 1.5"/>
+  ${mobile?piece(true,126):piece(false,79)+piece(true,211)}
+  </svg></section>`
 }
-function noticePage(h){return page('Hoshi Matsuri',materiel31(h,1)+notice31(h))}
-function printH(h, blank) {
-  if (h.calque) return printCalque(h, blank)
-  let { g, mids, lengths } = geometry(h.v),
-    f = physics(h)
-  let base = (top) =>
-    page(
-      top ? '02  /  Base supérieure' : '01  /  Base inférieure',
-      `<p>Découpe le contour noir. ${top ? 'S indique le point de fixation choisi.' : 'Garde la même orientation que le dessus.'}</p>
- <svg width="174mm" height="154mm" viewBox="-7 -7 174 154"><polygon points="${h.v.map(point).join(' ')}" fill="none" stroke="black" stroke-width=".28"/>${h.v.map(([x, y], i) => `<text x="${x}" y="${y + (y > 75 ? 7 : -3)}" text-anchor="middle" font-size="4">${abc[i]}</text>`).join('')}
- ${top && !blank ? `<circle cx="${h.pin[0]}" cy="${h.pin[1]}" r="1" stroke="black" stroke-width=".25" fill="none"/><text x="${h.pin[0] + 2}" y="${h.pin[1]}" font-size="4">S</text>` : ''}</svg>
- <p>AB = ${fmt(lengths[0])} mm　 BC = ${fmt(lengths[1])} mm　 CA = ${fmt(lengths[2])} mm</p>
- <p>${top ? 'Construis les milieux I, J et K de [BC], [CA] et [AB]. Trace les trois médianes. Où se situe G par rapport à ton point de suspension ?' : 'Repère les trois sommets sur le carton avant de retirer le patron. Prépare trois entretoises de ' + h.height + ' mm.'}</p>`,
-    )
-  let [A, B, C] = h.v,
-    rev = (B[0] - A[0]) * (C[1] - A[1]) > (B[1] - A[1]) * (C[0] - A[0])
-  let panels = h.faces
-    ? parPages(lengths
-        .map((w, i) =>
-            `<h3>Paroi ${abc[(i + Number(rev)) % 3]}${abc[(i + Number(!rev)) % 3]} · vue extérieure</h3><p>${fmt(w)} × ${h.height} mm · Le bord du haut rejoint la base supérieure. De gauche à droite, ${abc[(i + Number(rev)) % 3]} puis ${abc[(i + Number(!rev)) % 3]}.</p>
+
+// Une notice commune ne reprend ni le titre ni les mesures d'un projet individuel.
+function noticePage(h, commune = false) {
+  const {lengths} = geometry(h.v)
+  const mesure = n => fmt(Math.round(n*10)/10)
+  const cote = i => mesure(lengths[i])
+  const hauteur = commune ? 50 : h.height
+  const calque = commune || h.calque
+  const materiau = calque ? 'calque' : 'carton'
+  const schema = schema31({height:hauteur})
+  const suspension = commune
+    ? 'Pour le modèle sans perle ni parois, place le point de suspension S en G.'
+    : `Sur le dessus, vérifie les distances ${h.v.map((p,i)=>'S'+abc[i]+'′ ≈ '+mesure(dist(h.pin,p))+' mm').join(' · ')}. ${physics(h).angle>1?'Ton essai penche. Vérifie S dans le simulateur avant de percer.':'Vérifie S avant de percer.'}${!h.weight&&!h.faces?' Pour une lanterne droite, vise G.':''}`
+  const panneaux = !commune && h.faces
+    ? `Découpe trois parois en papier de ${h.paper} g/m², hautes de ${hauteur} mm et larges de ${lengths.map(mesure).join(', ')} mm, pour AB, BC et CA. Colle-les aux tiges.` : ''
+  const lest = !commune && h.weight ? `Fixe la perle de ${h.weight} g à mi-hauteur de la tige ${abc[h.corner]}.` : ''
+  const dessus = (h.v[1][0]-h.v[0][0])*(h.v[2][1]-h.v[0][1]) < (h.v[1][1]-h.v[0][1])*(h.v[2][0]-h.v[0][0])
+  return `<section class="sheet" style="width:182mm;font:11pt/1.35 Arial;color:#272336">
+    <div style="font-size:9pt;letter-spacing:1.6px;font-weight:bold;color:#6b3b4e">IMAGINE CAMPUS　 /　 HOSHI MATSURI　 /　 ${commune?'FICHE DE CLASSE':'FABRICATION'}</div>
+    <h2 style="font-size:21pt;margin:3mm 0">Assembler ma lanterne</h2>
+    <div style="display:grid;grid-template-columns:1fr 78mm;gap:4mm;align-items:center;padding:3mm 4mm;background:#f7f3ed;border-top:1.5pt solid #87344b">
+      <div><b>Matériel pour une lanterne</b>
+      <p>Un carton de ${commune?250:h.card} g/m², une feuille de ${materiau} de ${commune?90:h.top} g/m², trois tiges en bois sans pointes de ${hauteur} mm, 60 cm de fil et une petite rondelle en carton fin.</p>
+      Règle, crayon, gomme, compas, ciseaux, feutres, colle vinylique et pâte à modeler.</div>
+      <div class="schema31" style="width:78mm">${schema}</div>
+    </div>
+    <p style="margin:3mm 0"><b>Avant de découper</b> · Sur la feuille de gabarits, vérifie que le trait mesure 5 cm. Imprime à 100 % sans ajustement.${commune?' Utilise les longueurs de ta propre feuille.':` AB ≈ ${cote(0)} mm, BC ≈ ${cote(1)} mm, CA ≈ ${cote(2)} mm.`}</p>
+    <h3 style="margin:3mm 0 1mm;color:#762a42">1　Préparer le dessous</h3>
+    <p>${calque?'Le décor est vu depuis le sol. Colorie les six zones si nécessaire. Colle la face non imprimée du gabarit sur le carton.':'Reporte le triangle du dessous sur le carton.'} Note les lettres des sommets au dos, puis découpe uniquement le contour noir. ${calque?'Retourne le carton, décor contre la table.':''}</p>
+    <h3 style="margin:3mm 0 1mm;color:#762a42">2　Construire le dessus et repérer G</h3>
+    <p>Reproduis le second triangle sur le ${materiau}. Marque A′, B′ et C′. Place les milieux des trois côtés. Trace en rouge chaque médiane en reliant un sommet au milieu du côté opposé. Les trois médianes se coupent en G. Découpe le contour et vérifie que A′ se superpose à A, B′ à B et C′ à C.</p>
+    <p><b>Sans gabarit</b> · Trace [AB], A à gauche. Au compas, trace un arc de centre A et de rayon AC, puis un arc de centre B et de rayon BC. Place C à l’intersection ${commune?'qui respecte l’orientation du modèle':dessus?'au-dessus de (AB)':'au-dessous de (AB)'}. Reproduis le même triangle pour le dessus.</p>
+    <h3 style="margin:3mm 0 1mm;color:#762a42">3　Fixer le fil avant de fermer</h3>
+    <p>${suspension} Un adulte colle le renfort sous le dessus et perce les deux épaisseurs en S, loin du bord. Passe le fil par le haut et fais un gros nœud sous le renfort. Tire doucement pour le tester. Le fil ne traverse pas le fond.</p>
+    <h3 style="margin:3mm 0 1mm;color:#762a42">4　Monter et tester</h3>
+    <p>Colle une tige à chaque sommet du fond. Cale les trois tiges à angle droit avec de la pâte. Après prise, colle le dessus en faisant correspondre les lettres. ${panneaux} ${lest} Laisse sécher selon les indications de la colle, puis retire les cales.</p>
+    <p>Soulève la lanterne de quelques centimètres au-dessus de la table. ${commune?'Le dessous est-il horizontal ?':`Compare avec la pente prévue de ${mesure(physics(h).angle)}°.`} Si elle penche, vérifie les tiges, la colle et la position du fil.</p>
+    <div style="border-top:1pt solid #87344b;margin-top:3mm;padding-top:2mm;font-weight:bold">Décoration sans flamme. Seul un adulte accroche les lanternes en hauteur.</div>
+  </section>`
+}
+function printH(h, blank, which) {
+  if(which==='parois' && h.faces) {
+    const {lengths}=geometry(h.v)
+    const [A, B, C] = h.v,
+      rev = (B[0] - A[0]) * (C[1] - A[1]) > (B[1] - A[1]) * (C[0] - A[0])
+    const panels = parPages(lengths
+          .map((w, i) =>
+              `<h3>Paroi ${abc[(i + Number(rev)) % 3]}${abc[(i + Number(!rev)) % 3]} · vue extérieure</h3><p>${fmt(w)} × ${h.height} mm · Le bord du haut rejoint la base supérieure. De gauche à droite, ${abc[(i + Number(rev)) % 3]} puis ${abc[(i + Number(!rev)) % 3]}.</p>
  <svg width="${w + 1}mm" height="${h.height + 1}mm" viewBox="0 0 ${w + 1} ${h.height + 1}"><rect x=".5" y=".5" width="${w}" height="${h.height}" stroke="black" stroke-width=".25" fill="${eco || blank ? 'white' : h.tint}"/>${eco || blank ? '' : `<image href="${h.art}" x="${0.5 + w * 0.12}" y="${0.5 + h.height * 0.12}" width="${w * 0.76}" height="${h.height * 0.76}" preserveAspectRatio="none"/>`}</svg>`,
-        ), h.height + 24)
-    : ''
-  return (
-    base(true) +
-    base(false) +
-    panels + noticePage(h)
-  )
+          ), h.height + 24)
+    return panels
+  }
+  const bases=plancheHoshi(h,blank)
+  return which==='bases'?bases:bases+noticePage(h)
 }
 function parPages(blocs, hauteur) {
   let n = Math.max(1, Math.floor((format === 'A4' ? 232 : 355) / hauteur)), r = ''
@@ -184,9 +240,9 @@ function printSet(which) {
   let style =
     $('paper') || document.head.appendChild(document.createElement('style'))
   style.id = 'paper'
-  style.textContent = '@page{size:' + format + ' portrait;margin:12mm}'
+  style.textContent = '@page{size:' + format + ' portrait;margin:' + (tab==='hoshi'?'8mm':'12mm') + '}'
   document.querySelector('article').innerHTML =
-    tab === 'hoshi' ? which==='notice'?noticePage(S.h):printH(S.h, which) : printP(S.p, which)
+    tab === 'hoshi' ? which==='classe'?noticePage(S.h,true):which==='notice'?noticePage(S.h):printH(S.h, which==='blank', which) : printP(S.p, which)
   if (tab === 'pixel' && S.p.pass) liaison.progres('pixel', { fait: 3, total: 3 })
   setTimeout(() => window.print(), 150)
 }

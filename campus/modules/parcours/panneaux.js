@@ -22,7 +22,12 @@ export async function tableau({ actifs = [], conduire } = {}) {
   let a = null, souci = ''; try { a = await journal.accueil(); } catch (x) { souci = x.message; }
   const j = journalCourant(), ligne = (x, extra, detail, fort) => el('div', { class: 'imc-ligne' }, el('span', { class: 'imc-ico' }, x.icone), el('div', {}, el('b', {}, x.titre), el('small', {}, extra)), j[x.id] ? el('span', { class: 'imc-palier' }, PALIERS[j[x.id].palier]) : null, conduire && x.lieu ? el('button', { class: 'imc-b leger', onclick: () => { d.fermer(); conduire(x.lieu); } }, 'M’y conduire') : null, lancer(x, 'Ouvrir', detail, fort));
   const mission = (m) => { const x = activite(m.activite); if (!x) return null; const det = x.details?.find((y) => y[0] === m.detail)?.[1]; return ligne(x, [det, m.consigne, m.echeance ? `pour le ${fr(m.echeance)}` : '', faite(m, j) ? 'déjà réussie' : ''].filter(Boolean).join(' · ') || x.domaine, m.detail, m.prioritaire); };
-  const miss = a?.missions || [], prio = miss.find((m) => m.prioritaire), de = (t) => miss.filter((m) => m.type === t && m !== prio).map(mission).filter(Boolean), pris = new Set(miss.map((m) => m.activite)), visible = (x) => convient(x, e?.niveau) && (!x.evenement || actifs.includes(x.evenement));
+  // Hors connexion, le personnage connaît le cycle mais pas la classe précise.
+  const collegeLocal = !e && EDITION === 'eleves' && profils.lire('settings', {})?.niveau === 'college';
+  const pourProfil = (x) => collegeLocal && x.niveaux
+    ? x.niveaux.some((n) => ['6e', '5e', '4e', '3e'].includes(n))
+    : convient(x, e?.niveau);
+  const miss = a?.missions || [], prio = miss.find((m) => m.prioritaire), de = (t) => miss.filter((m) => m.type === t && m !== prio).map(mission).filter(Boolean), pris = new Set(miss.map((m) => m.activite)), visible = (x) => pourProfil(x) && (!x.evenement || actifs.includes(x.evenement));
   const bloc = (t, l, vide) => (l.length ? el('section', {}, el('h3', {}, t), l) : vide ? el('section', {}, el('h3', {}, t), el('p', { class: 'imc-note' }, vide)) : null);
   corps.replaceChildren(...[
     prio ? el('section', { class: 'imc-prio' }, el('h3', {}, 'À faire maintenant'), mission(prio)) : null,

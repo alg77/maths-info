@@ -1,4 +1,4 @@
-// Kori, mascotte du Cyber Lab : un manchot pygmée (bleu, comme le vrai), sweat à capuche turquoise et lunettes rondes.
+// Frissou, mascotte du Cyber Lab : un manchot pygmée (bleu, comme le vrai), sweat à capuche turquoise et lunettes rondes.
 // Dessin original, assemblé avec les formes du campus.
 export function creerKori(monde) {
   const { T } = monde, g = new T.Group(), corps = new T.Group(), M = (c, l) => monde.matiere(c, l ? { lueur: l, force: 0.35 } : {}), bleu = M('#5688bf'), blanc = M('#ffffff'), sweat = M('#25b5a8'), sweatF = M('#1a938a'), encre = M('#22304a'), rose = M('#ffb9c6'), bec = M('#f2a33c'), patte = M('#f29a86');
