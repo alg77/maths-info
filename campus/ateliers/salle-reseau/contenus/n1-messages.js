@@ -17,7 +17,7 @@ const MESSAGES = [
 ];
 
 export default {
-  id: 'reseau-n1', version: '1.0.0', statut: 'pret', niveau: 1, titre: 'Les trois messages', sousTitre: 'Découverte',
+  id: 'reseau-n1', version: '1.1.0', statut: 'pret', niveau: 1, titre: 'Les trois messages', sousTitre: 'Découverte',
   niveaux: ['4e', '3e', '2de', '1re', 'Tle'], prerequis: [], duree: [10, 15], difficulte: 1,
   objectifs: [
     { id: 'comparer-messages', libelle: 'Comparer des messages sans se fier à la première impression' },
@@ -26,7 +26,7 @@ export default {
   ],
   competences: ['Évaluer la fiabilité d’un message', 'Protéger ses données et celles des autres', 'Justifier une décision à partir d’indices'],
   modes: ['entrainement', 'mission'], tentatives: { aideApres: 2 }, validation: 'auto',
-  recompense: { palier: 2, tampon: { titre: 'Salle réseau', jp: '通信', icone: '📡' } },
+  recompense: { palier: 2, tampon: { titre: 'Alerte au Campus', jp: '通信', icone: '📡' } },
   intro: {
     annonce: { titre: 'La fête du campus est annulée !', texte: 'Inscriptions fermées. Ne venez pas samedi.', heure: 'publiée à 12 h 42' },
     dit: 'Cette annonce vient d’apparaître sur le site du campus. Personne ne l’a validée ! Avant de chercher d’où elle vient, regardons ce que le club journal a reçu ce midi. Il y a trois messages.',
@@ -37,7 +37,7 @@ export default {
   plan: {
     dedans: ['Boîte mail', 'Site', 'Poste 1'], adresses: ['…@imagine-campus.example', 'imagine-campus.example'],
     regle: 'Dans une adresse, le nom qui compte est à la fin, juste avant « .example ». Dans la vraie vie, c’est juste avant « .fr » ou « .com ».',
-    annuaire: [['Accueil du hall, Kawa', 'poste 10'], ['Salle réseau, Nagi', 'poste 12'], ['Vie du campus, Mme Hoshino', 'poste 14']],
+    annuaire: [['Accueil du hall, Kawa', 'poste 10'], ['Service réseau, Nagi', 'poste 12'], ['Vie du campus, Mme Hoshino', 'poste 14']],
   },
   etapes: [
     {
@@ -100,7 +100,7 @@ export default {
       donnees: {
         questions: [
           { id: 'moyen', texte: 'Que fais-tu d’abord ?', choix: [['repondre', 'Répondre au message pour demander si c’est vrai'], ['ouvrir', 'Ouvrir le lien sans rien taper, juste pour voir'], ['message', 'Appeler le poste 99, écrit dans le message'], ['annuaire', 'Contacter le service avec l’annuaire du campus'], ['diffuser', 'Transférer le message à toute la classe pour prévenir']] },
-          { id: 'contact', texte: 'Qui contactes-tu ?', choix: [['kawa', 'Kawa, accueil du hall, poste 10'], ['nagi', 'Nagi, salle réseau, poste 12'], ['hoshino', 'Mme Hoshino, vie du campus, poste 14']] },
+          { id: 'contact', texte: 'Qui contactes-tu ?', choix: [['kawa', 'Kawa, accueil du hall, poste 10'], ['nagi', 'Nagi, service réseau, poste 12'], ['hoshino', 'Mme Hoshino, vie du campus, poste 14']] },
         ],
       },
       solution: { moyen: 'annuaire', contact: 'nagi' },
@@ -122,12 +122,23 @@ export default {
         'Demande-toi à qui appartient chaque moyen de contact : au campus, ou à l’auteur du message ?',
         'Un moyen de vérification sûr ne vient jamais du message à vérifier.',
         'Ouvre « Plan et annuaire » et cherche le service dont le message porte le nom.',
-        'Il faut passer par l’annuaire du campus et contacter Nagi, à la salle réseau, poste 12.',
+        'Il faut passer par l’annuaire du campus et contacter Nagi, au service réseau, poste 12.',
       ],
       suite: 'Nagi répond : « Nous n’avons rien envoyé. Et nous ne demandons jamais de mot de passe. Merci d’avoir vérifié ! »',
     },
   ],
-  poste: { titre: 'Poste 1 déverrouillé', texte: 'Le premier constat s’affiche : le message « URGENT » se fait passer pour le service réseau. Nagi le met de côté sans l’effacer, car il servira à la suite de l’enquête.' },
+  // Après l'enquête, l'équipe remplace l'annonce du grand écran. Phrases prévues seulement, avec leur traduction.
+  final: {
+    titre: 'Remettre la bonne annonce', dit: 'J’ai appelé Mme Hoshino avec l’annuaire : la fête a bien lieu, samedi à 14 h, au jardin. À toi d’écrire la nouvelle annonce. Une bonne annonce dit quoi, quand, où, et qui a vérifié.',
+    noms: { titre: 'Le titre', detail: 'Les informations', source: 'La vérification', decor: 'La décoration' },
+    blocs: {
+      titre: [{ id: 'maintenue', fr: 'La fête du campus a bien lieu !', en: 'The campus festival is on!' }, { id: 'rectificatif', fr: 'Rectificatif : la fête n’est pas annulée', en: 'Correction: the festival is not cancelled.' }, { id: 'rendezvous', fr: 'Bonne nouvelle, rendez-vous samedi !', en: 'Good news, see you on Saturday!' }],
+      detail: [{ id: 'simple', fr: 'Samedi à 14 h, au jardin japonais.', en: 'Saturday at 2 pm, in the Japanese garden.' }, { id: 'inscription', fr: 'Samedi à 14 h, au jardin. Les inscriptions sont ouvertes.', en: 'Saturday at 2 pm, in the garden. Registration is open.' }, { id: 'lanternes', fr: 'Samedi à 14 h, au jardin. Apporte ta lanterne !', en: 'Saturday at 2 pm, in the garden. Bring your lantern!' }],
+      source: [{ id: 'hoshino', fr: 'vérifié auprès de la vie du campus' }, { id: 'nagi', fr: 'vérifié par le service réseau' }, { id: 'accueil', fr: 'affiché aussi à l’accueil du hall' }],
+      decor: [{ id: 'sakura', fr: '🌸' }, { id: 'fete', fr: '🎉' }, { id: 'lampion', fr: '🏮' }, { id: 'manchot', fr: '🐧' }],
+    },
+  },
+  poste: { ouvrir: 'Ouvrir le poste 1', titre: 'Poste 1 déverrouillé', texte: 'Le premier constat s’affiche : le message « URGENT » se fait passer pour le service réseau. Nagi le met de côté sans l’effacer, car il servira à la suite de l’enquête.' },
   bilan: {
     sait: ['Le service réseau n’a pas envoyé le message « URGENT ».', 'Deux messages viennent d’adresses extérieures au campus.', 'Le changement de salle se contrôle à l’accueil.'],
     ignore: ['Qui a écrit ces messages.', 'S’ils ont un lien avec l’annonce du site.', 'Si quelqu’un a donné un mot de passe.'],

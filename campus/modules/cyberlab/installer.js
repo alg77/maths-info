@@ -1,105 +1,103 @@
-// Cyber Lab dans le campus : portes, salles 3D, Nagi, bouton de la carte et borne des concours.
-// Tout passe par la façade « monde » : ranger() retire l'ensemble. Le moteur du campus n'est pas modifié.
+// Cyber Lab dans le campus : portes, bâtiment 3D, carte et borne des concours. Tout passe par la façade « monde » :
+// ranger() retire l'ensemble. Personnages : nagi.js et mascotte.js · stations : stations.js · fenêtre : fenetre.js
 import { el, dialogue, poserStyle } from '../noyau/ui.js';
-import { local, profils, EDITION } from '../noyau/stockage.js';
-import * as session from '../identite/session.js';
 import { outillage } from '../lieux/formes.js';
-import { sallesOuvertes } from './salles.js';
+import { BATIMENT as B, espacesOuverts } from './salles.js';
+import { STATIONS, NUIT, TURQUOISE } from './stations.js';
+import { creerFenetre, parties, estReussi } from './fenetre.js';
+import { creerKori } from './mascotte.js';
+import { creerNagi } from './nagi.js';
+import { lireAnnonce } from './composants/annonce.js';
 import { CONCOURS } from './concours.js';
 
-const L = 6, P = 4.6, H = 3.2, HALL = { x: -2.5, z: -7.6 }; // demi-largeur, demi-profondeur, hauteur ; place de Nagi dans le hall
-const RETOUR = EDITION === 'eleves' ? 'eleves.html' : 'index.html';
+const L = 11, P = 7.2, H = 4; // demi-largeur, demi-profondeur, hauteur
 
 export function installer(campus, { guide } = {}) {
-  poserStyle(); const lieux = sallesOuvertes().map((s) => batirSalle(campus, s, guide)); if (!lieux.length) return null;
-  surCarte(campus, lieux, guide); campus.quandRanger(() => lieux.forEach((l) => l.fermer()));
-  return { salles: lieux };
-}
+  poserStyle(); const espaces = espacesOuverts(); if (!espaces.length) return null;
+  const { x: X, z: Z } = B.centre, monde = campus.decale(X, Z), { T } = monde, lieu = campus.ajouter(new T.Group()); lieu.position.set(X, 0, Z);
+  const O = outillage(monde, lieu), OC = outillage(campus), lueur = monde.matiere('#8ff5ea', { lueur: TURQUOISE, force: 1 }), M = { nuit: monde.matiere(NUIT), bord: monde.matiere('#2b4a86'), encre: monde.matiere('#0d1630'), lueur, rose: monde.matiere('#f7a9c0', { lueur: '#e2557b', force: 0.45 }) }, bloc = (...a) => { const m = O.ajouter(monde.forme(...a)); return m; }, sansOmbre = (m) => { m.castShadow = false; return m; };
+  const enseigne = (t, jp) => O.enseigne(t, jp, '#101c3d'), foret = campus.clairiere(X - L - 6, X + L + 6, Z - P - 6, Z + P + 12, lieu); let dedans = false, parPorte = null, annonce = null;
+  const enquete = espaces.find((e) => e.id === 'salle-reseau'), reussi = () => !enquete || estReussi(enquete.id);
 
-function batirSalle(campus, salle, guide) {
-  const { x: X, z: Z } = salle.centre, monde = campus.decale(X, Z), { T } = monde, lieu = campus.ajouter(new T.Group()); lieu.position.set(X, 0, Z);
-  const O = outillage(monde, lieu), OC = outillage(campus), bois = monde.matiere('#8a5a3c'), creme = monde.matiere('#fbf6ec'), sauge = monde.matiere('#466955'), clair = monde.matiere('#dfe8d9'), encre = monde.matiere('#3d3934'), bloc = (...a) => O.ajouter(monde.forme(...a));
-  const foret = campus.clairiere(X - L - 6, X + L + 6, Z - P - 6, Z + P + 12, lieu); let dedans = false, fenetre = null;
+  // ---- portes, dans le mur entre le labo NSI et le fablab
+  const cadreBois = campus.matiere('#24407a'), vitre = campus.matiere('#1b2f63'), trait = campus.matiere('#8ff5ea', { lueur: TURQUOISE, force: 0.9 });
+  for (const p of B.portes) {
+    OC.poser(p.x, 0, p.z, p.angle, ...[-0.95, 0.95].map((x) => campus.forme('Box', [0.16, 2.5, 0.2], cadreBois, [x, 1.25, 0])), campus.forme('Box', [2.3, 0.18, 0.26], cadreBois, [0, 2.55, 0]), campus.forme('Box', [1.76, 2.36, 0.06], vitre, [0, 1.2, 0]), ...[-0.03, 0.03, -0.84, 0.84].map((x) => campus.forme('Box', [0.025, 2.3, 0.08], trait, [x, 1.2, 0.01])), campus.forme('Box', [1.7, 0.03, 0.08], trait, [0, 1.5, 0.01]), OC.tableau(OC.enseigne(B.titre, 'サイバー', '#101c3d'), 2.1, 0.66, [0, 3, 0.08]));
+    campus.interaction({ id: 'porte-' + p.id, x: p.x + p.devant, z: p.z, rayon: 1.6, texte: 'Entrer au Cyber Lab', icone: B.icone, salle: p.salle, action: () => entrer(p) });
+  }
 
-  // ---- porte dans le campus
-  const p = salle.porte; OC.poser(p.x, 0, p.z, p.angle, campus.forme('Box', [0.16, 2.5, 0.3], bois, [-0.95, 1.25, 0]), campus.forme('Box', [0.16, 2.5, 0.3], bois, [0.95, 1.25, 0]), campus.forme('Box', [2.3, 0.18, 0.4], bois, [0, 2.55, 0]), ...[-0.44, 0.44].flatMap((x) => [campus.forme('Box', [0.86, 2.3, 0.06], clair, [x, 1.2, 0]), ...[0.6, 1.2, 1.8].map((y) => campus.forme('Box', [0.86, 0.04, 0.08], sauge, [x, y, 0.01]))]), OC.tableau(OC.enseigne(salle.titre, salle.jp, '#466955'), 2, 0.62, [0, 2.98, 0.1]));
-  campus.interaction({ id: 'porte-' + salle.id, x: p.x, z: p.z - 1.1, rayon: 1.6, texte: salle.titre, icone: salle.icone, salle: 'fablab', action: () => entrer() });
+  // ---- pièce : bleu nuit, traits turquoise, façade basse
+  const murs = monde.matiere(NUIT), sol = O.toile(704, 460, (x) => { x.fillStyle = '#1c2d5c'; x.fillRect(0, 0, 704, 460); x.strokeStyle = 'rgba(53,208,195,.28)'; x.lineWidth = 2; for (let i = 0; i <= 704; i += 64) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 460); x.stroke(); } for (let i = 0; i <= 460; i += 64) { x.beginPath(); x.moveTo(0, i); x.lineTo(704, i); x.stroke(); } x.fillStyle = 'rgba(247,169,192,.9)'; for (let k = 0; k < 5; k++) { x.save(); x.translate(352, 250); x.rotate(k * 2 * Math.PI / 5); x.beginPath(); x.ellipse(0, -34, 17, 32, 0, 0, 7); x.fill(); x.restore(); } });
+  const tapis = O.tableau(sol, 2 * L, 2 * P, [0, 0.055, 0]); tapis.rotation.x = -Math.PI / 2; O.sol(-L, L, -P, P, murs, 0.02); O.ajouter(tapis);
+  O.mur(-L - 0.2, L + 0.2, -P - 0.2, -P, 0, H, murs); O.mur(-L - 0.2, -L, -P, P, 0, H, murs); O.mur(L, L + 0.2, -P, P, 0, H, murs); O.mur(-L - 0.2, -0.9, P, P + 0.2, 0, 0.7, murs); O.mur(0.9, L + 0.2, P, P + 0.2, 0, 0.7, murs);
+  O.sol(-L - 3, L + 3, P + 0.2, P + 9, monde.matiere('#dfe6f2'), 0.015); monde.bloc(-0.9, 0.9, P + 0.3, P + 0.5); bloc('Box', [1.8, 0.06, 0.5], M.bord, [0, 0.07, P + 0.1]);
+  for (const y of [0.32, H - 0.25]) { sansOmbre(bloc('Box', [2 * L, 0.05, 0.05], lueur, [0, y, -P + 0.03])); for (const s of [-1, 1]) sansOmbre(bloc('Box', [0.05, 0.05, 2 * P], lueur, [s * (L - 0.03), y, 0])); }
+  // câbles colorés au sol, des stations vers l'armoire centrale
+  for (const [i, e] of espaces.entries()) { const [x, z] = e.place, m = monde.matiere(['#f7a9c0', '#ffd27a', '#8fd6ff'][i % 3], { lueur: ['#e2557b', '#f2a33c', '#4aa8e8'][i % 3], force: 0.6 }), zc = -P + 0.55 + i * 0.12; sansOmbre(bloc('Box', [0.07, 0.05, Math.abs(z - zc)], m, [x + 1, 0.09, (z + zc) / 2])); sansOmbre(bloc('Box', [Math.abs(x + 1), 0.05, 0.07], m, [(x + 1) / 2, 0.09, zc])); }
+  // serveurs lumineux : une seule image par armoire, qui clignote doucement
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, serveurs = [-10, -3.4, 3.4, 10].map((x, k) => { const c = O.toile(128, 256, (t) => { t.fillStyle = '#0d1630'; t.fillRect(0, 0, 128, 256); for (let j = 0; j < 9; j++) { t.fillStyle = '#22356b'; t.fillRect(10, 12 + j * 27, 108, 19); for (let i = 0; i < 6; i++) { t.fillStyle = ['#35d0c3', '#8ff5ea', '#f7a9c0', '#ffd27a'][(i * 3 + j * 5 + k) % 4]; t.fillRect(18 + i * 13, 18 + j * 27, 7, 7); } } }); bloc('Box', [1.1, 2.4, 0.7], M.encre, [x, 1.2, -P + 0.45]); const f = O.ajouter(O.tableau(c, 1, 2.2, [x, 1.2, -P + 0.81])); monde.bloc(x - 0.55, x + 0.55, -P, -P + 0.85); return f; });
 
-  // ---- pièce : façade basse, comme « Mon atelier »
-  const murs = monde.matiere('#e9efe3'); O.sol(-L, L, -P, P, monde.matiere('#d9c29a'), 0.02); O.mur(-L - 0.2, L + 0.2, -P - 0.2, -P, 0, H, murs); O.mur(-L - 0.2, -L, -P, P, 0, H, murs); O.mur(L, L + 0.2, -P, P, 0, H, murs); O.mur(-L - 0.2, -0.9, P, P + 0.2, 0, 0.7, murs); O.mur(0.9, L + 0.2, P, P + 0.2, 0, 0.7, murs);
-  O.sol(-L - 3, L + 3, P + 0.2, P + 9, monde.matiere('#e8dcc2'), 0.015); monde.bloc(-0.9, 0.9, P + 0.3, P + 0.5); bloc('Box', [1.8, 0.06, 0.5], bois, [0, 0.06, P + 0.1]);
-  for (const x of [-L + 0.09, -2, 2, L - 0.09]) bloc('Box', [0.16, H, 0.12], bois, [x, H / 2, -P + 0.05]); bloc('Box', [2 * L, 0.14, 0.16], bois, [0, H - 0.05, -P + 0.06]);
+  // ---- grand écran : l'annonce, puis celle que l'élève publie
+  const ecran = O.toile(840, 460, () => {}), T1 = O.tableau(ecran, 4.6, 2.52, [0, 2.45, -P + 0.2]); bloc('Box', [4.8, 2.72, 0.1], M.encre, [0, 2.45, -P + 0.12]); O.ajouter(T1); sansOmbre(bloc('Box', [4.8, 0.04, 0.05], lueur, [0, 1.07, -P + 0.2]));
+  async function peindreAnnonce() {
+    const partie = enquete && parties(enquete.id)['reseau-n1']; annonce = null;
+    if (partie?.reussites > 0 && partie.annonce) { try { const m = (await import('../../ateliers/salle-reseau/contenus/n1-messages.js')).default; annonce = lireAnnonce(m.final, partie.annonce); } catch { /* l'annonce d'origine reste */ } }
+    const x = ecran.getContext('2d'), ok = !!annonce, fort = ok ? '#0b6b6b' : '#a51f42'; x.fillStyle = '#ffffff'; x.fillRect(0, 0, 840, 460); x.fillStyle = '#101c3d'; x.fillRect(0, 0, 840, 60); O.ecrire(x, 'imagine-campus.example', 420, 41, 27, 760, '#8ff5ea', "'JetBrains Mono'"); x.fillStyle = fort; x.fillRect(36, 96, 14, 262);
+    O.ecrire(x, ok ? `${annonce.decor} ${annonce.titre}` : 'La fête du campus est annulée !', 440, 158, 50, 740, fort); O.ecrire(x, ok ? annonce.texte : 'Inscriptions fermées. Ne venez pas samedi.', 440, 216, 34, 740); O.ecrire(x, ok ? annonce.titreEn : 'The campus festival is cancelled!', 440, 288, 32, 740, '#4a5a75', 'Nunito'); O.ecrire(x, ok ? annonce.texteEn : 'Registration closed. Do not come on Saturday.', 440, 332, 27, 740, '#4a5a75', 'Nunito');
+    x.fillStyle = ok ? '#d5f1ee' : '#ffe3ea'; x.fillRect(36, 384, 768, 56); O.ecrire(x, ok ? `✓ ${annonce.heure}` : 'Publiée à 12 h 42 · relecture : aucune', 420, 422, 31, 740, fort); T1.material.map.needsUpdate = true;
+  }
 
-  // grand écran : le site fictif et son annonce
-  const peindreSite = (x) => { x.fillStyle = '#fffdf8'; x.fillRect(0, 0, 720, 420); x.fillStyle = '#f0e2c8'; x.fillRect(0, 0, 720, 58); O.ecrire(x, 'imagine-campus.example', 360, 40, 26, 660, '#5f4526', "'JetBrains Mono'"); x.fillStyle = '#7e2f3c'; x.fillRect(40, 100, 14, 190); O.ecrire(x, 'La fête du campus', 370, 168, 54, 560, '#7e2f3c'); O.ecrire(x, 'est annulée !', 370, 232, 54, 560, '#7e2f3c'); O.ecrire(x, 'publiée à 12 h 42', 370, 280, 28, 560); x.fillStyle = '#f7e1df'; x.fillRect(40, 322, 640, 66); O.ecrire(x, 'Relecture : aucune', 360, 366, 34, 600, '#7e2f3c'); };
-  bloc('Box', [3.5, 2.12, 0.08], encre, [0, 2.02, -P + 0.16]); O.ajouter(O.tableau(O.toile(720, 420, peindreSite), 3.36, 1.96, [0, 2.02, -P + 0.22]));
+  // ---- stations
+  const stations = espaces.map((e) => {
+    const [x, z, a] = e.place, S = STATIONS[e.station]({ monde, O, M }), holo = O.tableau(enseigne(e.titre, e.jp), 2.6, 0.81, [0, 3.45, 0]); O.poser(x, 0, z, a, ...S.formes, holo); const fx = Math.sin(a), fz = Math.cos(a), dx = Math.abs(fz) * 1.3 + Math.abs(fx) * 0.55, dz = Math.abs(fz) * 0.55 + Math.abs(fx) * 1.3;
+    monde.bloc(x - dx, x + dx, z - dz, z + dz); monde.interaction({ id: e.id, x: x + fx * 1.25, z: z + fz * 1.25, rayon: 1.7, texte: e.agir, icone: e.icone, salle: 'jardin', action: () => fenetre.ouvrir(e) }); return { e, S };
+  });
+  const maj = () => { stations.forEach(({ e, S }) => S.maj(estReussi(e.id))); peindreAnnonce(); };
+  const fenetre = creerFenetre({ changement: maj, fermeture: (e) => { if (dedans) kori.dire(estReussi(e.id) ? (e === enquete ? 'Regarde le grand écran, c’est ton annonce !' : 'Trop fort ! Un badge de plus dans ton passeport.') : 'Tes réponses sont gardées. Reviens quand tu veux.'); } });
 
-  // poste 1 : son écran change quand l'enquête est réussie
-  const etatPoste = O.toile(320, 200, () => {}), ecranPoste = O.tableau(etatPoste, 1.15, 0.72, [0, 1.42, -1.99]);
-  function reussi() { const s = local.lire(`imc.atelier.${salle.id}.${session.eleve()?.id || profils.joueur()}`)?.donnees?.missions; return Object.values(s || {}).some((m) => m?.reussites > 0); }
-  function peindrePoste() { const ok = reussi(), x = etatPoste.getContext('2d'); x.fillStyle = ok ? '#466955' : '#3d3934'; x.fillRect(0, 0, 320, 200); O.ecrire(x, 'Poste 1', 160, 84, 48, 290, '#fff8ea'); O.ecrire(x, ok ? 'déverrouillé' : '3 messages', 160, 138, 34, 290, ok ? '#dfe8d9' : '#ffda9b'); ecranPoste.material.map.needsUpdate = true; }
-  bloc('Box', [2.6, 0.09, 1], bois, [0, 0.8, -2]); for (const x of [-1.15, 1.15]) bloc('Box', [0.1, 0.78, 0.85], bois, [x, 0.39, -2]); bloc('Box', [1.25, 0.82, 0.07], encre, [0, 1.42, -2.04]); bloc('Box', [0.12, 0.3, 0.1], encre, [0, 0.95, -2.08]); bloc('Box', [0.8, 0.03, 0.26], clair, [0, 0.86, -1.68]); O.ajouter(ecranPoste); monde.bloc(-1.35, 1.35, -2.55, -1.45);
-  bloc('Cylinder', [0.3, 0.3, 0.09, 20], sauge, [0, 0.5, -0.85]); bloc('Cylinder', [0.05, 0.05, 0.48, 10], bois, [0, 0.24, -0.85]);
-  // armoire réseau : décor, lumières douces
-  const voyants = []; bloc('Box', [1.3, 2.2, 0.7], encre, [-4.4, 1.1, -P + 0.5]); for (let k = 0; k < 6; k++) { bloc('Box', [1.1, 0.2, 0.04], monde.matiere('#5c5650'), [-4.4, 0.4 + k * 0.32, -P + 0.87]); for (let i = 0; i < 4; i++) { const m = monde.matiere('#9ccf9f', { lueur: '#7fc48a', force: 0.8 }), v = monde.forme('Box', [0.06, 0.06, 0.02], m, [-4.8 + i * 0.16, 0.4 + k * 0.32, -P + 0.9]); v.castShadow = false; O.ajouter(v); voyants.push(m); } } monde.bloc(-5.1, -3.7, -P, -P + 0.95);
-  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches; monde.animer((dt, t) => { if (dedans && !calme) voyants.forEach((m, i) => { m.emissiveIntensity = 0.55 + 0.35 * Math.sin(t * 0.9 + i * 1.7); }); });
-  for (const [x, z] of [[-5.2, 3.4], [5.2, 3.4]]) { bloc('Cylinder', [0.3, 0.22, 0.5, 14], monde.matiere('#7e2f3c'), [x, 0.27, z]); bloc('Sphere', [0.44, 12, 10], monde.matiere('#7f9d78'), [x, 0.88, z]); monde.mur(x, z, 0.4); }
-
-  // ---- borne des concours, à l'écart de l'enquête
+  // ---- borne des concours, à l'écart des missions
   const fiches = CONCOURS.filter((c) => c.visible);
-  if (fiches.length) {
-    O.poser(4.5, 0, 0.4, -Math.PI / 2, monde.forme('Box', [1.2, 1, 0.5], bois, [0, 0.5, 0]), monde.forme('Box', [1.5, 1.05, 0.08], bois, [0, 1.62, 0]), O.tableau(O.enseigne('Concours', '大会', '#80603a'), 1.36, 0.43, [0, 1.62, 0.06])); monde.bloc(4.15, 4.9, -0.4, 1.2);
-    monde.interaction({ id: 'concours', x: 3.4, z: 0.4, rayon: 1.5, texte: 'Borne des concours', icone: '🏆', salle: 'jardin', action: () => ouvrirConcours(fiches) });
-  }
+  if (fiches.length) { O.poser(9.1, 0, 2.2, -Math.PI / 2, monde.forme('Box', [1.3, 1, 0.6], M.bord, [0, 0.5, 0]), monde.forme('Box', [1.4, 0.03, 0.03], lueur, [0, 1.01, 0.3]), monde.forme('Box', [0.3, 0.34, 0.3], monde.matiere('#ffd27a', { lueur: '#f2a33c', force: 0.4 }), [0, 1.2, 0]), O.tableau(enseigne('Concours', '大会'), 1.9, 0.6, [0, 2.1, 0.02])); monde.bloc(8.7, 9.6, 1.5, 2.9); monde.interaction({ id: 'concours', x: 7.8, z: 2.2, rayon: 1.6, texte: 'Borne des concours', icone: '🏆', salle: 'jardin', action: () => ouvrirConcours(fiches) }); }
 
-  // ---- Nagi : elle appelle dans le hall, puis accueille dans la salle
-  const nagi = campus.personnage({ kind: 'animal', species: 'chat', fur: 0, markings: 'aucune', eyes: 1, expr: 'joyeux', outfit: 'happi', outfitColor: '#466955', hat: 'aucun', extra: 'aucun', tails: 1 });
-  const placer = () => { if (nagi) { nagi.root.position.set(...(dedans ? [X + 2.3, 0, Z - 1.4] : [HALL.x, 0, HALL.z])); nagi.root.rotation.y = dedans ? -0.35 : 0.2; } }; placer(); if (nagi) campus.animer((dt) => { nagi.root.visible = dedans || campus.distance(HALL.x, HALL.z) < 24; if (nagi.root.visible) nagi.update?.(dt); }); // cachée au loin : rien à dessiner campus.mur(HALL.x, HALL.z, 0.32); monde.mur(2.3, -1.4, 0.32);
-  const bulleHall = campus.bulle(HALL.x, 2.1, HALL.z, () => alerte()), bulleSalle = campus.bulle(X + 2.3, 2.1, Z - 1.4, () => ouvrir());
-  campus.interaction({ id: 'nagi', x: HALL.x, z: HALL.z + 1, rayon: 1.5, texte: 'Écouter l’alerte de Nagi', icone: '📣', action: () => alerte() });
-  monde.interaction({ id: 'nagi-salle', x: 2.6, z: -0.5, rayon: 1.2, texte: 'Parler à Nagi', icone: '💬', salle: 'jardin', action: () => (reussi() ? bulleSalle.dire('Beau travail ! Je garde les messages pour la suite.', 7) : bulleSalle.dire('Installe-toi au poste 1. Trois messages t’attendent.', 7)) });
-  function alerte() {
-    const fait = reussi(), d = dialogue({ titre: fait ? 'Merci pour ton aide !' : 'Alerte au Campus', sousTitre: 'Nagi, gardienne du réseau', largeur: 520, couleur: '#466955' }, el('p', { class: 'imc-dit' }, fait ? 'Le poste 1 est ouvert. Tu peux revenir voir le bilan, ou refaire l’enquête avec une autre équipe.' : 'Le site du campus annonce que la fête est annulée, et personne n’a validé cette annonce ! Tu peux venir m’aider à la salle réseau ?'),
-      el('div', { class: 'imc-rang' }, el('button', { class: 'imc-b leger', type: 'button', onclick: () => d.fermer() }, 'Plus tard'), guide ? el('button', { class: 'imc-b', type: 'button', onclick: () => { d.fermer(); conduire(); } }, 'M’y conduire') : null, el('button', { class: 'imc-b fort', type: 'button', onclick: () => { d.fermer(); entrer(); } }, 'Aller à la salle réseau')));
-    d.corps.querySelector('.fort').focus();
+  // ---- Kori et Nagi
+  const K = creerKori(monde), koriPos = [1.9, -2.6]; K.racine.position.set(koriPos[0], 0, koriPos[1]); K.racine.rotation.y = -0.25; K.racine.scale.setScalar(1.12); O.ajouter(K.racine); monde.mur(...koriPos, 0.42);
+  const bulleK = campus.bulle(X + koriPos[0], 1.95, Z + koriPos[1], () => parlerKori()), kori = { dire: (t, s = 8) => { bulleK.dire(t, s); K.saluer(); } };
+  monde.interaction({ id: 'kori', x: koriPos[0], z: koriPos[1] + 0.9, rayon: 1.6, texte: 'Parler à Kori', icone: '🐧', salle: 'jardin', action: () => parlerKori() });
+  function parlerKori() {
+    K.saluer(); const d = dialogue({ titre: 'Kori, manchot pygmée', sousTitre: 'Geek officiel du Cyber Lab', largeur: 560, couleur: TURQUOISE }, el('p', { class: 'imc-dit' }, 'Salut ! Moi, je suis petit, bleu, et je parle binaire. Tu veux essayer quoi ?'),
+      el('div', { class: 'imc-grille' }, espaces.map((e) => el('button', { class: 'imc-b', type: 'button', onclick: () => { d.fermer(); fenetre.ouvrir(e); } }, `${e.icone} ${e.titre}`, el('small', {}, estReussi(e.id) ? '✓ réussi' : e.agir)))));
   }
-  const conduire = () => guide?.conduire({ nom: salle.titre, x: p.x, z: p.z - 1.3 });
+  const nagi = creerNagi(campus, { reussi, entrer: () => entrer(), conduire: () => conduire() });
 
-  // ---- fenêtre de l'atelier, au-dessus de la salle 3D
-  function ouvrir() {
-    if (fenetre) return; const cadre = el('iframe', { title: salle.titre, src: `${salle.page}?cadre=1&retour=../../${RETOUR}`, style: { width: '100%', height: '100%', border: 0, display: 'block', borderRadius: 'inherit', background: '#fbf6ec' } });
-    fenetre = el('dialog', { class: 'imc-fond', id: 'cyberLab', 'aria-label': salle.titre, style: { width: '100%', height: '100%', maxWidth: '100%', maxHeight: '100%', margin: 0, border: 0, padding: 'min(2.2vh, 2vw)' } }, el('div', { style: { width: '100%', height: '100%', maxWidth: '1180px', borderRadius: 'min(22px, 2.5vw)', overflow: 'hidden', boxShadow: '0 18px 50px rgba(61,57,52,.3)' } }, cadre));
-    fenetre.addEventListener('keydown', (e) => e.stopPropagation()); fenetre.addEventListener('cancel', (e) => { e.preventDefault(); fermer(); });
-    cadre.onload = () => { cadre.contentWindow.hoteCyberLab = { fermer, maj: peindrePoste }; cadre.focus(); };
-    document.body.append(fenetre); fenetre.showModal();
-  }
-  function fermer() { if (!fenetre) return; fenetre.close(); fenetre.remove(); fenetre = null; peindrePoste(); campus.camera(); document.querySelector('#app canvas')?.focus?.(); if (dedans) bulleSalle.dire(reussi() ? 'Le poste 1 est ouvert. Bravo, et merci !' : 'Tes réponses sont gardées. Reviens quand tu veux.', 7); }
-
-  const I = (o) => monde.interaction({ salle: 'jardin', ...o });
-  I({ id: 'poste1', x: 0, z: -0.9, rayon: 1.5, texte: 'Poste 1 : les trois messages', icone: '✉️', action: ouvrir }); I({ id: 'sortie', x: 0, z: P - 0.1, rayon: 1.3, texte: 'Revenir au campus', icone: '🚪', action: () => sortir() });
-  function entrer() { guide?.arreter?.(); lieu.visible = true; campus.joueur.teleport(X, Z + P - 1.9, Math.PI); campus.son('ok'); peindrePoste(); bulleSalle.dire(reussi() ? 'Te revoilà ! Le poste 1 est ouvert.' : 'Merci d’être là ! Installe-toi au poste 1.', 9); }
-  const sortir = () => campus.joueur.teleport(...p.retour);
-  document.fonts?.ready.then(peindrePoste); peindrePoste(); lieu.visible = false;
-  campus.animer(() => { const Q = campus.joueur.pos, d = Math.abs(Q.x - X) < 13 && Math.abs(Q.z - Z) < 12; if (d !== dedans) { dedans = d; lieu.visible = d; placer(); d ? foret.masquer() : foret.montrer(); } if (d) campus.nommerLieu(salle.jp, salle.titre, 'Cyber Lab'); });
-  // Kawa salue d'abord ; Nagi appelle ensuite, une seule fois.
-  if (!reussi()) { let dit = false, debut = 0; campus.animer(() => { if (dit || !campus.estCommence()) return; debut ||= Date.now(); if (Date.now() - debut > 9000 && !campus.estOccupe() && campus.distance(HALL.x, HALL.z) < 7) { dit = true; bulleHall.dire('Alerte ! Tu peux m’aider ?', 8); } }); }
-  return { salle, entrer, sortir, ouvrir, fermer, conduire, get estDedans() { return dedans; } };
+  // ---- entrer, sortir
+  const conduire = () => { const p = B.portes[0]; guide?.conduire({ nom: B.titre, x: p.x + p.devant, z: p.z }); };
+  function entrer(porte) { parPorte = porte || B.portes[0]; guide?.arreter?.(); lieu.visible = true; campus.joueur.pitch = 0.3; campus.joueur.teleport(X, Z + P - 2, Math.PI); campus.son('ok'); maj(); if (reussi()) kori.dire('Bienvenue au Cyber Lab ! Choisis un espace.', 8); }
+  const sortir = () => { const p = parPorte || B.portes[0]; campus.joueur.pitch = 0.58; campus.joueur.teleport(p.x + p.devant * 1.5, p.z, p.angle); };
+  monde.interaction({ id: 'sortie', x: 0, z: P - 0.1, rayon: 1.3, texte: 'Revenir au campus', icone: '🚪', salle: 'jardin', action: sortir });
+  // Le campus ne réécrit le nom du lieu qu'en changeant de salle : on remet celui d'avant.
+  const lireNom = () => ['locJp', 'locFr', 'locSub'].map((i) => document.getElementById(i)?.textContent || ''); let avantNom = ['', '', ''];
+  lieu.visible = false; document.fonts?.ready.then(maj); maj();
+  campus.animer((dt, t) => { const Q = campus.joueur.pos, d = Math.abs(Q.x - X) < L + 7 && Math.abs(Q.z - Z) < P + 6; if (d !== dedans) { dedans = d; lieu.visible = d; if (d) { avantNom = lireNom(); foret.masquer(); nagi.dansLeLabo(X - 4.4, Z - 2.6, 0.5); } else { foret.montrer(); nagi.chezElle(); campus.minuterie(() => { if (lireNom()[1] === B.titre) campus.nommerLieu(...avantNom); }, 500); } } if (!d) return; campus.nommerLieu('桜', B.titre, 'Cybersecurity Centre'); K.update(dt, t); if (!calme) { stations.forEach(({ S }) => S.animer?.(dt, t)); lueur.emissiveIntensity = 0.85 + 0.15 * Math.sin(t * 1.3); serveurs.forEach((f, i) => { const k = 0.8 + 0.2 * Math.sin(t * 1.1 + i * 1.6); f.material.color.setRGB(k, k, k); }); } });
+  if (calme) stations.forEach(({ S }) => S.animer?.(0.016, 1));
+  surCarte(campus, { entrer, conduire, estDedans: () => dedans }); campus.quandRanger(() => fenetre.fermer());
+  return { espaces, entrer, sortir, conduire, nagi, ouvrir: (id) => fenetre.ouvrir(espaces.find((e) => e.id === id) || espaces[0]), fermer: fenetre.fermer, get estDedans() { return dedans; }, get annonce() { return annonce; } };
 }
 
-/** Fiches d'information. Rien n'est inventé : un champ non rempli par la professeure n'apparaît pas. */
+/** Fiches d'information. Rien n'est inventé : un champ non rempli n'apparaît pas. */
 function ouvrirConcours(fiches) {
-  dialogue({ titre: 'Les concours', sousTitre: '大会 · Informations de ta professeure', largeur: 620, couleur: '#80603a' }, el('p', { class: 'imc-note' }, 'Ces concours sont indépendants de l’enquête du campus.'), fiches.map((c) => {
+  dialogue({ titre: 'Les concours', sousTitre: '大会 · Competitions', largeur: 620, couleur: TURQUOISE }, el('p', { class: 'imc-note' }, 'Ces concours sont indépendants des missions du Cyber Lab.'), fiches.map((c) => {
     const infos = [['Pour qui', c.public], ['Quand', c.dates], ['À savoir', c.note]].filter((x) => x[1]), lien = /^https:\/\//.test(c.lien || '') ? c.lien : '';
     return el('div', { class: 'imc-fiche', 'data-concours': c.id }, el('b', {}, c.titre), infos.length ? el('dl', { class: 'imc-cartel' }, infos.flatMap(([a, b]) => [el('dt', {}, a), el('dd', {}, b)])) : el('small', {}, 'Informations bientôt disponibles.'), lien ? el('a', { class: 'imc-b', href: lien, target: '_blank', rel: 'noopener noreferrer' }, 'Site officiel') : null);
   }));
 }
 
-/** Ajoute les salles à la carte du campus, qui ne connaît que ses pièces d'origine. */
-function surCarte(campus, lieux) {
+/** Ajoute le Cyber Lab à la carte du campus, qui ne connaît que ses pièces d'origine : une tuile et une étiquette. */
+function surCarte(campus, { entrer, conduire, estDedans }) {
   const completer = () => {
-    const f = document.querySelector('#overlay .panel canvas.act[height="860"]')?.closest('.body'); if (!f || f.querySelector('[data-cyberlab]')) return; const rangs = f.querySelectorAll('.chips'), rang = rangs[1] || rangs[0]; if (!rang) return;
-    const apied = () => /pied/i.test(rangs[0].querySelector('.on')?.textContent || '');
-    for (const l of lieux) rang.append(el('button', { type: 'button', class: 'chip', 'data-cyberlab': l.salle.id, style: { fontSize: '14px', padding: '7px 11px' }, onclick: () => { const marcher = apied() && !l.estDedans; document.querySelector('#overlay button.x')?.click(); marcher ? l.conduire() : l.entrer(); } }, `${l.salle.icone} ${l.salle.titre}`));
+    const f = document.querySelector('#overlay .panel canvas.act[height="860"]')?.closest('.body'); if (!f || f.querySelector('[data-cyberlab]')) return; const rangs = f.querySelectorAll('.chips'), rang = rangs[1] || rangs[0], tuiles = f.querySelector('.kgrid'); if (!rang) return;
+    const aller = () => { const marcher = /pied/i.test(rangs[0].querySelector('.on')?.textContent || '') && !estDedans(); document.querySelector('#overlay button.x')?.click(); marcher ? conduire() : entrer(); };
+    rang.append(el('button', { type: 'button', class: 'chip', 'data-cyberlab': 'etiquette', style: { fontSize: '14px', padding: '7px 11px' }, onclick: aller }, `${B.icone} Cyber Lab`));
+    tuiles?.append(el('button', { type: 'button', class: 'ktile', 'data-cyberlab': 'tuile', style: { minHeight: '92px' }, 'aria-label': 'Cyber Lab', onclick: aller }, el('span', { class: 'big' }, '🐧'), el('span', { class: 'lbl' }, 'Cyber Lab')));
   };
   const o = new MutationObserver(completer); o.observe(document.body, { childList: true }); const app = document.getElementById('app'); if (app) o.observe(app, { childList: true }); campus.quandRanger(() => { o.disconnect(); document.querySelectorAll('[data-cyberlab]').forEach((b) => b.remove()); });
 }

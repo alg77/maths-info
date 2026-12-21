@@ -3,4 +3,8 @@
 import { trier } from './trier.js';
 import { surligner } from './surligner.js';
 import { choisir } from './choisir.js';
-export const COMPOSANTS = { trier, surligner, choisir };
+import { cesar } from './cesar.js';
+import { frequences } from './frequences.js';
+import { octet } from './octet.js';
+import { texte } from './texte.js';
+export const COMPOSANTS = { trier, surligner, choisir, cesar, frequences, octet, texte };

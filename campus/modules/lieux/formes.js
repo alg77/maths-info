@@ -1,4 +1,5 @@
 // Outils communs aux lieux ajoutés : groupes, textures, œuvres accrochées, murs et sols.
+import { ANGLAIS } from '../noyau/anglais.js';
 export function outillage(monde, racine = null) {
   const ajouter = (o) => (racine ? (racine.add(o), o) : monde.ajouter(o)); // racine : groupe du lieu, masqué quand le joueur est loin
   const { T } = monde;
@@ -9,7 +10,7 @@ export function outillage(monde, racine = null) {
   const image = (src) => new Promise((ok, non) => { const i = new Image(); i.onload = () => ok(i); i.onerror = non; i.src = src; });
   /** Écrit un texte centré en réduisant la taille s'il est trop long. */
   function ecrire(x, t, cx, y, taille, large, couleur = '#3d3934', police = "'Zen Maru Gothic'") { x.fillStyle = couleur; x.textAlign = 'center'; do { x.font = `900 ${taille}px ${police}, Nunito, sans-serif`; taille -= 2; } while (taille > 10 && x.measureText(t).width > large); x.fillText(t, cx, y); }
-  const enseigne = (titre, sous, fond = '#7e2f3c') => toile(512, 160, (x) => { x.fillStyle = fond; x.fillRect(0, 0, 512, 160); x.strokeStyle = '#ffda9b'; x.lineWidth = 5; x.strokeRect(9, 9, 494, 142); ecrire(x, titre, 256, sous ? 76 : 96, 52, 460, '#fff8ea'); if (sous) ecrire(x, sous, 256, 124, 28, 440, '#ffda9b'); });
+  const enseigne = (titre, jp, fond = '#7e2f3c', sous = [ANGLAIS[titre], jp].filter(Boolean).join(' · ')) => toile(512, 160, (x) => { x.fillStyle = fond; x.fillRect(0, 0, 512, 160); x.strokeStyle = '#ffda9b'; x.lineWidth = 5; x.strokeRect(9, 9, 494, 142); ecrire(x, titre, 256, sous ? 76 : 96, 52, 460, '#fff8ea'); if (sous) ecrire(x, sous, 256, 124, 28, 440, '#ffda9b'); });
   const mur = (x0, x1, z0, z1, y, h, matiere) => { const m = monde.forme('Box', [x1 - x0, h, z1 - z0], matiere, [(x0 + x1) / 2, y + h / 2, (z0 + z1) / 2]); ajouter(m); monde.bloc(x0, x1, z0, z1); if (h > 1.8) monde.ecran(x0, x1, z0, z1, y + h); return m; };
   const sol = (x0, x1, z0, z1, matiere, y = 0.03) => { const m = monde.forme('Box', [x1 - x0, 0.06, z1 - z0], matiere, [(x0 + x1) / 2, y, (z0 + z1) / 2]); m.castShadow = false; m.receiveShadow = true; return ajouter(m); };
   /** Image d'œuvre dans un cadre ; toute la surface visible vient de l'image validée. */

@@ -1,8 +1,8 @@
 {
   "contrat": 1,
   "id": "salle-reseau",
-  "titre": "Salle réseau : alerte au Campus",
-  "version": "1.0.0",
+  "titre": "Alerte au Campus",
+  "version": "1.1.0",
   "schema": 1,
   "entree": "index.html",
   "niveaux": ["4e", "3e", "2de", "1re", "Tle"],

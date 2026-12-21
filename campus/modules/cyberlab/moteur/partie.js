@@ -19,12 +19,12 @@ export function relire(mission, x) {
   const ids = mission.etapes.map((e) => e.id), parEtape = (o, f) => Object.fromEntries(ids.filter((i) => objet(o)[i] != null).map((i) => [i, f(objet(o)[i])]));
   const valides = []; for (const i of ids) { if (!Array.isArray(p.valides) || !p.valides.includes(i)) break; valides.push(i); } // étapes dans l'ordre, sans trou
   const tout = valides.length === ids.length, fini = tout && !!p.fin, iso = (d) => (typeof d === 'string' && !Number.isNaN(Date.parse(d)) ? new Date(d).toISOString() : null);
-  const ecran = fini && p.ecran === 'bilan' ? 'bilan' : tout ? 'code' : p.ecran === 'accueil' ? 'accueil' : 'etape';
+  const ecran = fini && ['bilan', 'final'].includes(p.ecran) ? p.ecran : tout ? 'code' : p.ecran === 'accueil' ? 'accueil' : 'etape';
   const reponse = (r) => (Array.isArray(r) ? r.filter((k) => /^[a-z0-9.-]{1,40}$/.test(k)).slice(0, 12) : Object.fromEntries(Object.entries(objet(r)).filter(([k, v]) => /^[a-z0-9-]{1,40}$/.test(k) && /^[a-z0-9-]{1,40}$/.test(v)).slice(0, 12)));
   return {
     version: mission.version, mode: MODES.includes(p.mode) ? p.mode : 'entrainement', chrono: p.chrono === true, equipe: Math.max(1, entier(p.equipe, 3)), ecran,
     etape: Math.min(entier(p.etape), valides.length, ids.length - 1), reponses: parEtape(p.reponses, reponse), valides, essais: parEtape(p.essais, (n) => entier(n)), indices: parEtape(p.indices, (n) => entier(n, 4)),
-    codeEssais: entier(p.codeEssais), debut: iso(p.debut) || new Date().toISOString(), fin: fini ? iso(p.fin) : null, secondes: entier(p.secondes, 86400), reussites,
+    codeEssais: entier(p.codeEssais), ...(p.annonce ? { annonce: reponse(objet(p.annonce)) } : {}), debut: iso(p.debut) || new Date().toISOString(), fin: fini ? iso(p.fin) : null, secondes: entier(p.secondes, 86400), reussites,
   };
 }
 /** Équipier (1 à n) qui tient le rôle r à l'étape k : chacun change de rôle à chaque étape. */

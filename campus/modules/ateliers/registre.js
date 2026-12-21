@@ -8,7 +8,11 @@ export default [
   { id: 'cartes-coeurs', titre: 'Cartes du Festival des cœurs', icone: '💗', statut: 'pret', page: 'ateliers/cartes-coeurs/' },
   // libre : ouvert à toutes les classes, sans réglage (loisirs)
   { id: 'echecs', titre: 'École d’échecs', icone: '♞', statut: 'pret', libre: true, page: 'ateliers/echecs/' },
-  ...(config.cyberLab ? [{ id: 'salle-reseau', titre: 'Salle réseau : alerte au Campus', icone: '📡', statut: 'pret', libre: true, page: 'ateliers/salle-reseau/' }] : []),
+  ...(config.cyberLab ? [
+    { id: 'salle-reseau', titre: 'Cyber Lab, Alerte au Campus', icone: '📧', statut: 'pret', libre: true, page: 'ateliers/salle-reseau/' },
+    { id: 'cabinet-crypto', titre: 'Cyber Lab, Les secrets de César', icone: '🔐', statut: 'pret', libre: true, page: 'ateliers/cabinet-crypto/' },
+    { id: 'labo-encodages', titre: 'Cyber Lab, Les huit lampes', icone: '💡', statut: 'pret', libre: true, page: 'ateliers/labo-encodages/' },
+  ] : []),
   { id: 'hiragana', titre: 'Atelier des hiragana', icone: 'あ', statut: 'pret', libre: true, page: 'ateliers/hiragana/' },
 
 ];

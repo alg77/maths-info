@@ -18,7 +18,20 @@ const REGLES = {
     const cles = Object.keys(e.solution), complet = cles.every((k) => r?.[k]);
     return { complet, details: complet ? cles.map((k) => ({ cle: k, juste: r[k] === e.solution[k], retour: e.retours[k]?.[r[k]] })) : [], message: 'Réponds à chaque question avant de vérifier.' };
   },
+  /** Mot ou nombre à écrire. solution : { texte }, sans accents ni espaces. */
+  texte: (e, r) => seule(r?.texte, r?.texte === e.solution.texte, e, 'Écris ta réponse avant de vérifier.'),
+  /** Roue de César. solution : { texte } ou, pour casser le code, { cle }. */
+  cesar: (e, r) => ('cle' in e.solution ? seule(r?.cle, r?.cle === e.solution.cle, e, 'Tourne la roue avant de vérifier.') : seule(r?.texte, r?.texte === e.solution.texte, e, 'Écris ta réponse avant de vérifier.')),
+  /** Barre qui cache le E. solution : { lettre }. */
+  frequences: (e, r) => seule(r?.lettre, r?.lettre === e.solution.lettre, e, 'Touche une barre avant de vérifier.'),
+  /** Lampes. solution : { cible: '00101010' }. */
+  octet(e, r) {
+    const cles = Object.keys(e.solution), complet = cles.every((k) => /1/.test(r?.[k] || ''));
+    return { complet, details: complet ? cles.map((k) => ({ cle: k, juste: r[k] === e.solution[k], retour: r[k] === e.solution[k] ? e.retours[k] : 'Le total ne donne pas encore ce nombre.' })) : [], message: 'Allume au moins une lampe pour chaque nombre.' };
+  },
 };
+/** Une seule réponse attendue. */
+function seule(valeur, juste, e, message) { return { complet: !!valeur, details: valeur ? [{ cle: 'reponse', juste, retour: juste ? e.retours.juste : e.retours.faux }] : [], message }; }
 export const TYPES_VALIDES = Object.keys(REGLES);
 
 export function valider(etape, reponse) {
