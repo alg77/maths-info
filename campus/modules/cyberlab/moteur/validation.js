@@ -18,6 +18,24 @@ const REGLES = {
     const cles = Object.keys(e.solution), complet = cles.every((k) => r?.[k]);
     return { complet, details: complet ? cles.map((k) => ({ cle: k, juste: r[k] === e.solution[k], retour: e.retours[k]?.[r[k]] })) : [], message: 'Réponds à chaque question avant de vérifier.' };
   },
+  /** Carte du réseau : ouvrir toutes les sources, puis répondre. solution : { question: reponse }. */
+  'carte-reseau'(e, r) {
+    if (Object.keys(e.donnees.sources).some((s) => !r?.['vu-' + s])) return { complet: false, details: [], message: 'Ouvre les trois sources avant de répondre.' };
+    return REGLES.choisir(e, r);
+  },
+  /** Ordre exact. solution : [ids]. */
+  chronologie(e, r) {
+    const l = Array.isArray(r) ? r : [], complet = l.length === e.solution.length;
+    return { complet, details: complet ? e.solution.map((k, i) => ({ cle: k, juste: l[i] === k, retour: e.retours[k] })) : [], message: 'Déplace les événements avant de vérifier.' };
+  },
+  /** Ranger des phrases. solution : { phrase: categorie }. */
+  classer: (e, r) => ({ ...REGLES.trier(e, r), message: 'Range toutes les phrases avant de vérifier.' }),
+  /** Plan d'action : bon nombre, aucune action exclue, contraintes d'ordre. solution : { exclues, avant: [[a, b]] }. */
+  prioriser(e, r) {
+    const l = Array.isArray(r) ? r : [], n = e.donnees.nombre, complet = l.length === n; if (!complet) return { complet, details: [], message: `Choisis ${n} actions pour ton plan.` };
+    const mauvaises = e.solution.exclues.filter((k) => l.includes(k)), ordre = mauvaises.length ? [] : e.solution.avant.filter(([a, b]) => l.indexOf(a) > l.indexOf(b)).map((x) => x.join('-')), k = [...mauvaises, ...ordre];
+    return { complet, details: k.length ? k.map((c) => ({ cle: c, juste: false, retour: e.retours[c] })) : [{ cle: 'plan', juste: true, retour: e.retours.juste }] };
+  },
   /** Mot ou nombre à écrire. solution : { texte }, sans accents ni espaces. */
   texte: (e, r) => seule(r?.texte, r?.texte === e.solution.texte, e, 'Écris ta réponse avant de vérifier.'),
   /** Roue de César. solution : { texte } ou, pour casser le code, { cle }. */

@@ -10,6 +10,9 @@ const etat = () => ETATS[hoshi.etat === 'a-jour' || hoshi.etat === 'local' ? pix
 for (const a of [hoshi, pixel]) a.surEtat(() => { const e = document.getElementById('etat'); if (e) e.textContent = etat(); });
 
 const owner=hoshi.eleve?.id||profils.joueur()
+// Ne proposer que le pseudo local, jamais le prénom d’un compte scolaire.
+const personnage31 = profils.liste().find(p => p.id === profils.actif())
+window.pseudoHoshi = personnage31 && !personnage31.eleve && !hoshi.eleve ? personnage31.name : ''
 window.retourAllee=o=>{if(sessionStorage){sessionStorage.setItem("hoshi.tp."+profils.actif(),JSON.stringify(o));hoshi.quitter()}}
 window.etatValide=(id,d)=>JSON.stringify(local.lire('imc.atelier.'+id+'-matsuri.'+owner)?.donnees)===JSON.stringify(d)
 const parties = await Promise.all([hoshi.charger(), pixel.charger()]);

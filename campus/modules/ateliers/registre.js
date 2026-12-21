@@ -12,6 +12,7 @@ export default [
     { id: 'salle-reseau', titre: 'Cyber Lab, Alerte au Campus', icone: '📧', statut: 'pret', libre: true, page: 'ateliers/salle-reseau/' },
     { id: 'cabinet-crypto', titre: 'Cyber Lab, Les secrets de César', icone: '🔐', statut: 'pret', libre: true, page: 'ateliers/cabinet-crypto/' },
     { id: 'labo-encodages', titre: 'Cyber Lab, Les huit lampes', icone: '💡', statut: 'pret', libre: true, page: 'ateliers/labo-encodages/' },
+    { id: 'centre-securite', titre: 'Cyber Lab, Centre de sécurité', icone: '🚨', statut: 'pret', libre: true, page: 'ateliers/centre-securite/' },
   ] : []),
   { id: 'hiragana', titre: 'Atelier des hiragana', icone: 'あ', statut: 'pret', libre: true, page: 'ateliers/hiragana/' },
 

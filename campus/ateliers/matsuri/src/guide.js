@@ -142,14 +142,29 @@ function devoir31(){
  const h=S.h
  panneau31(`<h2>Préparer mon devoir Classroom</h2><p>Choisis le travail demandé. Télécharge le JSON, ouvre le devoir dans Classroom, ajoute le fichier, puis rends le devoir. Tu peux aussi joindre le PNG. Garde ton passeport pour reprendre ton travail.</p>
  <label>Mon travail<select id="type31"><option value="-2">Ma lanterne complète</option><option value="-1">Mon motif seul · dernier dessin</option>${h.tiles.map((_,i)=>'<option value="'+i+'">Mon motif '+(i+1)+'</option>').join('')}</select></label>
+ <div id="ficheEleve">
+ <label>Pseudo sur mon gabarit<input type="text" id="pseudo31" autocomplete="off" maxlength="28" placeholder="Mon pseudo de classe"></label>
+ <small>Écris un pseudo différent de celui de tes camarades, sans nom de famille. Il figurera dans ton fichier JSON et sur le gabarit imprimé.</small>
+ <details><summary>Mon raisonnement pour la relecture</summary>
+ <ol><li>Décris tes essais et le rôle du point S. Comment fais-tu correspondre les deux triangles ?</li>
+ <li>Explique comment tu as tracé une médiane. Donne une base et sa hauteur, puis calcule l’aire du triangle avec son unité.</li>
+ <li>Pourquoi cette médiane partage-t-elle le triangle en deux triangles de même aire ?</li></ol>
+ <label>Mon explication, si elle est demandée<textarea id="explication31" maxlength="1200" rows="5" style="width:100%;font:inherit" placeholder="Mes essais, mes calculs et ma justification…"></textarea></label>
+ </details><small>Ces réponses sont jointes au JSON et au ZIP pour ton professeur. Télécharge le fichier avant de fermer cette fenêtre. Un PNG seul ne suffit pas.</small></div>
  <div id="rem31"></div><p role="status" id="stat31"></p>`)
+ $('pseudo31').value=String(window.pseudoHoshi||'').slice(0,28)
+ let ticket=0
  const refresh=async()=>{
+ const actuel=++ticket
  const i=+$('type31').value
+ $('ficheEleve').hidden=i!==-2
+ $('rem31').replaceChildren()
  const o=i===-2?await rendu31(h):{png:i===-1?h.art:h.tiles[i].art}
  if(!image(o.png))return
  if(!o.png.startsWith('data:image/png;')){
  const c=document.createElement('canvas');c.width=c.height=384;c.getContext('2d').drawImage(await charger(o.png),0,0,384,384);o.png=c.toDataURL()
  }
+ if(actuel!==ticket)return
  const type=i===-2?'lanterne':'motif'
  const id=h.uid+(i===-2?'':'-m'+(i+1))
  const data={format:'hoshi.remise/1',type,id,revision:++h.rev,...o}
@@ -163,11 +178,25 @@ function devoir31(){
  }
  }
  save()
- const name=type+'-'+id+'-r'+h.rev
- const png=Uint8Array.from(atob(o.png.split(',')[1]),x=>x.charCodeAt(0)),json=zip31.strToU8(JSON.stringify(data))
- if(json.length>4000000){$('rem31').textContent='Ce projet est trop volumineux. Réduis le nombre de textures.';return}
+ let dernierEnvoi=null
+ const png=Uint8Array.from(atob(o.png.split(',')[1]),x=>x.charCodeAt(0))
  $('rem31').innerHTML='<img style="max-width:260px;max-height:225px" src="'+o.png+'"><div class="tools"><button class="primary">Télécharger le JSON</button><button>PNG</button><button>ZIP des deux</button></div>'
  $('rem31').querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{
+ const copie={...data}
+ if(i===-2&&k!==1){
+  const pseudo=$('pseudo31').value.trim(), explication=$('explication31').value.trim()
+  if(pseudo)copie.pseudo=pseudo
+  if(explication)copie.explication=explication
+ }
+ const signature=JSON.stringify([copie.pseudo,copie.explication])
+ if(k!==1){
+  if(dernierEnvoi!==null&&signature!==dernierEnvoi){data.revision=++h.rev;save()}
+  dernierEnvoi=signature
+ }
+ copie.revision=data.revision
+ const name=type+'-'+id+'-r'+copie.revision
+ const json=zip31.strToU8(JSON.stringify(copie))
+ if(json.length>4000000&&k!==1){$('stat31').textContent='Ce projet est trop volumineux. Réduis le nombre de textures.';return}
  const a=document.createElement('a')
  a.download=name+['.json','.png','.zip'][k];a.href=URL.createObjectURL(new Blob([k===2?zip31.zipSync({[name+'.json']:json,[name+'.png']:png}):k?png:json]))
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)

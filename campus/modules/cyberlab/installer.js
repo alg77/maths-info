@@ -49,8 +49,8 @@ export function installer(campus, { guide } = {}) {
 
   // ---- stations
   const stations = espaces.map((e) => {
-    const [x, z, a] = e.place, S = STATIONS[e.station]({ monde, O, M }), holo = O.tableau(enseigne(e.titre, e.jp), 2.6, 0.81, [0, 3.45, 0]); O.poser(x, 0, z, a, ...S.formes, holo); const fx = Math.sin(a), fz = Math.cos(a), dx = Math.abs(fz) * 1.3 + Math.abs(fx) * 0.55, dz = Math.abs(fz) * 0.55 + Math.abs(fx) * 1.3;
-    monde.bloc(x - dx, x + dx, z - dz, z + dz); monde.interaction({ id: e.id, x: x + fx * 1.25, z: z + fz * 1.25, rayon: 1.7, texte: e.agir, icone: e.icone, salle: 'jardin', action: () => fenetre.ouvrir(e) }); return { e, S };
+    const [x, z, a] = e.place, S = STATIONS[e.station]({ monde, O, M }), [px, py, pz, pt] = S.panneau || [0, 3.45, 0, 1], holo = O.tableau(enseigne(e.titre, e.jp), 2.6 * pt, 0.81 * pt, [px, py, pz]); O.poser(x, 0, z, a, ...S.formes, holo); const fx = Math.sin(a), fz = Math.cos(a), [ex, ez] = S.emprise || [1.3, 0.55], dx = Math.abs(fz) * ex + Math.abs(fx) * ez, dz = Math.abs(fz) * ez + Math.abs(fx) * ex, dv = S.devant || 1.25;
+    monde.bloc(x - dx, x + dx, z - dz, z + dz); monde.interaction({ id: e.id, x: x + fx * dv, z: z + fz * dv, rayon: 1.7, texte: e.agir, icone: e.icone, salle: 'jardin', action: () => fenetre.ouvrir(e) }); return { e, S };
   });
   const maj = () => { stations.forEach(({ e, S }) => S.maj(estReussi(e.id))); peindreAnnonce(); };
   const fenetre = creerFenetre({ changement: maj, fermeture: (e) => { if (dedans) kori.dire(estReussi(e.id) ? (e === enquete ? 'Regarde le grand écran, c’est ton annonce !' : 'Trop fort ! Un badge de plus dans ton passeport.') : 'Tes réponses sont gardées. Reviens quand tu veux.'); } });

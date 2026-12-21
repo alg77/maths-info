@@ -13,5 +13,6 @@ export const ESPACES = [
   { id: 'salle-reseau', statut: 'pret', titre: 'Bureau des communications', jp: '通信室', icone: '📧', page: 'ateliers/salle-reseau/', station: 'messages', place: [-6.6, -4.6, 0], agir: 'Poste 1 : les trois messages' },
   { id: 'cabinet-crypto', statut: 'pret', titre: 'Cabinet de cryptographie', jp: '暗号室', icone: '🔐', page: 'ateliers/cabinet-crypto/', station: 'cesar', place: [6.6, -4.6, 0], agir: 'La roue de César' },
   { id: 'labo-encodages', statut: 'pret', titre: 'Labo des encodages', jp: '符号室', icone: '💡', page: 'ateliers/labo-encodages/', station: 'octet', place: [-9.1, 2.2, Math.PI / 2], agir: 'Les huit lampes' },
+  { id: 'centre-securite', statut: 'pret', titre: 'Centre de sécurité', jp: '対策室', icone: '🚨', page: 'ateliers/centre-securite/', station: 'commandement', place: [0, 0.7, 0], agir: 'La table de commandement' },
 ];
 export const espacesOuverts = () => ESPACES.filter((s) => s.statut === 'pret');
