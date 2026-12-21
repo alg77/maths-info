@@ -24,8 +24,8 @@ export default [
     id: 'coeurs', titre: 'Festival des cœurs', icone: '💗', statut: 'pret',
     periode: { du: '02-01', au: '02-28' }, editions: ['eleves', 'famille'], priorite: 5, charger: () => import('./coeurs/coeurs.js'),
   },
-  // Festivals à venir : dates et titres prévus, contenu à créer. Rien ne s'affiche, même en aperçu.
-  { id: 'nouvel-an', titre: 'Nouvel An japonais', icone: '🎍', statut: 'brouillon', periode: { du: '01-01', au: '01-07' }, editions: ['eleves', 'famille'], charger: null },
-  { id: 'hanami', titre: 'Hanami', icone: '🌸', statut: 'brouillon', periode: { du: '03-25', au: '04-15' }, editions: ['eleves', 'famille'], charger: null },
-  { id: 'fin-annee', titre: 'Festival de fin d’année', icone: '🎆', statut: 'brouillon', periode: { du: '06-15', au: '07-05' }, editions: ['eleves', 'famille'], charger: null },
+  // Fêtes de l'année : décors, panneau de découverte (traditions, mot japonais, petite question de maths).
+  { id: 'nouvel-an', titre: 'Nouvel An japonais', icone: '🎍', statut: 'pret', periode: { du: '01-01', au: '01-07' }, editions: ['eleves', 'famille'], priorite: 8, charger: () => import('./nouvel-an/nouvel-an.js') },
+  { id: 'hanami', titre: 'Hanami', icone: '🌸', statut: 'pret', periode: { du: '03-25', au: '04-15' }, editions: ['eleves', 'famille'], priorite: 5, charger: () => import('./hanami/hanami.js') },
+  { id: 'fin-annee', titre: 'Festival de fin d’année', icone: '🎆', statut: 'pret', periode: { du: '06-15', au: '07-05' }, editions: ['eleves', 'famille'], priorite: 5, charger: () => import('./fin-annee/fin-annee.js') },
 ];
