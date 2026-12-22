@@ -1,0 +1,8 @@
+// Une page web fictive et son code source. La page est dessinée à partir d'une description : aucun code n'est exécuté.
+import { el } from '../../noyau/ui.js';
+export function source({ etape, reponse, changer, fige }) {
+  const { page, lignes } = etape.donnees, n = etape.solution.nombre, choisis = [...(reponse || [])], boutons = new Map(), compte = el('p', { class: 'cyb-compte', role: 'status' });
+  const maj = () => { for (const [id, b] of boutons) b.setAttribute('aria-pressed', String(choisis.includes(id))); compte.textContent = `Lignes choisies : ${choisis.length} sur ${n}`; };
+  const code = el('div', { class: 'cyb-lignes', role: 'group', 'aria-label': 'Code source' }, lignes.map(([id, t], i) => { const b = el('button', { type: 'button', 'data-ligne': id, disabled: fige, onclick: () => { const k = choisis.indexOf(id); if (k >= 0) choisis.splice(k, 1); else if (choisis.length < n) choisis.push(id); else { compte.textContent = `Tu as déjà ${n} ligne${n > 1 ? 's' : ''}. Touche une ligne choisie pour l’enlever.`; return; } b.classList.remove('ok', 'non'); changer([...choisis]); maj(); } }, el('small', { 'aria-hidden': 'true' }, i + 1), el('code', {}, t)); boutons.set(id, b); return b; })); maj();
+  return { noeud: el('div', { class: 'cyb-deux-vues' }, el('div', {}, el('h3', {}, 'La page, vue par un visiteur'), el('div', { class: 'cyb-site' }, el('div', { class: 'cyb-barre' }, page.adresse), el('div', { class: 'cyb-page' }, page.contenu.map(([b, t]) => el(b, {}, t))))), el('div', {}, el('h3', {}, 'Son code source'), compte, code)), montrer(d) { for (const b of boutons.values()) b.classList.remove('ok', 'non'); for (const x of d) boutons.get(x.cle)?.classList.add(x.juste ? 'ok' : 'non'); } };
+}

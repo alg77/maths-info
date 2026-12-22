@@ -10,12 +10,15 @@ export default [
   { id: 'echecs', titre: 'École d’échecs', icone: '♞', statut: 'pret', libre: true, page: 'ateliers/echecs/' },
   ...(config.cyberLab ? [
     { id: 'salle-reseau', titre: 'Cyber Lab, Alerte au Campus', icone: '📧', statut: 'pret', libre: true, page: 'ateliers/salle-reseau/' },
-    { id: 'cabinet-crypto', titre: 'Cyber Lab, Les secrets de César', icone: '🔐', statut: 'pret', libre: true, page: 'ateliers/cabinet-crypto/' },
-    { id: 'labo-encodages', titre: 'Cyber Lab, Les huit lampes', icone: '💡', statut: 'pret', libre: true, page: 'ateliers/labo-encodages/' },
+    { id: 'cabinet-crypto', titre: 'Cyber Lab, Cabinet de cryptographie', icone: '🔐', statut: 'pret', libre: true, page: 'ateliers/cabinet-crypto/' },
+    { id: 'labo-encodages', titre: 'Cyber Lab, Labo des encodages', icone: '💡', statut: 'pret', libre: true, page: 'ateliers/labo-encodages/' },
     { id: 'centre-securite', titre: 'Cyber Lab, Centre de sécurité', icone: '🚨', statut: 'pret', libre: true, page: 'ateliers/centre-securite/' },
-    { id: 'labo-investigation', titre: 'Cyber Lab, La photo des lanternes', icone: '🔍', statut: 'pret', libre: true, page: 'ateliers/labo-investigation/' },
+    { id: 'labo-investigation', titre: 'Cyber Lab, Labo d’investigation', icone: '🔍', statut: 'pret', libre: true, page: 'ateliers/labo-investigation/' },
     { id: 'voyage-paquet', titre: 'Cyber Lab, Le voyage du paquet', icone: '📮', statut: 'pret', libre: true, page: 'ateliers/voyage-paquet/' },
+    { id: 'parcours-cyber', titre: 'Cyber Lab, Parcours express', icone: '🗺️', statut: 'pret', libre: true, page: 'ateliers/parcours-cyber/' },
+    { id: 'arene-ctf', titre: 'Cyber Lab, Le grand CTF', icone: '🚩', statut: 'pret', libre: true, page: 'ateliers/arene-ctf/' },
   ] : []),
+  ...(config.laboAlgo ? [{ id: 'labo-algo', titre: 'Labo des algorithmes', icone: '🤖', statut: 'pret', libre: true, page: 'ateliers/labo-algo/' }] : []),
   { id: 'hiragana', titre: 'Atelier des hiragana', icone: 'あ', statut: 'pret', libre: true, page: 'ateliers/hiragana/' },
 
 ];

@@ -1,0 +1,57 @@
+// Éditeur de blocs. On touche un bloc de la palette : il se place au curseur. Tout se fait au doigt ou au clavier, sans glisser.
+import { el } from '../noyau/ui.js';
+import { listes, nouvelId, OPS } from './programme.js';
+export const NOMS_CAPTEURS = { obstacleDevant: 'obstacle devant', obstacleDroite: 'obstacle à droite', obstacleGauche: 'obstacle à gauche', surLanterne: 'sur une lanterne', surColis: 'sur un colis', surDepot: 'sur un dépôt', surArrivee: 'sur le drapeau', surNombre: 'sur une borne' };
+const NOMS = { avancer: 'avancer', droite: 'pivoter à droite ↻', gauche: 'pivoter à gauche ↺', allumer: 'allumer', ramasser: 'ramasser', deposer: 'déposer', annoncer: 'annoncer', repeter: 'répéter', jusqua: 'répéter jusqu’à', si: 'si', sisinon: 'si… sinon', mettre: 'mettre dans', ajouter: 'ajouter à' };
+const FAMILLE = { avancer: 'geste', droite: 'geste', gauche: 'geste', allumer: 'geste', ramasser: 'geste', deposer: 'geste', annoncer: 'geste', repeter: 'boucle', jusqua: 'boucle', si: 'test', sisinon: 'test', mettre: 'boite', ajouter: 'boite', appeler: 'fonction' };
+
+export function editeur({ niveau, programme, changer }) {
+  const F = niveau.fonction, noeud = el('div', { class: 'alg-editeur' }), dit = el('p', { class: 'alg-discret', role: 'status' }); let choisi = null, curseur = { l: programme.principal, i: programme.principal.length }, actif = null, fige = false;
+  const nomBloc = (t) => (t === 'appeler' ? F.nom : NOMS[t]), vars = () => [...(niveau.variables || []), ...(F?.param && dansFonction(curseur.l) ? [F.param] : [])];
+  const dansFonction = (l) => { const v = (x) => x === l || x.some((b) => listes(b).some((k) => v(b[k]))); return !!F && v(programme.fonction); };
+  const creer = (t) => { const b = { t, id: nouvelId() }, c = (nom) => ({ a: { t: 'capteur', nom }, non: false, lien: '', b: { t: 'capteur', nom } }); if (t === 'repeter') b.v = { t: 'n', n: 2 }; if (['annoncer', 'mettre', 'ajouter'].includes(t)) b.v = { t: 'n', n: t === 'ajouter' ? 1 : 0 }; if (t === 'appeler') b.v = { t: 'n', n: 1 }; if (['mettre', 'ajouter'].includes(t)) b.nom = niveau.variables[0]; if (['jusqua', 'si', 'sisinon'].includes(t)) b.c = c(niveau.capteurs[0]); for (const k of listes(b)) b[k] = []; return b; };
+  const fini = (focus) => { changer(programme); dessiner(focus); };
+  function inserer(t) { if (fige) return; const b = creer(t); if (t === 'appeler' && dansFonction(curseur.l)) { dit.textContent = 'Une fonction ne s’appelle pas elle-même ici. Place l’appel dans le programme.'; return; } curseur.l.splice(curseur.i, 0, b); const k = listes(b)[0]; curseur = k ? { l: b[k], i: 0 } : { l: curseur.l, i: curseur.i + 1 }; choisi = b.id; dit.textContent = `Bloc ajouté : ${nomBloc(t)}`; fini(); }
+  function deplacer(l, i, s) { const j = i + s; if (j < 0 || j >= l.length) return; [l[i], l[j]] = [l[j], l[i]]; curseur = { l, i: j + 1 }; fini(`[data-bloc="${l[j].id}"] .alg-outils button[data-sens="${s}"]`); }
+  function enlever(l, i) { l.splice(i, 1); curseur = { l, i }; choisi = null; dit.textContent = 'Bloc enlevé.'; fini(); }
+  const copie = (b) => { const r = JSON.parse(JSON.stringify(b)), neuf = (x) => { x.id = nouvelId(); for (const k of listes(x)) x[k].forEach(neuf); }; neuf(r); return r; };
+
+  // ---- valeurs et conditions
+  const liste = (nom, options, valeur, f) => { const s = el('select', { 'aria-label': nom, disabled: fige, onchange: () => { f(s.value); fini(); } }, options.map(([v, t]) => el('option', { value: v, selected: v === valeur || null }, t))); s.value = valeur; return s; };
+  function champValeur(v, nom, l) {
+    const locales = [...(niveau.variables || []), ...(F?.param && dansFonction(l) ? [F.param] : [])], choix = [['n', 'nombre'], ...locales.map((x) => ['var:' + x, x]), ...(niveau.lire || niveau.blocs.includes('mettre') && niveau.id === 'jaune-5' ? [['lire', 'nombre lu']] : [])], cle = v.t === 'var' ? 'var:' + v.nom : v.t;
+    const poser = (x) => { for (const k of Object.keys(v)) delete v[k]; Object.assign(v, x === 'n' ? { t: 'n', n: 1 } : x === 'lire' ? { t: 'lire' } : { t: 'var', nom: x.slice(4) }); };
+    const s = choix.length > 1 ? liste(`${nom} : nombre ou variable`, choix, cle, poser) : null, n = v.t === 'n' ? el('input', { type: 'number', min: 0, max: 99, inputmode: 'numeric', value: v.n, disabled: fige, 'aria-label': nom, onfocus: (e) => e.target.select(), oninput: (e) => { v.n = Math.max(0, Math.min(99, Math.floor(Number(e.target.value) || 0))); changer(programme); } }) : null; return [n, s];
+  }
+  function champSimple(c, nom, l) {
+    const caps = niveau.capteurs.map((x) => [x, NOMS_CAPTEURS[x]]); if (!niveau.compare) return [liste(nom, caps, c.nom, (v) => { c.nom = v; })];
+    const s = liste(nom, [...caps, ['cmp', 'comparer…']], c.t === 'cmp' ? 'cmp' : c.nom, (v) => { for (const k of Object.keys(c)) delete c[k]; Object.assign(c, v === 'cmp' ? { t: 'cmp', g: { t: 'lire' }, op: '>', d: { t: 'n', n: 5 } } : { t: 'capteur', nom: v }); });
+    return c.t === 'cmp' ? [s, el('span', { class: 'alg-comparer' }, champValeur(c.g, 'premier nombre', l), liste('comparaison', OPS.map((o) => [o, { '>=': '≥', '<=': '≤' }[o] || o]), c.op, (v) => { c.op = v; }), champValeur(c.d, 'deuxième nombre', l))] : [s];
+  }
+  const champCondition = (c, l) => [niveau.combine ? el('button', { type: 'button', class: 'alg-non', disabled: fige, 'aria-pressed': String(c.non), onclick: () => { c.non = !c.non; fini(); } }, 'non') : null, ...champSimple(c.a, 'condition', l), niveau.combine ? liste('lien', [['', '…'], ['et', 'et'], ['ou', 'ou']], c.lien, (v) => { c.lien = v; }) : null, ...(c.lien ? champSimple(c.b, 'deuxième condition', l) : [])];
+
+  // ---- dessin
+  function fente(l, i, vide, grand) { const ici = curseur.l === l && curseur.i === i; return el('button', { type: 'button', class: 'alg-fente' + (ici ? ' ici' : '') + (grand ? ' grande' : ''), disabled: fige, 'aria-pressed': String(ici), 'aria-label': ici ? 'Curseur : le prochain bloc se place ici' : 'Placer le curseur ici', onclick: () => { curseur = { l, i }; choisi = null; dessiner('.alg-fente.ici'); } }, ici ? 'Le prochain bloc se place ici' : vide ? '＋ vide' : '＋'); }
+  function bloc(b, l, i) {
+    const nom = el('button', { type: 'button', class: 'alg-nom', disabled: fige, 'aria-expanded': String(choisi === b.id), 'aria-label': `${nomBloc(b.t)}, bloc ${i + 1}`, onclick: () => { choisi = choisi === b.id ? null : b.id; curseur = { l, i: i + 1 }; dessiner(`[data-bloc="${b.id}"] > .alg-tete > .alg-nom`); } }, nomBloc(b.t));
+    const suite = { repeter: () => [champValeur(b.v, 'nombre de fois', l), el('span', {}, 'fois')], jusqua: () => champCondition(b.c, l), si: () => champCondition(b.c, l), sisinon: () => champCondition(b.c, l), annoncer: () => champValeur(b.v, 'nombre à annoncer', l), appeler: () => (F.param ? champValeur(b.v, F.param, l) : []), mettre: () => [liste('variable', niveau.variables.map((x) => [x, x]), b.nom, (v) => { b.nom = v; }), el('span', {}, 'la valeur'), champValeur(b.v, 'valeur', l)], ajouter: () => [liste('variable', niveau.variables.map((x) => [x, x]), b.nom, (v) => { b.nom = v; }), el('span', {}, 'la valeur'), champValeur(b.v, 'valeur', l)] }[b.t];
+    const outil = (t, n, f, x = {}) => el('button', { type: 'button', 'aria-label': n, title: n, onclick: f, ...x }, t), outils = choisi === b.id && !fige ? el('span', { class: 'alg-outils' }, outil('↑', 'Monter', () => deplacer(l, i, -1), { 'data-sens': '-1', disabled: i === 0 }), outil('↓', 'Descendre', () => deplacer(l, i, 1), { 'data-sens': '1', disabled: i === l.length - 1 }), outil('⧉', 'Copier', () => { l.splice(i + 1, 0, copie(b)); curseur = { l, i: i + 2 }; fini(); }), outil('✕', 'Enlever', () => enlever(l, i))) : null;
+    return el('div', { class: `alg-bloc ${FAMILLE[b.t]}` + (actif === b.id ? ' actif' : ''), 'data-bloc': b.id }, el('div', { class: 'alg-tete' }, nom, suite ? suite() : null, outils), listes(b).map((k) => [k === 'sinon' ? el('div', { class: 'alg-sinon' }, 'sinon') : null, el('div', { class: 'alg-corps-bloc' }, suiteDe(b[k]))]));
+  }
+  const suiteDe = (l, grand) => [...l.flatMap((b, i) => [curseur.l === l && curseur.i === i && !fige ? fente(l, i) : null, bloc(b, l, i)]), !fige || !l.length ? fente(l, l.length, !l.length, grand) : null];
+  function dessiner(focus) {
+    noeud.replaceChildren(...[F ? el('section', { class: 'alg-fonction' }, el('h3', {}, `Fonction ${F.nom}${F.param ? ` (${F.param})` : ''}`), suiteDe(programme.fonction)) : null, el('section', { class: 'alg-programme' }, F ? el('h3', {}, 'Programme') : null, suiteDe(programme.principal, true))].filter(Boolean)); if (focus) noeud.querySelector(focus)?.focus({ preventScroll: true });
+  }
+  const palette = el('div', { class: 'alg-palette', role: 'group', 'aria-label': 'Blocs' }, niveau.blocs.map((t) => el('button', { type: 'button', class: `alg-piece ${FAMILLE[t]}`, 'data-piece': t, onclick: () => inserer(t) }, nomBloc(t) + (t === 'repeter' ? ' … fois' : t === 'jusqua' ? ' …' : t === 'appeler' && F.param ? ' ( )' : ''))));
+  dessiner();
+  return { noeud, palette, dit, montrer(id) { if (actif) noeud.querySelector(`[data-bloc="${actif}"]`)?.classList.remove('actif'); actif = id; if (id) noeud.querySelector(`[data-bloc="${id}"]`)?.classList.add('actif'); }, figer(f) { fige = f; if (f) choisi = null; palette.querySelectorAll('button').forEach((b) => { b.disabled = f; }); dessiner(); if (!f) actif = null; }, effacer() { programme.principal.length = 0; programme.fonction.length = 0; curseur = { l: programme.principal, i: 0 }; choisi = null; fini(); } };
+}
+
+/** Zone de code Python : tabulation, retour à la ligne avec le bon décalage, boutons de commandes pour l'iPad. */
+export function editeurPython({ code, mots, changer }) {
+  const t = el('textarea', { class: 'alg-code', spellcheck: 'false', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', rows: 14, maxlength: 6000, 'aria-label': 'Programme Python', oninput: () => { numeros(); changer(t.value); } }), marge = el('pre', { class: 'alg-marge', 'aria-hidden': 'true' }); t.value = code; let echap = false;
+  const numeros = () => { marge.textContent = t.value.split('\n').map((_, i) => i + 1).join('\n'); }, ecrire = (s) => { t.focus(); const a = t.selectionStart; t.setRangeText(s, a, t.selectionEnd, 'end'); numeros(); changer(t.value); };
+  t.addEventListener('scroll', () => { marge.scrollTop = t.scrollTop; });
+  t.addEventListener('keydown', (e) => { if (e.key === 'Escape') { echap = true; return; } if (e.key === 'Tab' && !echap) { e.preventDefault(); if (e.shiftKey) { const a = t.value.lastIndexOf('\n', t.selectionStart - 1) + 1; if (t.value.startsWith('    ', a)) { const p = t.selectionStart; t.setRangeText('', a, a + 4, 'preserve'); t.selectionStart = t.selectionEnd = Math.max(a, p - 4); numeros(); changer(t.value); } } else ecrire('    '); } else if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); const l = t.value.slice(t.value.lastIndexOf('\n', t.selectionStart - 1) + 1, t.selectionStart); ecrire('\n' + l.match(/^ */)[0] + (/:\s*(#.*)?$/.test(l) ? '    ' : '')); } echap = false; }); numeros();
+  return { zone: t, noeud: el('div', { class: 'alg-python' }, el('div', { class: 'alg-cadre-code' }, marge, t), el('div', { class: 'alg-mots', role: 'group', 'aria-label': 'Commandes à insérer' }, mots.map((m) => el('button', { type: 'button', onclick: () => ecrire(m) }, m.trim() || '⇥ décaler')))), remplacer(c) { t.value = c; numeros(); changer(c); } };
+}

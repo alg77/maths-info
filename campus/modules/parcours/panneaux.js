@@ -3,7 +3,7 @@ import { el, dialogue } from '../noyau/ui.js';
 import { profils, EDITION } from '../noyau/stockage.js';
 import * as session from '../identite/session.js';
 import { resume, resumeLocal } from '../avancee/suivi.js';
-import { ACTIVITES, FESTIVALS, PALIERS, activite, convient } from './activites.js';
+import { ACTIVITES, DOMAINES, FESTIVALS, PALIERS, activite, convient, palierDomaine } from './activites.js';
 import * as journal from './journal.js';
 import { RECOMPENSES, estGagnee } from './recompenses.js';
 
@@ -45,9 +45,11 @@ export async function carnet({ ouvrirOriginal, ouvrirAtelier } = {}) {
   const j = journalCourant(), valides = new Map((a?.validations || []).map((v) => [v.activite, v.date])), oeuvres = a?.oeuvres || [], r = session.eleve() ? resume() : null, faits = ACTIVITES.filter((x) => j[x.id]);
   const niveau = (x) => { const p = j[x.id]?.palier || 0; return el('div', { class: 'imc-paliers' }, PALIERS.slice(1).map((t, i) => (i === 2 && !x.maitrise ? null : el('span', { class: p > i ? 'ok' : '' }, t))), session.estActif() ? el('span', { class: valides.has(x.id) ? 'ok prof' : 'prof' }, 'Validé par Mme Le Guern') : null); };
   const vide = (t) => el('p', { class: 'imc-note' }, t), stamps = profils.lire('stamps', {}) || {}, souvenirs = profils.lire('souvenirs', []) || [];
+  // Domaines informatiques commencés, déduits des activités
+  const domaines = () => { const l = DOMAINES.map((x) => [x, palierDomaine(x.id, j)]).filter(([, p]) => p); return l.length ? el('section', { 'data-domaines': '' }, el('h3', {}, 'Mes domaines informatiques'), l.map(([x, p]) => el('div', { class: 'imc-fiche' }, el('b', {}, `${x.icone} ${x.titre}`), el('div', { class: 'imc-paliers' }, PALIERS.slice(1).map((t, i) => el('span', { class: p > i ? 'ok' : '' }, t))), el('small', {}, x.detail)))) : null; };
   const RUBRIQUES = {
     'Mes apprentissages': () => (faits.length ? faits.map((x) => el('div', { class: 'imc-fiche' }, el('b', {}, `${x.icone} ${x.titre}`), niveau(x), el('small', {}, `Réussite : ${x.reussite}.${x.maitrise ? ` Maîtrise : ${x.maitrise}.` : ''}`))) : vide('Ta première activité apparaîtra ici. Le tableau du hall t’en propose plusieurs.')),
-    'Mes compétences': () => { const l = ACTIVITES.filter((x) => x.competence && (j[x.id]?.palier === 3 || valides.has(x.id))); return [vide('Une compétence s’inscrit ici quand elle est maîtrisée ou validée, pas après une simple visite.'), l.map((x) => el('div', { class: 'imc-fiche' }, el('b', {}, x.competence), el('small', {}, valides.has(x.id) ? `Validée par Mme Le Guern le ${fr(valides.get(x.id))}` : `Maîtrisée : ${x.maitrise}`)))]; },
+    'Mes compétences': () => { const l = ACTIVITES.filter((x) => x.competence && (j[x.id]?.palier === 3 || valides.has(x.id))); return [vide('Une compétence s’inscrit ici quand elle est maîtrisée ou validée, pas après une simple visite.'), l.map((x) => el('div', { class: 'imc-fiche' }, el('b', {}, x.competence), el('small', {}, valides.has(x.id) ? `Validée par Mme Le Guern le ${fr(valides.get(x.id))}` : `Maîtrisée : ${x.maitrise}`))), domaines()]; },
     'Mes missions': () => (a?.missions.length ? a.missions.map((m) => { const x = activite(m.activite); return x && el('div', { class: 'imc-fiche' }, el('b', {}, `${x.icone} ${x.titre}`), el('small', {}, [m.type, m.consigne, m.echeance && `pour le ${fr(m.echeance)}`, faite(m, j) ? 'réussie' : 'à faire'].filter(Boolean).join(' · ')), lancer(x, 'Ouvrir', m.detail)); }) : vide(e ? 'Aucune mission en ce moment.' : 'Les missions de ta classe demandent une carte élève.')),
     'Mes créations': () => (oeuvres.length ? [oeuvres.map((o) => el('div', { class: 'imc-fiche' }, el('b', {}, o.titre), el('small', {}, `${ETATS[o.statut]}${o.mot ? ` : ${o.mot}` : ''}`))), el('a', { class: 'imc-b', href: 'espace.html?retour=' + retour() }, 'Voir les images')] : vide('Tes lanternes, pixel art et cartes déposés apparaîtront ici.')),
     'Mes festivals': () => { const l = FESTIVALS.filter((f) => j['festival-' + f.id]); return l.length ? l.map((f) => el('div', { class: 'imc-fiche' }, el('b', {}, `${f.icone} ${f.titre}`), el('small', {}, `Participation : ${fr(j['festival-' + f.id].date)} · ${f.origine}`))) : vide('Les festivals auxquels tu participes restent inscrits ici, même une fois terminés.'); },

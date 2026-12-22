@@ -2,6 +2,7 @@
 // valider(etape, reponse) => { complet, juste, details: [{ cle, juste, retour }], message }
 // Ajouter un type d'activité : une fonction ici, un composant du même nom dans composants/index.js.
 
+import { empreinte } from './codages.js';
 const REGLES = {
   /** Classer des éléments. solution : { element: choix }. */
   trier(e, r) {
@@ -49,6 +50,16 @@ const REGLES = {
   cesar: (e, r) => ('cle' in e.solution ? seule(r?.cle, r?.cle === e.solution.cle, e, 'Tourne la roue avant de vérifier.') : seule(r?.texte, r?.texte === e.solution.texte, e, 'Écris ta réponse avant de vérifier.')),
   /** Barre qui cache le E. solution : { lettre }. */
   frequences: (e, r) => seule(r?.lettre, r?.lettre === e.solution.lettre, e, 'Touche une barre avant de vérifier.'),
+  /** Réponse écrite. solution : { texte }, une liste { textes }, ou { empreinte } quand la réponse ne doit pas se lire dans le code. */
+  saisie: (e, r) => seule(r?.texte, 'empreinte' in e.solution ? empreinte(r?.texte || '') === e.solution.empreinte : (e.solution.textes || [e.solution.texte]).includes(r?.texte), e, 'Écris ta réponse avant de vérifier.'),
+  calques: (e, r) => REGLES.saisie(e, r),
+  /** Table de correspondance. solution : { clair }. Seules les lettres présentes dans le message comptent. */
+  substituer(e, r) {
+    const table = (r?.table || '').toUpperCase(), aides = e.donnees.aides || {}, lu = [...e.donnees.message].map((c) => aides[c] || (/[A-Z]/.test(c) ? table[c.charCodeAt(0) - 65] || '-' : c)).join('');
+    return seule(!lu.includes('-'), lu === e.solution.clair, e, 'Il reste des lettres à trouver.');
+  },
+  /** Lignes d'un code source. solution : { nombre, pertinents }. */
+  source: (e, r) => ({ ...REGLES.surligner(e, r), message: e.solution.nombre > 1 ? `Choisis ${e.solution.nombre} lignes avant de vérifier.` : 'Choisis une ligne avant de vérifier.' }),
   /** Lampes. solution : { cible: '00101010' }. */
   octet(e, r) {
     const cles = Object.keys(e.solution), complet = cles.every((k) => /1/.test(r?.[k] || ''));

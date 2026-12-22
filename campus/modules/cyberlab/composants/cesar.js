@@ -4,7 +4,7 @@ import { ALPHABET, decaler, normaliser } from '../moteur/cesar.js';
 const NS = 'http://www.w3.org/2000/svg', svg = (b, a = {}, ...c) => { const e = document.createElementNS(NS, b); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); e.append(...c); return e; };
 
 export function cesar({ etape, reponse, changer, fige }) {
-  const { sens, message } = etape.donnees, casser = sens === 'casser'; let cle = casser ? Number(reponse?.cle) || 0 : fige ? (sens === 'chiffrer' ? 3 : 5) : 0, vue = null;
+  const { sens, message } = etape.donnees, casser = sens === 'casser'; let cle = casser ? Number(reponse?.cle) || 0 : fige ? etape.donnees.cle ?? (sens === 'chiffrer' ? 3 : 5) : 0, vue = null;
   const claires = [], secretes = [], lettres = (r, liste, couleur, taille, choisir) => [...ALPHABET].map((_, i) => {
     const a = (i / 26) * 2 * Math.PI - Math.PI / 2, x = 170 + r * Math.cos(a), y = 170 + r * Math.sin(a), rond = svg('circle', { cx: x, cy: y, r: 15, fill: 'transparent' }), t = svg('text', { x, y: y + taille * 0.35, 'text-anchor': 'middle', 'font-size': taille, 'font-weight': 800, fill: couleur });
     const g = svg('g', { class: 'cyb-lettre-roue' }, rond, t); g.addEventListener('click', () => choisir(i)); liste.push([rond, t]); return g;

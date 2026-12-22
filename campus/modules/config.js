@@ -18,4 +18,7 @@ export default {
 
   // Sakura Cyber Lab, entre le labo NSI et le fablab. false le retire partout (porte, carte, tableau), sans effacer la progression.
   cyberLab: true,
+
+  // Labo des algorithmes (préparation Algoréa), dans le fablab. false le retire partout, sans effacer la progression.
+  laboAlgo: true,
 };

@@ -36,6 +36,7 @@ quandPret(async (C) => {
   const moteur = demarrerEvenements(C, { eleve: () => (avecEleves ? session.eleve() : null) });
   window.campusModules = { version: config.version, edition: EDITION, get evenements() { return moteur.actifs; }, evaluer: moteur.evaluer };
   import('./lieux/hall.js').then((l) => l.installerLieux(creerMonde(C, 'lieux'), { evenements: () => moteur.actifs })).then((l) => { window.campusModules.lieux = l; if (config.cyberLab) import('./cyberlab/installer.js').then((c) => { window.campusModules.cyberLab = c.installer(creerMonde(C, 'cyberlab'), { guide: l.guide }); }).catch((e) => console.warn('[campus] cyber lab', e)); }).catch((e) => console.warn('[campus] lieux', e));
+  if (config.laboAlgo) import('./algo/installer.js').then((a) => { window.campusModules.laboAlgo = a.installerLaboAlgo(creerMonde(C, 'algo')); }).catch((e) => console.warn('[campus] labo des algorithmes', e));
   import('./lieux/nsi.js').then((n) => { window.campusModules.laboNsi = n.installerLaboNsi(creerMonde(C, 'nsi'), C); }).catch((e) => console.warn('[campus] labo NSI', e));
   if (!avecEleves) return;
   import('./identite/panneau.js').then((p) => p.installerCampus(C)).catch((e) => console.warn('[campus] espace', e));

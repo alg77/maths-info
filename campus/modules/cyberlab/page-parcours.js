@@ -1,0 +1,25 @@
+// Page du parcours express : quatre modules, challenges en ligne, boîte à outils. L'avancée est lue dans les parties des espaces.
+import { cadre, el } from '../atelier-cadre.js';
+import { parties } from './fenetre.js';
+import { MODULES, reussis, estTermine } from './parcours.js';
+import { CHALLENGES, PLATEFORMES, SITES } from './challenges.js';
+import { AGENTS } from './moteur/schema.js';
+import { boiteOutils } from './outils.js';
+const COULEURS = ['#e2557b', '#f2a33c', '#4aa8e8', '#35d0c3'];
+export async function demarrer() {
+  const { campus, main } = await cadre({ id: 'parcours-cyber', titre: 'Parcours express', sousTitre: 'Cyber training · 入門' }), hote = () => (window.parent !== window ? window.hoteCyberLab : null), quitter = campus.quitter;
+  campus.quitter = () => (hote() ? hote().fermer() : quitter()); addEventListener('keydown', (e) => { if (e.key === 'Escape' && hote()) { e.preventDefault(); campus.quitter(); } });
+  const faits = MODULES.filter((m) => estTermine(m, parties)).length; campus.progres({ fait: faits, total: MODULES.length }); if (MODULES.some((m) => m.etapes.some((e) => reussis(e, parties(e.espace)).length))) campus.journal(faits === MODULES.length ? 2 : 1);
+  const p = new URLSearchParams(location.search), suite = new URLSearchParams(); for (const k of ['cadre', 'retour']) if (p.get(k)) suite.set(k, p.get(k)); const lien = (e) => { const q = new URLSearchParams(suite); q.set('mission', e.mission || e.serie); return `../${e.espace}/?${q}`; };
+  const lienDehors = (c, ...l) => el('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer' }, el('b', {}, `${c.titre} ↗`), ...l.filter(Boolean).map((t) => el('small', {}, t)));
+  const VUES = {
+    parcours: ['🗺️ Les quatre modules', () => [el('p', {}, `Quatre modules pour se préparer aux concours de cybersécurité. Commence par celui que tu veux, au niveau que tu veux. Modules terminés : ${faits} sur ${MODULES.length}.`), el('div', { class: 'cyb-modules' }, MODULES.map((m, i) => el('article', { class: 'cyb-module', 'data-module': m.id, style: { cssText: `--c:${COULEURS[i]}` } }, el('header', {}, el('span', { 'aria-hidden': 'true' }, m.icone), el('div', {}, el('h2', {}, `${estTermine(m, parties) ? '✓ ' : ''}${i + 1}. ${m.titre}`), el('small', {}, `${m.duree} min · ${m.notions}`))),
+      el('div', { class: 'corps' }, m.etapes.map((e) => { const r = reussis(e, parties(e.espace)); return el('div', { class: 'cyb-pas' }, el('div', {}, el('b', {}, e.titre), el('div', { class: 'cyb-insignes' }, e.mission ? el('span', { class: r.length ? 'ok' : '' }, r.length ? '✓ réussie' : 'à faire') : Object.entries(AGENTS).map(([a, [ic, nom]]) => el('span', { class: r.includes(a) ? 'ok' : '' }, `${r.includes(a) ? '✓' : ic} ${nom.replace('Agent ', '')}`)))), el('a', { class: 'b fort', href: lien(e), 'aria-label': `Ouvrir : ${e.titre}` }, 'Ouvrir')); }),
+        el('p', { class: 'note' }, 'Ensuite, en ligne : ', CHALLENGES.filter((c) => c.modules.includes(i + 1)).slice(0, 3).flatMap((c, k) => [k ? ', ' : '', el('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer' }, `${c.titre} ↗`)]), '.')))))]],
+    challenges: ['🚩 Challenges en ligne', () => { const z = el('div', { class: 'cyb-cartes' }), etat = { module: '', niveau: '' }; const maj = () => z.replaceChildren(...CHALLENGES.filter((c) => (!etat.module || c.modules.includes(Number(etat.module))) && (!etat.niveau || c.niveau === etat.niveau)).map((c) => lienDehors(c, `${AGENTS[c.niveau][0]} ${AGENTS[c.niveau][1]} · environ ${c.duree} min`, c.competence, `À faire avant : ${c.prerequis}`, `${SITES[c.site]} · en français, sans compte`))); const choix = (nom, k, l) => el('label', {}, `${nom} `, el('select', { onchange: (e) => { etat[k] = e.target.value; maj(); } }, l.map(([v, t]) => el('option', { value: v }, t)))); maj();
+      return [el('p', {}, 'Ces challenges s’ouvrent sur d’autres sites, prévus pour s’entraîner. On ne teste jamais ses idées sur un vrai site : c’est interdit sans autorisation.'), el('div', { class: 'cyb-filtres' }, choix('Module', 'module', [['', 'tous'], ...MODULES.map((m, i) => [String(i + 1), `${i + 1}. ${m.titre}`])]), choix('Niveau', 'niveau', [['', 'tous'], ...Object.entries(AGENTS).map(([a, x]) => [a, x[1]])])), z, el('h2', { style: { marginTop: '22px' } }, 'Plateformes et outils'), el('div', { class: 'cyb-cartes' }, PLATEFORMES.map((c) => lienDehors(c, c.texte, `En ${c.langue} · compte : ${c.compte}`)))]; }],
+    outils: ['🧰 Boîte à outils', () => [el('section', { class: 'carte' }, boiteOutils())]],
+  };
+  const zone = el('div', { role: 'tabpanel' }), onglets = el('div', { class: 'rang', role: 'tablist', 'aria-label': 'Parcours' }), aller = (k) => { [...onglets.children].forEach((b) => b.setAttribute('aria-selected', String(b.dataset.vue === k))); zone.replaceChildren(...VUES[k][1]()); };
+  onglets.append(...Object.entries(VUES).map(([k, [t]]) => el('button', { type: 'button', class: 'b', role: 'tab', 'data-vue': k, onclick: () => aller(k) }, t))); main.append(onglets, zone); aller(VUES[p.get('partie')] ? p.get('partie') : 'parcours');
+}

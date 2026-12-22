@@ -16,5 +16,7 @@ export const ESPACES = [
   { id: 'centre-securite', statut: 'pret', titre: 'Centre de sécurité', jp: '対策室', icone: '🚨', page: 'ateliers/centre-securite/', station: 'commandement', place: [0, 0.7, 0], agir: 'La table de commandement' },
   { id: 'labo-investigation', statut: 'pret', titre: 'Labo d’investigation', jp: '鑑識室', icone: '🔍', page: 'ateliers/labo-investigation/', station: 'loupe', place: [5.3, 3.5, 0], agir: 'La photo des lanternes' },
   { id: 'voyage-paquet', statut: 'pret', titre: 'Salle réseau', jp: 'ネットワーク室', icone: '📮', page: 'ateliers/voyage-paquet/', station: 'routeur', place: [-5.3, 3.5, 0], agir: 'Le voyage du paquet' },
+  { id: 'parcours-cyber', statut: 'pret', titre: 'Parcours express', jp: '入門', icone: '🗺️', page: 'ateliers/parcours-cyber/', station: 'carnet', place: [-9.7, -2.2, Math.PI / 2], agir: 'Le parcours en quatre modules' },
+  { id: 'arene-ctf', statut: 'pret', titre: 'Arène du CTF', jp: '旗取り', icone: '🚩', page: 'ateliers/arene-ctf/', station: 'drapeaux', place: [9.7, -1.7, -Math.PI / 2], agir: 'Le grand CTF du campus' },
 ];
 export const espacesOuverts = () => ESPACES.filter((s) => s.statut === 'pret');

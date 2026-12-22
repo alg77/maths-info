@@ -27,7 +27,7 @@ export const CONCOURS = [
       ['Quart de finale', '2\u00a0heures. Pour y aller\u00a0: un bon score en orange, ou le niveau\u00a03 validé sur france-ioi.org.'],
       ['Demi-finale et finale', 'Demi-finale de 3\u00a0heures. Finale début juillet\u00a0: un stage de 6\u00a0jours, jusqu’en 1re.'],
     ],
-    liens: [['Site officiel', 'https://www.algorea.org/'], ['S’entraîner', 'https://concours.castor-informatique.fr/?team=prepalgo'], ['Entrer mon code', 'https://concours.castor-informatique.fr/']] },
+    liens: [['Site officiel', 'https://www.algorea.org/'], ['S’entraîner', 'https://concours.castor-informatique.fr/?team=prepalgo'], ['S’échauffer au campus\u00a0: Boulon le robot', 'ateliers/labo-algo/'], ['Entrer mon code', 'https://concours.castor-informatique.fr/']] },
   { id: 'passe-ton-hack', visible: true, icone: '🛡️', titre: 'Passe ton Hack d’abord\u00a0!', couleurs: ['#0c3b45', '#12808a'], accroche: 'Des défis de cybersécurité en équipe, dans la peau des cybercombattants.', public: 'Lycée, équipes de 2 à 6', dates: 'du 18\u00a0janvier au 5\u00a0février 2027', debut: '2027-01-18', fin: '2027-02-05', note: 'Inscriptions des équipes closes.',
     details: [
       ['Le principe', 'Une quinzaine d’épreuves en ligne, sur trois semaines. À chaque réussite, tu captures un «\u00a0drapeau\u00a0»\u00a0: un code caché à trouver.'],
@@ -35,7 +35,7 @@ export const CONCOURS = [
       ['La règle d’or', 'On s’entraîne seulement sur des sites prévus pour ça. Attaquer un vrai site est interdit par la loi.'],
       ['Par où commencer\u00a0?', 'Challenges Kids pour débuter, puis Hackropole et Root-Me pour aller plus loin.'],
     ],
-    liens: [['Débuter\u00a0: Challenges Kids', 'https://www.challenges-kids.fr/'], ['Hackropole', 'https://hackropole.fr/fr/'], ['Root-Me', 'https://www.root-me.org/'], ['S’échauffer au campus\u00a0: l’alerte', 'ateliers/salle-reseau/']] },
+    liens: [['Débuter\u00a0: Challenges Kids', 'https://www.challenges-kids.fr/'], ['Hackropole', 'https://hackropole.fr/fr/'], ['Root-Me', 'https://www.root-me.org/'], ['Le parcours express du campus', 'ateliers/parcours-cyber/']] },
   { id: 'trophees-nsi', visible: true, icone: '🏆', titre: 'Trophées NSI', couleurs: ['#7a4b08', '#9c6710'], accroche: 'Imagine et programme ton propre projet en équipe\u00a0: un jeu, une appli, un site…', public: 'Spécialité NSI, Première et Terminale', dates: 'inscriptions jusqu’à mi-mars, dépôt jusqu’au 23\u00a0mars 2027, 20\u00a0h', debut: '2026-10-12', fin: '2027-03-23',
     details: [['Le thème 2027', '«\u00a0Santé et informatique\u00a0». Il n’est pas obligatoire\u00a0: ton idée peut être complètement différente.'], ['Deux étapes', 'Les meilleurs projets de chaque territoire partent en finale nationale.'], ['Les prix', 'Meilleur projet, meilleur jeu, originalité, nature et informatique, prix du public…']],
     liens: [['Se préparer', 'https://trophees-nsi.fr/se-preparer'], ['Site officiel', 'https://trophees-nsi.fr/']] },

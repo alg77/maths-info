@@ -27,7 +27,7 @@ export const profils = {
   liste: () => local.lire(PREFIXE + 'profiles', []),
   actif: () => local.lire(PREFIXE + 'activeProfile', 'invite'),
   /** Propriétaire des sauvegardes faites sans connexion : chaque personnage a les siennes. */
-  joueur: () => { const a = profils.actif(); return a === 'invite' ? 'invite' : 'j-' + a; },
+  joueur: () => { const a = profils.actif(); return a === 'invite' ? (EDITION === 'famille' ? 'invite-famille' : 'invite') : 'j-' + a; },
   cle: (nom) => `${PREFIXE}p.${profils.actif()}.${nom}`,
   lire: (nom, defaut) => local.lire(profils.cle(nom), defaut),
   ecrire: (nom, valeur) => local.ecrire(profils.cle(nom), valeur),

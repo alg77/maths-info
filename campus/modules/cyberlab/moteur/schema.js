@@ -2,6 +2,8 @@
 // Aucune interface ici : ce fichier peut tourner dans Node.
 export const MODES = ['entrainement', 'mission'];
 export const VALIDATIONS = ['auto', 'enseignante'];
+/** Niveaux d'une même mission. Aucun n'est verrouillé : l'élève choisit. */
+export const AGENTS = { junior: ['🌱', 'Agent junior', 'on découvre, avec des exemples et de l’aide'], confirme: ['🔎', 'Agent confirmé', 'on cherche, avec ses outils'], expert: ['🚀', 'Agent expert', 'on programme et on se débrouille'] };
 const ID = /^[a-z0-9-]{2,40}$/, VERSION = /^\d{1,3}\.\d{1,3}\.\d{1,3}$/;
 const NIVEAUX = ['6e', '5e', '4e', '3e', '2de', '1re', 'Tle'];
 
@@ -24,6 +26,8 @@ export function problemes(m) {
   exiger(VALIDATIONS.includes(m.validation), 'validation : auto ou enseignante');
   exiger(m.recompense?.tampon?.titre, 'récompense manquante');
   exiger(m.etapes?.length, 'étapes manquantes');
+  exiger(!m.agent || (AGENTS[m.agent] && ID.test(m.serie || '')), 'agent ou série invalide');
+  exiger(!m.libre || (m.seuil >= 1 && m.seuil <= m.etapes?.length), 'seuil invalide');
   const vus = new Set(), objectifs = new Set((m.objectifs || []).map((o) => o.id));
   for (const e of m.etapes || []) {
     exiger(ID.test(e.id || '') && !vus.has(e.id), `étape ${e.id} : identifiant absent ou répété`); vus.add(e.id);
@@ -31,7 +35,7 @@ export function problemes(m) {
     exiger(objectifs.has(e.objectif), `étape ${e.id} : objectif inconnu`);
     exiger(e.indices?.length === 4, `étape ${e.id} : quatre indices attendus`);
     exiger(e.solution != null, `étape ${e.id} : solution manquante`);
-    exiger(/^\d$/.test(e.fragment || ''), `étape ${e.id} : fragment de code (un chiffre) manquant`);
+    exiger(m.libre || /^\d$/.test(e.fragment || ''), `étape ${e.id} : fragment de code (un chiffre) manquant`);
   }
   return p;
 }

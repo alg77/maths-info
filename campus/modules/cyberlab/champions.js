@@ -3,6 +3,7 @@
 import { el, dialogue } from '../noyau/ui.js';
 import { outillage } from '../lieux/formes.js';
 import { CONCOURS, PALMARES } from './concours.js';
+import config from '../config.js';
 
 const fiches = CONCOURS.filter((c) => c.visible), jourISO = () => new Date().toLocaleDateString('fr-CA'), ecart = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5), dans = (n) => (n === 1 ? 'Demain !' : `Dans ${n} jours`);
 /** Où en est un concours : rang 0 en cours, 1 à venir, 2 terminé ; texte de l'étiquette ; dates à afficher. */
@@ -24,7 +25,7 @@ export function tries(jour = jourISO()) {
 function style() { if (document.getElementById('champions-css')) return; const l = el('link', { id: 'champions-css', rel: 'stylesheet', href: new URL('champions.css', import.meta.url).href }); document.head.append(l); }
 export function ouvrirConcours() {
   style();
-  const sur = (u) => /^https:\/\//.test(u) || /^ateliers\/[a-z-]+\/$/.test(u), carte = ({ c, e }) => el('article', { class: 'chp-carte' + (e.rang === 2 ? ' fini' : ''), 'data-concours': c.id, style: { cssText: `--a:${c.couleurs[0]};--b:${c.couleurs[1]}` } },
+  const sur = (u) => /^https:\/\//.test(u) || (/^ateliers\/[a-z-]+\/$/.test(u) && (config.laboAlgo || !u.includes('labo-algo'))), carte = ({ c, e }) => el('article', { class: 'chp-carte' + (e.rang === 2 ? ' fini' : ''), 'data-concours': c.id, style: { cssText: `--a:${c.couleurs[0]};--b:${c.couleurs[1]}` } },
     el('header', {}, el('span', { class: 'chp-icone', 'aria-hidden': 'true' }, c.icone), el('div', {}, el('h3', {}, c.titre), el('span', { class: `chp-etat e${e.rang}` }, e.texte))),
     el('p', { class: 'chp-accroche' }, c.accroche), c.ceintures ? el('div', { class: 'chp-ceintures', role: 'img', 'aria-label': 'Couleurs : ' + c.ceintures.map((x) => x[0]).join(', ') }, c.ceintures.map(([n, k]) => el('span', { style: { background: k } }, n))) : null,
     el('p', { class: 'chp-info' }, el('b', {}, '👥 '), c.public), e.quand ? el('p', { class: 'chp-info' }, el('b', {}, '📅 '), e.quand[0].toUpperCase() + e.quand.slice(1)) : null, c.note ? el('p', { class: 'chp-info' }, el('b', {}, '📌 '), c.note) : null,
