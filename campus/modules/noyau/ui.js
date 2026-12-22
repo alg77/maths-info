@@ -22,7 +22,7 @@ export function poserStyle() {
 /** Fenêtre modale. Retourne { racine, corps, fermer }. Échap et clic à côté la ferment ; le focus revient où il était. */
 export function dialogue({ titre, sousTitre, couleur = '#7e2f3c', largeur = 560, surFermeture, id } = {}, ...contenu) {
   poserStyle();
-  const avant = document.activeElement;
+  const avant = document.activeElement; let appuiDehors = false; // au toucher, le doigt qui ouvre la fenêtre ne doit pas la refermer en se levant
   const corps = el('div', { class: 'imc-corps' }, ...contenu);
   const fermer = () => { if (!racine.isConnected) return; racine.remove(); removeEventListener('keydown', touches, true); surFermeture?.(); avant?.focus?.(); };
   const touches = (e) => {
@@ -35,7 +35,7 @@ export function dialogue({ titre, sousTitre, couleur = '#7e2f3c', largeur = 560,
       if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
     }
   };
-  const racine = el('div', { class: 'imc-fond', id, role: 'dialog', 'aria-modal': 'true', 'aria-label': titre, onclick: (e) => { if (e.target === racine) fermer(); } },
+  const racine = el('div', { class: 'imc-fond', id, role: 'dialog', 'aria-modal': 'true', 'aria-label': titre, onpointerdown: (e) => { appuiDehors = e.target === racine; }, onclick: (e) => { if (e.target === racine && appuiDehors) fermer(); } },
     el('div', { class: 'imc-boite', style: { maxWidth: largeur + 'px', borderTopColor: couleur } },
       el('button', { class: 'imc-x', 'aria-label': 'Fermer', onclick: fermer }, '×'),
       el('h2', {}, titre), sousTitre ? el('div', { class: 'imc-sous' }, sousTitre) : null, corps));

@@ -61,7 +61,7 @@ export default {
       suite: 'Un bon compte rendu dit aussi ce qu’on ne sait pas.',
     },
   ],
-  poste: { ouvrir: 'Clore l’incident', titre: 'Incident clos', texte: 'Le site est rétabli, le compte est protégé et le compte rendu est prêt. Nagi peut enfin souffler !' },
+  poste: { ouvrir: 'Clore l’incident', titre: 'Incident clos', texte: 'Le site est rétabli, le compte est protégé et le compte rendu est prêt. Ficelle peut enfin souffler !' },
   bilan: {
     sait: ['La page de la fête est rétablie et vérifiée.', 'Le compte du club est suspendu.', 'Les preuves sont gardées.'], ignore: ['Qui utilisait l’appareil inconnu.', 'Pourquoi cette personne a agi ainsi.'], ensuite: ['Changer le mot de passe du compte du club.', 'Relire chaque annonce avant publication.', 'Donner à chaque compte seulement les droits utiles.'],
     question: 'Pour finir, à l’oral : quelle règle simple aurait évité tout l’incident ?',

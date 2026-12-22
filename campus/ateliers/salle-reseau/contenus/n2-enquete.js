@@ -26,7 +26,7 @@ export default {
         ],
         liens: [['exterieur', 'journal'], ['journal', 'historique'], ['poste3', 'journal'], ['poste5', 'journal'], ['permissions', 'historique']],
         sources: {
-          journal: { entete: ['Heure', 'Poste', 'Événement'], lignes: [['12 h 31', 'Boîte du club journal', 'Message « URGENT » reçu'], ['12 h 36', 'Poste 3', 'Page extérieure « compte-verif.example » ouverte'], ['12 h 39', 'Appareil inconnu, hors du campus', 'Connexion au compte « club-journal »'], ['12 h 41', 'Poste 5', 'Connexion au compte « club-photo »'], ['12 h 50', 'Salle réseau', 'Nagi signale une annonce non validée']] },
+          journal: { entete: ['Heure', 'Poste', 'Événement'], lignes: [['12 h 31', 'Boîte du club journal', 'Message « URGENT » reçu'], ['12 h 36', 'Poste 3', 'Page extérieure « compte-verif.example » ouverte'], ['12 h 39', 'Appareil inconnu, hors du campus', 'Connexion au compte « club-journal »'], ['12 h 41', 'Poste 5', 'Connexion au compte « club-photo »'], ['12 h 50', 'Salle réseau', 'Ficelle signale une annonce non validée']] },
           historique: { entete: ['Heure', 'Compte', 'Changement'], lignes: [['12 h 41', 'club-photo', 'Trois images ajoutées à la galerie'], ['12 h 42', 'club-journal', 'Annonce publiée : « La fête du campus est annulée ! » Relecture : aucune']] },
           permissions: { entete: ['Compte', 'Peut', 'Ne peut pas'], lignes: [['club-journal', 'Ajouter des images, publier une annonce', 'Relire une annonce'], ['club-photo', 'Ajouter des images', 'Publier une annonce'], ['vie-du-campus', 'Publier et relire une annonce', '']] },
         },
@@ -47,12 +47,12 @@ export default {
       id: 'ordre', type: 'chronologie', objectif: 'ordonner-evenements', fragment: '1', titre: 'Reconstituer les faits', consigne: 'Remets les événements dans l’ordre, du plus ancien au plus récent.',
       roles: { lecture: 'retrouve les heures dans les sources', carte: 'déplace les événements', decision: 'relit l’histoire complète' },
       donnees: {
-        evenements: [{ id: 'annonce', texte: 'L’annonce est publiée sans relecture.' }, { id: 'page', texte: 'La page extérieure est ouverte au poste 3.' }, { id: 'appel', texte: 'Nagi donne l’alerte.' }, { id: 'message', texte: 'Le message « URGENT » arrive.' }, { id: 'connexion', texte: 'Un appareil inconnu utilise le compte du club.' }],
+        evenements: [{ id: 'annonce', texte: 'L’annonce est publiée sans relecture.' }, { id: 'page', texte: 'La page extérieure est ouverte au poste 3.' }, { id: 'appel', texte: 'Ficelle donne l’alerte.' }, { id: 'message', texte: 'Le message « URGENT » arrive.' }, { id: 'connexion', texte: 'Un appareil inconnu utilise le compte du club.' }],
         rappel: ['12 h 31, 12 h 36, 12 h 39, 12 h 41 et 12 h 50 dans le journal de connexion', '12 h 41 et 12 h 42 dans l’historique du site'],
       },
       solution: ['message', 'page', 'connexion', 'annonce', 'appel'],
-      retours: { message: '12 h 31 : le message « URGENT » arrive.', page: '12 h 36 : la page extérieure est ouverte au poste 3.', connexion: '12 h 39 : un appareil inconnu utilise le compte du club.', annonce: '12 h 42 : l’annonce est publiée sans relecture.', appel: '12 h 50 : Nagi donne l’alerte.' },
-      indices: ['Chaque événement a une heure dans une des sources.', 'La page extérieure s’ouvre avec le lien du message : le message est donc arrivé avant.', 'L’appareil inconnu se connecte à 12 h 39, l’annonce est publiée à 12 h 42.', 'Message, page extérieure, appareil inconnu, annonce, alerte de Nagi.'],
+      retours: { message: '12 h 31 : le message « URGENT » arrive.', page: '12 h 36 : la page extérieure est ouverte au poste 3.', connexion: '12 h 39 : un appareil inconnu utilise le compte du club.', annonce: '12 h 42 : l’annonce est publiée sans relecture.', appel: '12 h 50 : Ficelle donne l’alerte.' },
+      indices: ['Chaque événement a une heure dans une des sources.', 'La page extérieure s’ouvre avec le lien du message : le message est donc arrivé avant.', 'L’appareil inconnu se connecte à 12 h 39, l’annonce est publiée à 12 h 42.', 'Message, page extérieure, appareil inconnu, annonce, alerte de Ficelle.'],
       suite: 'L’histoire se tient. Attention : « après » ne veut pas toujours dire « à cause de ».',
     },
     {

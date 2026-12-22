@@ -1,4 +1,4 @@
-// Nagi, gardienne du réseau. À l'arrivée d'un élève qui n'a pas encore enquêté, elle panique et court vers lui dans le hall.
+// Ficelle (identifiant interne : nagi), gardienne du réseau. À l'arrivée d'un élève qui n'a pas encore enquêté, elle panique et court vers lui dans le hall.
 import { el, dialogue } from '../noyau/ui.js';
 import { chemin, grille } from '../noyau/navigation.js';
 const PLACE = { x: -2.5, z: -7.6, ry: 0.2 }, VITESSE = 5.6;
@@ -6,10 +6,10 @@ const PLACE = { x: -2.5, z: -7.6, ry: 0.2 }, VITESSE = 5.6;
 export function creerNagi(campus, { reussi, entrer, conduire }) {
   const ch = campus.personnage({ kind: 'animal', species: 'chat', fur: 0, markings: 'aucune', eyes: 1, expr: 'joyeux', outfit: 'happi', outfitColor: '#25b5a8', hat: 'aucun', extra: 'aucun', tails: 1 }); if (!ch) return { chezElle() {}, dansLeLabo() {} };
   const p = { x: PLACE.x, z: PLACE.z, ry: PLACE.ry }, J = campus.joueur; let etat = 'attente', debut = 0, route = [], calcul = 0, cris = 0, labo = null, bulle = null, bavarde = 0;
-  // La bulle suit Nagi : elle est posée sur un point mobile.
+  // La bulle suit Ficelle : elle est posée sur un point mobile.
   const b = el('button', { class: 'imc-bulle', type: 'button', tabindex: '-1', onclick: () => alerte() }); b.hidden = true; Object.assign(b.style, { zIndex: 9, borderColor: '#e2557b', borderWidth: '3px', fontSize: '16.5px' }); campus.page(b); const v = new campus.T.Vector3();
   const crier = (t, s) => { b.textContent = t; bulle = s; };
-  const it = campus.interaction({ id: 'nagi', x: p.x, z: p.z, rayon: 2.1, texte: 'Écouter l’alerte de Nagi', icone: '📣', action: () => (labo ? parlerLabo() : alerte()) }); it.dynamic = true;
+  const it = campus.interaction({ id: 'nagi', x: p.x, z: p.z, rayon: 2.1, texte: 'Écouter l’alerte de Ficelle', icone: '📣', action: () => (labo ? parlerLabo() : alerte()) }); it.dynamic = true;
   const mur = campus.obstacle({ t: 'c', x: p.x, z: p.z, r: 0.32 });
   function poser() { ch.root.position.set(p.x, etat === 'appel' && !labo ? Math.abs(Math.sin(cris * 9)) * 0.22 : 0, p.z); ch.root.rotation.y = p.ry; it.x = mur.x = p.x; it.z = mur.z = p.z; if (it.hit) { it.hit.position.x = p.x; it.hit.position.z = p.z; it.hit.updateMatrixWorld(); } }
   const versJoueur = () => Math.atan2(J.pos.x - p.x, J.pos.z - p.z), dHall = () => Math.max(Math.abs(J.pos.x) - 9, J.pos.z - 11, -11 - J.pos.z, 0);
@@ -40,11 +40,11 @@ export function creerNagi(campus, { reussi, entrer, conduire }) {
   });
   function alerte() {
     const fait = reussi(); if (etat === 'attente') etat = 'calme';
-    const d = dialogue({ titre: fait ? 'Merci pour ton aide !' : 'Alerte au Campus !', sousTitre: 'Nagi, gardienne du réseau', largeur: 520, couleur: '#25b5a8', surFermeture: () => { if (etat !== 'calme') calmer(); } }, el('p', { class: 'imc-dit' }, fait ? 'Grâce à toi, la bonne annonce est affichée. Frissou a d’autres défis pour toi au Cyber Lab !' : 'Le site du campus annonce que la fête est annulée… et personne n’a validé ce message ! Viens m’aider au Cyber Lab, il est entre le labo NSI et le fablab.'),
+    const d = dialogue({ titre: fait ? 'Merci pour ton aide !' : 'Alerte au Campus !', sousTitre: 'Ficelle, gardienne du réseau', largeur: 520, couleur: '#25b5a8', surFermeture: () => { if (etat !== 'calme') calmer(); } }, el('p', { class: 'imc-dit' }, fait ? 'Grâce à toi, la bonne annonce est affichée. Frissou a d’autres défis pour toi au Cyber Lab !' : 'Le site du campus annonce que la fête est annulée… et personne n’a validé ce message ! Viens m’aider au Cyber Lab, il est entre le labo NSI et le fablab.'),
       el('div', { class: 'imc-rang' }, el('button', { class: 'imc-b leger', type: 'button', onclick: () => d.fermer() }, 'Plus tard'), el('button', { class: 'imc-b', type: 'button', onclick: () => { d.fermer(); conduire(); } }, 'M’y conduire'), el('button', { class: 'imc-b fort', type: 'button', onclick: () => { d.fermer(); entrer(); } }, 'On y va !')));
     d.corps.querySelector('.fort').focus();
   }
   const parlerLabo = () => crier(reussi() ? 'Tout est rentré dans l’ordre. Merci !' : 'Le poste 1 est là ! Trois messages t’attendent.', 7);
   poser();
-  return { dansLeLabo(x, z, ry) { labo = { x, z }; if (etat !== 'attente') etat = 'calme'; ch.mode = 'walk'; pose('idle'); Object.assign(p, { x, z, ry }); mur.r = 0.32; it.label = 'Parler à Nagi'; bulle = 0; poser(); if (!reussi()) parlerLabo(); }, chezElle() { if (!labo) return; labo = null; it.label = 'Écouter Nagi'; Object.assign(p, PLACE); if (etat === 'attente') etat = 'calme'; bulle = 0; poser(); }, dire: crier, get etat() { return etat; }, get position() { return { ...p }; } };
+  return { dansLeLabo(x, z, ry) { labo = { x, z }; if (etat !== 'attente') etat = 'calme'; ch.mode = 'walk'; pose('idle'); Object.assign(p, { x, z, ry }); mur.r = 0.32; it.label = 'Parler à Ficelle'; bulle = 0; poser(); if (!reussi()) parlerLabo(); }, chezElle() { if (!labo) return; labo = null; it.label = 'Écouter Ficelle'; Object.assign(p, PLACE); if (etat === 'attente') etat = 'calme'; bulle = 0; poser(); }, dire: crier, get etat() { return etat; }, get position() { return { ...p }; } };
 }

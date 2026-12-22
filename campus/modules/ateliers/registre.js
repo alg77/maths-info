@@ -14,6 +14,7 @@ export default [
     { id: 'labo-encodages', titre: 'Cyber Lab, Les huit lampes', icone: '💡', statut: 'pret', libre: true, page: 'ateliers/labo-encodages/' },
     { id: 'centre-securite', titre: 'Cyber Lab, Centre de sécurité', icone: '🚨', statut: 'pret', libre: true, page: 'ateliers/centre-securite/' },
     { id: 'labo-investigation', titre: 'Cyber Lab, La photo des lanternes', icone: '🔍', statut: 'pret', libre: true, page: 'ateliers/labo-investigation/' },
+    { id: 'voyage-paquet', titre: 'Cyber Lab, Le voyage du paquet', icone: '📮', statut: 'pret', libre: true, page: 'ateliers/voyage-paquet/' },
   ] : []),
   { id: 'hiragana', titre: 'Atelier des hiragana', icone: 'あ', statut: 'pret', libre: true, page: 'ateliers/hiragana/' },
 

@@ -59,7 +59,7 @@ export function installer(campus, { guide } = {}) {
   const fiches = CONCOURS.filter((c) => c.visible);
   if (fiches.length) { O.poser(9.1, 0, 2.2, -Math.PI / 2, monde.forme('Box', [1.3, 1, 0.6], M.bord, [0, 0.5, 0]), monde.forme('Box', [1.4, 0.03, 0.03], lueur, [0, 1.01, 0.3]), monde.forme('Box', [0.3, 0.34, 0.3], monde.matiere('#ffd27a', { lueur: '#f2a33c', force: 0.4 }), [0, 1.2, 0]), O.tableau(enseigne('Concours', '大会'), 1.9, 0.6, [0, 2.1, 0.02])); monde.bloc(8.7, 9.6, 1.5, 2.9); monde.interaction({ id: 'concours', x: 7.8, z: 2.2, rayon: 1.6, texte: 'Borne des concours', icone: '🏆', salle: 'jardin', action: () => ouvrirConcours(fiches) }); }
 
-  // ---- Frissou et Nagi
+  // ---- Frissou et Ficelle
   const K = creerKori(monde), koriPos = [1.9, -2.6]; K.racine.position.set(koriPos[0], 0, koriPos[1]); K.racine.rotation.y = -0.25; K.racine.scale.setScalar(1.12); O.ajouter(K.racine); monde.mur(...koriPos, 0.42);
   const bulleK = campus.bulle(X + koriPos[0], 1.95, Z + koriPos[1], () => parlerKori()), kori = { dire: (t, s = 8) => { bulleK.dire(t, s); K.saluer(); } };
   monde.interaction({ id: 'kori', x: koriPos[0], z: koriPos[1] + 0.9, rayon: 1.6, texte: 'Parler à Frissou', icone: '🐧', salle: 'jardin', action: () => parlerKori() });
@@ -85,9 +85,10 @@ export function installer(campus, { guide } = {}) {
 
 /** Fiches d'information. Rien n'est inventé : un champ non rempli n'apparaît pas. */
 function ouvrirConcours(fiches) {
-  dialogue({ titre: 'Les concours', sousTitre: '大会 · Competitions', largeur: 620, couleur: TURQUOISE }, el('p', { class: 'imc-note' }, 'Ces concours sont indépendants des missions du Cyber Lab.'), fiches.map((c) => {
-    const infos = [['Pour qui', c.public], ['Quand', c.dates], ['À savoir', c.note]].filter((x) => x[1]), lien = /^https:\/\//.test(c.lien || '') ? c.lien : '';
-    return el('div', { class: 'imc-fiche', 'data-concours': c.id }, el('b', {}, c.titre), infos.length ? el('dl', { class: 'imc-cartel' }, infos.flatMap(([a, b]) => [el('dt', {}, a), el('dd', {}, b)])) : el('small', {}, 'Informations bientôt disponibles.'), lien ? el('a', { class: 'imc-b', href: lien, target: '_blank', rel: 'noopener noreferrer' }, 'Site officiel') : null);
+  const jour = new Date().toLocaleDateString('fr-CA'), tour = (c) => (c.tours || []).find(([, a, z]) => jour >= a && jour <= z), etat = (c) => (c.tours ? (tour(c) ? 0 : jour > c.tours.at(-1)[2] ? 2 : 1) : c.fin && jour > c.fin ? 2 : c.debut && jour >= c.debut ? 0 : 1), quand = (c) => { const t = (c.tours || []).find(([, , z]) => jour <= z); return t ? `${t[0]} : ${t[3]}` : ''; }, couleurs = [['#d5f1ee', '#0b5f5f'], ['#dfe9f8', '#17335c'], ['#eceef2', '#4a5160']];
+  dialogue({ titre: 'Les concours', sousTitre: '大会 · Competitions', largeur: 620, couleur: TURQUOISE }, el('p', { class: 'imc-note' }, 'Ces concours sont indépendants des missions du Cyber Lab.'), [...fiches].sort((a, b) => etat(a) - etat(b)).map((c) => {
+    const infos = [['Pour qui', c.public], ['Quand', c.dates || quand(c)], ['À savoir', c.note]].filter((x) => x[1]), e = etat(c), liens = (c.liens || []).filter(([, u]) => /^https:\/\//.test(u));
+    return el('div', { class: 'imc-fiche', 'data-concours': c.id }, el('b', {}, c.titre, ' ', el('span', { style: { display: 'inline-block', marginLeft: '6px', padding: '2px 11px', borderRadius: '99px', fontSize: '14px', background: couleurs[e][0], color: couleurs[e][1] } }, [tour(c) ? `${tour(c)[0]} en cours` : c.enCours || 'En ce moment', 'À venir', 'Terminé'][e])), infos.length ? el('dl', { class: 'imc-cartel' }, infos.flatMap(([a, b]) => [el('dt', {}, a), el('dd', {}, b)])) : el('small', {}, 'Informations bientôt disponibles.'), c.details ? el('details', { style: { margin: '4px 0 10px' } }, el('summary', { style: { cursor: 'pointer', fontWeight: 800, padding: '11px 0' } }, 'Comment ça marche ?'), c.details.map(([a, b]) => el('p', { style: { margin: '0 0 10px' } }, el('b', { style: { display: 'block' } }, a), b))) : null, liens.length ? el('div', { class: 'imc-rang' }, liens.map(([t, u]) => el('a', { class: 'imc-b', href: u, target: '_blank', rel: 'noopener noreferrer' }, t))) : null);
   }));
 }
 

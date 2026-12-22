@@ -38,9 +38,9 @@ export async function installerLieux(monde, { evenements }) {
   const pnj = monde.personnage({ kind: 'animal', species: 'loutre', fur: 0, markings: 'aucune', eyes: 1, expr: 'joyeux', outfit: 'happi', outfitColor: '#7e2f3c', hat: 'aucun', extra: 'aucun', tails: 1 });
   if (pnj) { pnj.root.position.set(-4.6, 0, -8.55); pnj.root.rotation.y = 0.35; monde.animer((dt) => pnj.update?.(dt)); monde.mur(-4.6, -8.55, 0.35); }
   const bulle = monde.bulle(-4.6, 2.15, -8.55, () => parler());
-  monde.interaction({ id: 'accueil', x: -4.6, z: -6.4, rayon: 1.6, texte: 'Parler à Kawa, à l’accueil', icone: '💬', action: () => parler() });
+  monde.interaction({ id: 'accueil', x: -4.6, z: -6.4, rayon: 1.6, texte: 'Parler à Clapotis, à l’accueil', icone: '💬', action: () => parler() });
   function parler() {
-    const d = dialogue({ titre: 'Kawa, à l’accueil', sousTitre: '受付 · Comptoir d’information', largeur: 520 }, el('p', { class: 'imc-dit' }, eleve() ? `Bonjour ${eleve().prenom} ! Que cherches-tu ?` : 'Bonjour ! Que cherches-tu ?'),
+    const d = dialogue({ titre: 'Clapotis, à l’accueil', sousTitre: '受付 · Comptoir d’information', largeur: 520 }, el('p', { class: 'imc-dit' }, eleve() ? `Bonjour ${eleve().prenom} ! Que cherches-tu ?` : 'Bonjour ! Que cherches-tu ?'),
       el('div', { class: 'imc-grille' }, [['📋 Les activités', ouvrirTableau], ['🗺️ Le plan du campus', () => monde.ouvrirCarte()], ['🖼️ Le musée', () => musee.entrer()], ['🚪 Mon atelier', () => atelier.entrer()], ['📖 Mon journal', () => ouvrirJournal()], ['🐾 La visite guidée', () => visite(0)]].map(([t, f]) => el('button', { class: 'imc-b', onclick: () => { d.fermer(); f(); } }, t))));
   }
   const ouvrirJournal = () => document.getElementById('bPass')?.click();
@@ -81,7 +81,7 @@ export async function installerLieux(monde, { evenements }) {
     () => { guide.conduire({ nom: 'mon atelier', x: PORTE.x, z: PORTE.z + 1.2 }); etape('Ton atelier', 'C’est ta pièce : meubles, trophées et créations validées. Personne d’autre ne peut y entrer.', [passer(), suivant()], () => atelier.estDedans); },
   ];
   function visite(k) { n = k; ETAPES[k](); }
-  function finir() { fermerVisite('faite'); monde.message('Visite terminée. Kawa peut te la refaire à l’accueil.', '🎉', 5000); }
+  function finir() { fermerVisite('faite'); monde.message('Visite terminée. Clapotis peut te la refaire à l’accueil.', '🎉', 5000); }
 
   // ---- arrivée : mission prioritaire (mode séance) ou proposition de visite, jamais les deux
   (async () => {
@@ -89,7 +89,7 @@ export async function installerLieux(monde, { evenements }) {
     if (eleve() && session.estActif()) { try { prio = (await journal.accueil()).missions.find((m) => m.prioritaire); } catch { /* hors ligne */ } repeindre(); }
     for (const id of evenements()) if (id !== 'matsuri') dansFestival(id);
     if (prio && activite(prio.activite)) { const a = activite(prio.activite); etape('À faire maintenant', `${a.icone} ${a.titre}${prio.consigne ? ' : ' + prio.consigne : ''}`, [b('Plus tard', () => fermerVisite()), el('a', { class: 'imc-b fort', href: lienActivite(a, prio.detail) }, 'Commencer')]); }
-    else if (!profils.lire('visite', null) && Object.keys(profils.lire('stamps', {}) || {}).length < 3) etape('Nouveau ici ?', 'Kawa te fait visiter en deux minutes.', [b('Non merci', () => fermerVisite('passee')), b('Commencer la visite', () => visite(0), true)]);
+    else if (!profils.lire('visite', null) && Object.keys(profils.lire('stamps', {}) || {}).length < 3) etape('Nouveau ici ?', 'Clapotis te fait visiter en deux minutes.', [b('Non merci', () => fermerVisite('passee')), b('Commencer la visite', () => visite(0), true)]);
     if (!carte && !monde.estOccupe()) bulle.dire('Bonjour ! Le tableau est derrière moi.', 5);
   })();
   function dansFestival(id) { // une vraie participation : rester deux minutes dans le campus décoré

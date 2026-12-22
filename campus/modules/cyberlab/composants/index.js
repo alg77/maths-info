@@ -12,4 +12,5 @@ import { chronologie } from './chronologie.js';
 import { classer } from './classer.js';
 import { prioriser } from './prioriser.js';
 import { inspecter } from './inspecter.js';
-export const COMPOSANTS = { trier, surligner, choisir, cesar, frequences, octet, texte, 'carte-reseau': carteReseau, chronologie, classer, prioriser, inspecter };
+import { routage } from './routage.js';
+export const COMPOSANTS = { trier, surligner, choisir, cesar, frequences, octet, texte, 'carte-reseau': carteReseau, chronologie, classer, prioriser, inspecter, routage };

@@ -5,5 +5,5 @@ export const ANGLAIS = {
   'École d’échecs': 'Chess School', 'Festival des cœurs': 'Hearts Festival',
   'Solides et paper toys': 'Solids & Paper Toys', 'Créations géométriques': 'Geometric Art', 'Galerie Pixel Art': 'Pixel Art Gallery', 'Galerie des lanternes': 'Lantern Gallery',
   'Projets NSI': 'Computer Science Projects', 'Exposition temporaire': 'Temporary Exhibition', 'Archives des années passées': 'Archives',
-  'Sakura Cyber Lab': 'Cybersecurity Centre', 'Bureau des communications': 'Communications Office', 'Cabinet de cryptographie': 'Cryptography Room', 'Labo des encodages': 'Encoding Lab', 'Centre de sécurité': 'Security Operations', 'Labo d’investigation': 'Digital Forensics Lab', 'Concours': 'Competitions',
+  'Sakura Cyber Lab': 'Cybersecurity Centre', 'Bureau des communications': 'Communications Office', 'Cabinet de cryptographie': 'Cryptography Room', 'Labo des encodages': 'Encoding Lab', 'Centre de sécurité': 'Security Operations', 'Labo d’investigation': 'Digital Forensics Lab', 'Salle réseau': 'Network Room', 'Concours': 'Competitions',
 };

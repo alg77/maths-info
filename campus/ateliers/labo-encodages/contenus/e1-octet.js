@@ -25,7 +25,7 @@ export default {
       roles: { lampes: 'nomme les lampes allumées', calcul: 'additionne leurs valeurs', decision: 'écrit le résultat' },
       donnees: { octets: ['01001011'], nombre: true, champ: 'Le nombre' }, solution: { texte: '75' }, retours: { juste: '64 + 8 + 2 + 1 = 75.', faux: 'Additionne seulement les lampes allumées.' },
       indices: ['Un 1 est une lampe allumée, un 0 une lampe éteinte.', 'Écris 128, 64, 32, 16, 8, 4, 2, 1 au-dessus des chiffres.', 'Les lampes 64 et 8 sont allumées. Il en reste deux, à droite.', '64 + 8 + 2 + 1 = 75.'],
-      suite: 'Et 75, dans le tableau des lettres, c’est le K… comme Kawa !',
+      suite: 'Et 75, dans le tableau des lettres, c’est le K… comme Koala !',
     },
     {
       id: 'mot', type: 'texte', objectif: 'coder-lettres', fragment: '1', titre: 'Décoder un mot', consigne: 'Quatre octets, quatre lettres. Trouve chaque nombre, puis cherche la lettre dans le tableau.',

@@ -38,6 +38,11 @@ const REGLES = {
     const mauvaises = e.solution.exclues.filter((k) => l.includes(k)), ordre = mauvaises.length ? [] : e.solution.avant.filter(([a, b]) => l.indexOf(a) > l.indexOf(b)).map((x) => x.join('-')), k = [...mauvaises, ...ordre];
     return { complet, details: k.length ? k.map((c) => ({ cle: c, juste: false, retour: e.retours[c] })) : [{ cle: 'plan', juste: true, retour: e.retours.juste }] };
   },
+  /** Routes à tracer. solution : { carte: 'a-b-c' }, la plus rapide ; retours : { carte: [juste, faux] }. */
+  routage(e, r) {
+    const cles = Object.keys(e.solution), complet = cles.every((k) => String(r?.[k] || '').split('-').at(-1) === e.donnees.arrivee && r[k] !== e.donnees.arrivee);
+    return { complet, details: complet ? cles.map((k) => ({ cle: k, juste: r[k] === e.solution[k], retour: e.retours[k][r[k] === e.solution[k] ? 0 : 1] })) : [], message: 'Amène le paquet jusqu’à l’arrivée sur chaque carte.' };
+  },
   /** Mot ou nombre à écrire. solution : { texte }, sans accents ni espaces. */
   texte: (e, r) => seule(r?.texte, r?.texte === e.solution.texte, e, 'Écris ta réponse avant de vérifier.'),
   /** Roue de César. solution : { texte } ou, pour casser le code, { cle }. */

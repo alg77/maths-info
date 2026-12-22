@@ -1,0 +1,82 @@
+// Mission « Le voyage du paquet » (3e à Terminale). Réseau, adresses et temps de trajet fictifs.
+export default {
+  id: 'paquet-perdu', version: '1.0.0', statut: 'pret', niveau: 1, titre: 'Le voyage du paquet', sousTitre: 'Réseau', guide: 'nagi',
+  niveaux: ['3e', '2de', '1re', 'Tle'], prerequis: [], duree: [15, 20], difficulte: 2,
+  objectifs: [
+    { id: 'lire-adresse', libelle: 'Lire une adresse IP et trouver son réseau' },
+    { id: 'comprendre-dns', libelle: 'Expliquer à quoi sert l’annuaire DNS' },
+    { id: 'choisir-route', libelle: 'Trouver la route la plus rapide, même en cas de panne' },
+    { id: 'suivre-paquets', libelle: 'Raconter le trajet d’une image découpée en paquets' },
+  ],
+  competences: ['Identifier des machines sur un réseau', 'Trouver un plus court chemin dans un graphe', 'Décrire la transmission de données par paquets'],
+  modes: ['entrainement', 'mission'], tentatives: { aideApres: 2 }, validation: 'auto',
+  recompense: { palier: 2, tampon: { titre: 'Facteur du réseau', jp: '配達', icone: '📮' } },
+  roles: [{ id: 'lecture', icone: '🔎', nom: 'Lecture' }, { id: 'carte', icone: '🗺️', nom: 'Carte du réseau' }, { id: 'decision', icone: '⚖️', nom: 'Décision et justification' }],
+  intro: { dit: 'Le labo NSI doit envoyer l’affiche de la fête à l’écran du café, mais rien n’arrive ! Il faut une bonne adresse, une bonne route et des paquets au complet. Tu m’aides à livrer l’affiche ?' },
+  aide: { type: 'memo', titre: '📮 Mémo du facteur', lignes: [['Adresse IP', 'Quatre nombres de 0 à 255, séparés par des points. Elle désigne un appareil sur un réseau.'], ['Réseaux du campus', 'Ici, les trois premiers nombres désignent le réseau, le dernier désigne l’appareil. Ailleurs, la coupure peut se faire à un autre endroit.'], ['DNS', 'L’annuaire du réseau. On lui donne un nom facile à retenir, il répond par une adresse IP.'], ['Routeur', 'Un appareil qui relie des réseaux et fait passer les paquets au suivant.'], ['Paquet', 'Un petit morceau du fichier envoyé, avec un numéro et l’adresse d’arrivée.'], ['ms', 'Milliseconde. Il y en a 1 000 dans une seconde.']] },
+  etapes: [
+    {
+      id: 'adresses', type: 'classer', objectif: 'lire-adresse', fragment: '8', titre: 'Trier les adresses', consigne: 'Les adresses du labo NSI commencent par 192.168.10, celles du café par 192.168.20. Range chaque adresse.',
+      roles: { lecture: 'lit chaque nombre à voix haute', carte: 'repère le réseau', decision: 'choisit et justifie' },
+      donnees: { choix: [['labo', 'Labo NSI'], ['cafe', 'Café'], ['impossible', 'Impossible']], phrases: [{ id: 'a1', texte: '192.168.10.7' }, { id: 'a2', texte: '192.168.20.7' }, { id: 'a3', texte: '192.168.20.300' }, { id: 'a4', texte: '192.168.20.10' }, { id: 'a5', texte: '192.168.10' }] },
+      solution: { a1: 'labo', a2: 'cafe', a3: 'impossible', a4: 'cafe', a5: 'impossible' },
+      retours: { a1: '192.168.10.7 : appareil 7 du labo NSI.', a2: '192.168.20.7 : appareil 7 du café. Même dernier nombre, mais un autre réseau.', a3: '192.168.20.300 : impossible, chaque nombre va de 0 à 255.', a4: '192.168.20.10 : appareil 10 du café. C’est le troisième nombre qui compte ici.', a5: '192.168.10 : impossible, il manque le quatrième nombre.' },
+      indices: ['Une adresse complète contient quatre nombres.', 'Chaque nombre tient sur un octet : il ne dépasse pas 255.', 'Pour trouver le réseau, regarde le troisième nombre, pas le dernier.', 'Labo : 192.168.10.7. Café : 192.168.20.7 et 192.168.20.10. Impossibles : 192.168.20.300 et 192.168.10.'],
+      suite: 'Tu sais lire une adresse. Mais laquelle est celle de l’écran du café ?',
+    },
+    {
+      id: 'dns', type: 'choisir', objectif: 'comprendre-dns', fragment: '0', titre: 'Demander à l’annuaire', consigne: 'Personne ne retient toutes les adresses. Lis l’annuaire DNS du campus, puis réponds.',
+      roles: { lecture: 'lit l’annuaire', carte: 'cherche la bonne ligne', decision: 'répond et justifie' },
+      donnees: {
+        fiches: [{ titre: 'Annuaire DNS', heure: 'Labo NSI', lignes: ['robot.labo.example : 192.168.10.12', 'ecran.labo.example : 192.168.10.30'] }, { titre: 'Annuaire DNS', heure: 'Café', lignes: ['caisse.cafe.example : 192.168.20.12', 'ecran.cafe.example : 192.168.20.31'] }],
+        questions: [
+          { id: 'adresse', texte: 'Quelle adresse faut-il écrire sur les paquets de l’affiche ?', choix: [['e1', '192.168.10.30'], ['e2', '192.168.20.12'], ['e3', '192.168.20.31']] },
+          { id: 'role', texte: 'Que fait l’annuaire DNS ?', choix: [['transporte', 'Il transporte les paquets jusqu’au café'], ['traduit', 'Il donne l’adresse IP qui correspond à un nom'], ['protege', 'Il protège l’affiche avec un mot de passe']] },
+          { id: 'panne', texte: 'L’annuaire tombe en panne, mais tu as noté l’adresse de l’écran. Peux-tu encore envoyer l’affiche ?', choix: [['oui', 'Oui, les paquets ont besoin de l’adresse, pas du nom'], ['non', 'Non, sans annuaire les câbles ne marchent plus'], ['labo', 'Oui, mais seulement à l’intérieur du labo NSI']] },
+        ],
+      },
+      solution: { adresse: 'e3', role: 'traduit', panne: 'oui' },
+      retours: {
+        adresse: { e1: 'C’est bien un écran, mais celui du labo NSI.', e2: 'C’est bien au café, mais c’est la caisse.', e3: 'ecran.cafe.example : c’est l’écran du café, sur le réseau 192.168.20.' },
+        role: { transporte: 'Le transport, c’est le travail des routeurs.', traduit: 'On demande un nom, il répond par une adresse.', protege: 'Un annuaire renseigne, il ne protège rien.' },
+        panne: { oui: 'Quand l’annuaire est en panne, on croit souvent que tout Internet est coupé. En fait, ce sont les noms qui ne marchent plus.', non: 'Les câbles et les routeurs fonctionnent sans l’annuaire.', labo: 'Les routeurs relient toujours les deux réseaux : l’annuaire n’y change rien.' },
+      },
+      indices: ['Cherche un écran, au café.', 'Un annuaire donne un renseignement. Il ne porte pas ton colis.', 'Si tu connais déjà une adresse par cœur, as-tu besoin de l’annuaire ?', 'L’adresse est 192.168.20.31. Le DNS donne l’adresse d’un nom. Avec l’adresse notée, l’envoi reste possible.'],
+      suite: 'Nous avons l’adresse ! Il reste à trouver la route.',
+    },
+    {
+      id: 'route', type: 'routage', objectif: 'choisir-route', fragment: '8', titre: 'Tracer la route', consigne: 'Touche les routeurs un par un, du labo NSI au café. Trouve la route la plus rapide sur chaque carte.',
+      roles: { lecture: 'annonce les temps', carte: 'touche les routeurs', decision: 'compare les totaux' },
+      donnees: {
+        depart: 'labo', arrivee: 'cafe',
+        noeuds: [{ id: 'labo', nom: 'Labo NSI', icone: '💻', x: 11, y: 50 }, { id: 'fablab', nom: 'Fablab', icone: '🛠️', x: 37, y: 20 }, { id: 'jardin', nom: 'Jardin', icone: '🌸', x: 37, y: 80 }, { id: 'hall', nom: 'Hall', icone: '🏮', x: 65, y: 20 }, { id: 'musique', nom: 'Musique', icone: '🎵', x: 65, y: 80 }, { id: 'cafe', nom: 'Café', icone: '🍵', x: 89, y: 50 }],
+        liens: [['labo', 'fablab', 4], ['labo', 'jardin', 2], ['jardin', 'fablab', 1], ['fablab', 'hall', 3], ['jardin', 'musique', 8], ['hall', 'musique', 2], ['hall', 'cafe', 5], ['musique', 'cafe', 2]],
+        cartes: [{ id: 'normale', titre: 'Carte 1 : tout fonctionne' }, { id: 'panne', titre: 'Carte 2 : la liaison entre le fablab et le hall est coupée', coupe: ['fablab', 'hall'] }],
+      },
+      solution: { normale: 'labo-jardin-fablab-hall-musique-cafe', panne: 'labo-jardin-musique-cafe' },
+      retours: { normale: ['Carte 1 : 2 + 1 + 3 + 2 + 2 = 10 ms. La route la plus rapide n’est pas celle qui a le moins d’étapes.', 'Carte 1 : l’affiche arrive, mais il existe une route plus rapide.'], panne: ['Carte 2 : 2 + 8 + 2 = 12 ms. Une liaison est coupée, et le réseau trouve un autre chemin.', 'Carte 2 : l’affiche arrive, mais il existe une route plus rapide.'] },
+      indices: ['Additionne les temps le long de la route, et note le total de chaque essai.', 'Un détour par une liaison très courte peut faire gagner du temps.', 'Pour aller au fablab, compare la route directe et celle qui passe par le jardin. Fais pareil pour aller du hall au café.', 'Carte 1 : labo, jardin, fablab, hall, musique, café, en 10 ms. Carte 2 : labo, jardin, musique, café, en 12 ms.'],
+      suite: 'Dans un vrai réseau, personne ne trace la route à la main : les routeurs échangent des informations et choisissent la suite, étape par étape.',
+    },
+    {
+      id: 'paquets', type: 'chronologie', objectif: 'suivre-paquets', fragment: '0', titre: 'Livrer l’affiche', consigne: 'Raconte tout le voyage de l’affiche, du début à la fin.',
+      roles: { lecture: 'lit chaque événement', carte: 'suit le voyage sur la carte', decision: 'relit l’histoire complète' },
+      donnees: {
+        evenements: [{ id: 'manque', texte: 'Le café n’a pas reçu le paquet 3 : le labo le renvoie.' }, { id: 'decoupe', texte: 'L’affiche est découpée en paquets, avec l’adresse de l’écran sur chacun.' }, { id: 'affiche', texte: 'Le café remet tous les paquets dans l’ordre et affiche l’image.' }, { id: 'nom', texte: 'Le labo demande l’adresse de l’écran à l’annuaire DNS.' }, { id: 'voyage', texte: 'Les paquets passent de routeur en routeur. L’un d’eux se perd.' }],
+        titreRappel: '📓 Carnet de Ficelle', rappel: ['Pour écrire une adresse sur un paquet, il faut la connaître.', 'Les paquets peuvent arriver dans le désordre : leurs numéros permettent de les ranger.', 'Si un paquet manque, on ne renvoie pas toute l’image, seulement ce paquet.'],
+      },
+      solution: ['nom', 'decoupe', 'voyage', 'manque', 'affiche'],
+      retours: { nom: 'D’abord le nom : l’annuaire donne 192.168.20.31.', decoupe: 'L’affiche est découpée, et chaque paquet porte l’adresse et un numéro.', voyage: 'Les paquets voyagent. Ils peuvent prendre des routes différentes.', manque: 'Il manque le paquet 3 : il est renvoyé, lui seul.', affiche: 'Tout est là, dans l’ordre : l’affiche apparaît au café.' },
+      indices: ['Relis les trois étapes que tu viens de réussir : elles suivent le voyage.', 'Que faut-il connaître avant de préparer les paquets ?', 'On ne peut voir qu’un paquet manque qu’après le voyage des autres.', 'Annuaire, découpage, voyage, paquet renvoyé, affichage.'],
+      suite: 'L’affiche est arrivée, entière et dans l’ordre. Quel voyage, en moins d’une seconde !',
+    },
+  ],
+  poste: { ouvrir: 'Allumer l’écran', titre: 'Affiche livrée', texte: 'L’écran du café s’allume : l’affiche de la fête est là, sans un paquet de travers. Ficelle ronronne de fierté.' },
+  bilan: {
+    titres: ['Ce que j’ai compris', 'Les pièges à éviter', 'Pour aller plus loin'],
+    sait: ['Une adresse IP désigne un appareil sur un réseau.', 'Le DNS donne l’adresse qui correspond à un nom.', 'Les routeurs font avancer les paquets de proche en proche.'],
+    ignore: ['Moins d’étapes ne veut pas dire plus rapide.', 'DNS en panne ne veut pas dire câbles coupés.', 'Les paquets n’arrivent pas toujours dans l’ordre.'],
+    ensuite: ['Ajouter une panne sur la carte et chercher une nouvelle route.', 'Trouver la route qui passe par le moins de routeurs.', 'Chercher comment les numéros aident à repérer un paquet perdu.'],
+    question: 'Pour finir, à l’oral : si une liaison du campus est coupée, pourquoi l’affiche peut-elle quand même arriver ?',
+  },
+};

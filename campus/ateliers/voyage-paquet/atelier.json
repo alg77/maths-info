@@ -1,0 +1,11 @@
+{
+  "contrat": 1,
+  "id": "voyage-paquet",
+  "titre": "Salle réseau",
+  "version": "1.0.0",
+  "schema": 1,
+  "entree": "index.html",
+  "niveaux": ["3e", "2de", "1re", "Tle"],
+  "duree": 20,
+  "ressourcesExternes": []
+}
