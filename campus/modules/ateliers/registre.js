@@ -13,6 +13,7 @@ export default [
     { id: 'cabinet-crypto', titre: 'Cyber Lab, Les secrets de César', icone: '🔐', statut: 'pret', libre: true, page: 'ateliers/cabinet-crypto/' },
     { id: 'labo-encodages', titre: 'Cyber Lab, Les huit lampes', icone: '💡', statut: 'pret', libre: true, page: 'ateliers/labo-encodages/' },
     { id: 'centre-securite', titre: 'Cyber Lab, Centre de sécurité', icone: '🚨', statut: 'pret', libre: true, page: 'ateliers/centre-securite/' },
+    { id: 'labo-investigation', titre: 'Cyber Lab, La photo des lanternes', icone: '🔍', statut: 'pret', libre: true, page: 'ateliers/labo-investigation/' },
   ] : []),
   { id: 'hiragana', titre: 'Atelier des hiragana', icone: 'あ', statut: 'pret', libre: true, page: 'ateliers/hiragana/' },
 

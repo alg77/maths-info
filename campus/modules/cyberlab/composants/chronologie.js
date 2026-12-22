@@ -9,5 +9,5 @@ export function chronologie({ etape, reponse, changer, fige }) {
     if (focus) { const ligne = liste.querySelector(`[data-id="${focus}"]`); (ligne.querySelector(`[data-pas="${pas}"]:not([disabled])`) || ligne.querySelector('button:not([disabled])'))?.focus(); }
   }
   dessiner();
-  return { noeud: el('div', {}, liste, dit, d.rappel ? el('details', { class: 'cyb-plan' }, el('summary', {}, '🕰️ Où trouver les heures'), el('ul', {}, d.rappel.map((t) => el('li', {}, t)))) : null), depart: () => [...l], montrer(details) { marques = Object.fromEntries(details.map((x) => [x.cle, x.juste])); dessiner(); } };
+  return { noeud: el('div', {}, liste, dit, d.rappel ? el('details', { class: 'cyb-plan' }, el('summary', {}, d.titreRappel || '🕰️ Où trouver les heures'), el('ul', {}, d.rappel.map((t) => el('li', {}, t)))) : null), depart: () => [...l], montrer(details) { marques = Object.fromEntries(details.map((x) => [x.cle, x.juste])); dessiner(); } };
 }

@@ -13,6 +13,8 @@ const REGLES = {
     const l = Array.isArray(r) ? r : [], n = e.solution.nombre;
     return { complet: l.length === n, details: l.length === n ? l.map((k) => ({ cle: k, juste: e.solution.pertinents.includes(k), retour: e.retours[k] })) : [], message: `Surligne exactement ${n} passages.` };
   },
+  /** Garder n détails d'une image. solution : { nombre, pertinents }, comme pour surligner. */
+  inspecter: (e, r) => ({ ...REGLES.surligner(e, r), message: `Garde ${e.solution.nombre} détails avant de vérifier.` }),
   /** Plusieurs questions à choix unique. solution : { question: reponse }. */
   choisir(e, r) {
     const cles = Object.keys(e.solution), complet = cles.every((k) => r?.[k]);
