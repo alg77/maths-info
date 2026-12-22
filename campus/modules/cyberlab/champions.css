@@ -1,0 +1,16 @@
+/* Panneau « Le coin des champions » */
+#champions .imc-boite{background:#fffaf0}
+.chp-palmares{margin:10px 0 4px;padding:14px 16px 18px;border-radius:20px;color:#fff;background:radial-gradient(circle at 12% 0,rgba(255,224,122,.35),transparent 45%),linear-gradient(120deg,#33142b,#6d2140 60%,#8d3b2f)}
+#champions .chp-palmares h3,#champions .chp-titre{font:900 21px/1.2 var(--f-title,'Zen Maru Gothic',sans-serif);margin:0 0 12px}#champions .chp-titre{margin:20px 0 12px}
+.chp-prix{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.chp-lot{background:linear-gradient(160deg,#fff3c9,#f5cf68);color:#3a2404;border-radius:16px;padding:12px 14px;text-align:center;box-shadow:inset 0 0 0 2px #fff8dd,0 4px 14px rgba(0,0,0,.25)}
+.chp-lot>*{display:block}.chp-lot span{font-size:40px;line-height:1.2}.chp-lot b{font:900 19px/1.25 var(--f-title,'Zen Maru Gothic',sans-serif)}.chp-lot i{font-style:normal;font-weight:800}.chp-lot small{font-size:15px;margin-top:4px}.chp-lot.vide{background:transparent;color:#fff;box-shadow:none;border:2.5px dashed #ffe07a}
+.chp-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;align-items:start}
+.chp-carte{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 5px 18px rgba(61,57,52,.16);padding-bottom:14px;transition:transform .18s}.chp-carte>*{margin-left:16px;margin-right:16px}.chp-carte:hover{transform:translateY(-3px)}
+.chp-carte header{margin:0 0 12px;padding:14px 16px;color:#fff;background:linear-gradient(125deg,var(--a),var(--b));display:flex;gap:14px;align-items:center}.chp-icone{font-size:46px;line-height:1;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+#champions .chp-carte h3{font:900 21px/1.15 var(--f-title,'Zen Maru Gothic',sans-serif);margin:0 0 6px;color:#fff}.chp-etat{display:inline-block;border-radius:99px;padding:2px 12px;font-weight:800;font-size:14.5px;background:#fff;color:#22304a}.chp-etat.e0{background:#ffe07a}.chp-etat.e2{background:#e8e4dd;color:#4a4640}
+.chp-accroche{font-weight:800;font-size:17px;line-height:1.35;margin-top:0;margin-bottom:10px}.chp-info{margin-top:4px;margin-bottom:4px;font-size:15.5px}
+.chp-ceintures{display:flex;gap:5px;margin-bottom:10px}.chp-ceintures span{flex:1;text-align:center;font-size:13px;font-weight:800;color:#22304a;border:1.5px solid #cfc6b4;border-radius:5px;padding:3px 0}
+.chp-carte details{margin-top:6px}.chp-carte summary{cursor:pointer;font-weight:800;padding:10px 0;color:var(--a)}.chp-carte details p{margin:0 0 9px;font-size:15.5px}.chp-carte details b{display:block}
+.chp-liens{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chp-liens a{flex:1 1 auto;display:grid;place-items:center;min-height:46px;padding:6px 14px;border-radius:13px;font-weight:800;font-size:15.5px;text-align:center;text-decoration:none;color:var(--a);background:#fff;border:2px solid var(--a)}.chp-liens a:first-child{background:var(--a);color:#fff}
+.chp-carte.fini header{filter:saturate(.55)}
+@media(prefers-reduced-motion:reduce){.chp-carte{transition:none}.chp-carte:hover{transform:none}}

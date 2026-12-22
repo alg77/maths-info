@@ -8,7 +8,7 @@ import { creerFenetre, parties, estReussi } from './fenetre.js';
 import { creerKori } from './mascotte.js';
 import { creerNagi } from './nagi.js';
 import { lireAnnonce } from './composants/annonce.js';
-import { CONCOURS } from './concours.js';
+import { poserVitrine } from './champions.js';
 
 const L = 11, P = 7.2, H = 4; // demi-largeur, demi-profondeur, hauteur
 
@@ -55,9 +55,8 @@ export function installer(campus, { guide } = {}) {
   const maj = () => { stations.forEach(({ e, S }) => S.maj(estReussi(e.id))); peindreAnnonce(); };
   const fenetre = creerFenetre({ changement: maj, fermeture: (e) => { if (dedans) kori.dire(estReussi(e.id) ? (e === enquete ? 'Regarde le grand écran, c’est ton annonce !' : 'Trop fort ! Un badge de plus dans ton passeport.') : 'Tes réponses sont gardées. Reviens quand tu veux.'); } });
 
-  // ---- borne des concours, à l'écart des missions
-  const fiches = CONCOURS.filter((c) => c.visible);
-  if (fiches.length) { O.poser(9.1, 0, 2.2, -Math.PI / 2, monde.forme('Box', [1.3, 1, 0.6], M.bord, [0, 0.5, 0]), monde.forme('Box', [1.4, 0.03, 0.03], lueur, [0, 1.01, 0.3]), monde.forme('Box', [0.3, 0.34, 0.3], monde.matiere('#ffd27a', { lueur: '#f2a33c', force: 0.4 }), [0, 1.2, 0]), O.tableau(enseigne('Concours', '大会'), 1.9, 0.6, [0, 2.1, 0.02])); monde.bloc(8.7, 9.6, 1.5, 2.9); monde.interaction({ id: 'concours', x: 7.8, z: 2.2, rayon: 1.6, texte: 'Borne des concours', icone: '🏆', salle: 'jardin', action: () => ouvrirConcours(fiches) }); }
+  // ---- le coin des champions : concours et trophées (champions.js, contenu dans concours.js)
+  poserVitrine(monde, { racine: lieu, x: 10.6, z: 2.4, angle: -Math.PI / 2, sombre: true, salle: 'jardin' });
 
   // ---- Frissou et Ficelle
   const K = creerKori(monde), koriPos = [1.9, -2.6]; K.racine.position.set(koriPos[0], 0, koriPos[1]); K.racine.rotation.y = -0.25; K.racine.scale.setScalar(1.12); O.ajouter(K.racine); monde.mur(...koriPos, 0.42);
@@ -81,15 +80,6 @@ export function installer(campus, { guide } = {}) {
   if (calme) stations.forEach(({ S }) => S.animer?.(0.016, 1));
   surCarte(campus, { entrer, conduire, estDedans: () => dedans }); campus.quandRanger(() => fenetre.fermer());
   return { espaces, entrer, sortir, conduire, nagi, ouvrir: (id) => fenetre.ouvrir(espaces.find((e) => e.id === id) || espaces[0]), fermer: fenetre.fermer, get estDedans() { return dedans; }, get annonce() { return annonce; } };
-}
-
-/** Fiches d'information. Rien n'est inventé : un champ non rempli n'apparaît pas. */
-function ouvrirConcours(fiches) {
-  const jour = new Date().toLocaleDateString('fr-CA'), tour = (c) => (c.tours || []).find(([, a, z]) => jour >= a && jour <= z), etat = (c) => (c.tours ? (tour(c) ? 0 : jour > c.tours.at(-1)[2] ? 2 : 1) : c.fin && jour > c.fin ? 2 : c.debut && jour >= c.debut ? 0 : 1), quand = (c) => { const t = (c.tours || []).find(([, , z]) => jour <= z); return t ? `${t[0]} : ${t[3]}` : ''; }, couleurs = [['#d5f1ee', '#0b5f5f'], ['#dfe9f8', '#17335c'], ['#eceef2', '#4a5160']];
-  dialogue({ titre: 'Les concours', sousTitre: '大会 · Competitions', largeur: 620, couleur: TURQUOISE }, el('p', { class: 'imc-note' }, 'Ces concours sont indépendants des missions du Cyber Lab.'), [...fiches].sort((a, b) => etat(a) - etat(b)).map((c) => {
-    const infos = [['Pour qui', c.public], ['Quand', c.dates || quand(c)], ['À savoir', c.note]].filter((x) => x[1]), e = etat(c), liens = (c.liens || []).filter(([, u]) => /^https:\/\//.test(u));
-    return el('div', { class: 'imc-fiche', 'data-concours': c.id }, el('b', {}, c.titre, ' ', el('span', { style: { display: 'inline-block', marginLeft: '6px', padding: '2px 11px', borderRadius: '99px', fontSize: '14px', background: couleurs[e][0], color: couleurs[e][1] } }, [tour(c) ? `${tour(c)[0]} en cours` : c.enCours || 'En ce moment', 'À venir', 'Terminé'][e])), infos.length ? el('dl', { class: 'imc-cartel' }, infos.flatMap(([a, b]) => [el('dt', {}, a), el('dd', {}, b)])) : el('small', {}, 'Informations bientôt disponibles.'), c.details ? el('details', { style: { margin: '4px 0 10px' } }, el('summary', { style: { cursor: 'pointer', fontWeight: 800, padding: '11px 0' } }, 'Comment ça marche ?'), c.details.map(([a, b]) => el('p', { style: { margin: '0 0 10px' } }, el('b', { style: { display: 'block' } }, a), b))) : null, liens.length ? el('div', { class: 'imc-rang' }, liens.map(([t, u]) => el('a', { class: 'imc-b', href: u, target: '_blank', rel: 'noopener noreferrer' }, t))) : null);
-  }));
 }
 
 /** Ajoute le Cyber Lab à la carte du campus, qui ne connaît que ses pièces d'origine : une tuile et une étiquette. */

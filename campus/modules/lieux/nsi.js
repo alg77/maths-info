@@ -1,6 +1,7 @@
 // Poste « POO » du labo NSI, à côté du poste SQL. Le laboratoire s'ouvre par-dessus le campus, comme SQL.
 import { el } from '../noyau/ui.js';
 import { EDITION } from '../noyau/stockage.js';
+import { poserVitrine } from '../cyberlab/champions.js';
 export function installerLaboNsi(monde, C) {
   const c = document.createElement('canvas'); c.width = 512; c.height = 160; const x = c.getContext('2d'), T = monde.T, ctx = C.ctx, sobre = EDITION === 'eleves';
   x.fillStyle = '#2f2b28'; x.beginPath(); x.roundRect ? x.roundRect(4, 4, 504, 152, 28) : x.rect(4, 4, 504, 152); x.fill(); x.textAlign = 'center'; x.fillStyle = '#ffd9e4'; x.font = '900 54px sans-serif'; x.fillText('🧩 POO', 256, 76); x.fillStyle = '#dff0da'; x.font = '700 30px sans-serif'; x.fillText('Classes et objets', 256, 126);
@@ -17,5 +18,6 @@ export function installerLaboNsi(monde, C) {
     document.body.append(boite); addEventListener('keydown', touche, true); setTimeout(() => cadre.focus(), 300);
   }
   monde.interaction({ id: 'pc-poo', x: 7.75, z: -26.6, rayon: 1.7, texte: 'Ordinateur : Programmation objet (POO)', icone: '🧩', salle: 'nsi', action: ouvrir }); monde.quandRanger(fermer);
+  poserVitrine(monde, { x: -11.48, z: -24.7, angle: Math.PI / 2, salle: 'nsi' });
   return { ouvrir, fermer };
 }
