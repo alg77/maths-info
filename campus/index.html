@@ -4743,7 +4743,35 @@ G1 X80 Y50 E4.0
   st("#choixNiveau").textContent="Choisis Collège ou Lycée avant d’entrer.";
   st("#niveauBox button").focus();st("#niveauBox").scrollIntoView({block:"center"});return
  }
- let n=_t.get(gr),e=st("#pname").value.trim()||n.name;Rs=Cu.cfg,Ke.set("avatar",Rs),en&&(nn.niveau=Po(nn),Ru()),_t.update(gr,{name:e,kids:en?!1:st("#kidsMode").checked,avatar:Us(Rs),icon:Lf,portrait:jc(Rs)||n.portrait}),pe.setAvatar(Rs),Cu.destroy(),Cu=null,st("#welcome").remove(),st("#hud").classList.remove("hidden"),ya=!0,wo("chime"),pe.applyKids?.(),Ce(en?`Bienvenue${e?", "+e:""} ! Niveau ${js[Po(nn)].label.toLowerCase()} : ouvre la carte pour voir les salles.`:`Bienvenue${e?", "+e:""} ! Momiji t'attend \xE0 droite de l'entr\xE9e.`,en?"\u{1F3EB}":"\u{1F338}",4200),Pu||setTimeout(()=>Ce("Z Q S D pour marcher \xB7 glisse la souris pour regarder \xB7 E pour interagir","\u{1F3AE}",5e3),1800),ni.domElement.focus?.(),Pu&&X_(pe,{trigger:Il,nearest:()=>An,openMap:()=>gl(pe),openPassport:()=>pe.openPassport(),toggleEmotes:()=>pe.toggleEmotes(),kidsGames:()=>pe.kidsGames()})};{let n=sessionStorage.getItem("campus.pick");n&&_t.get(n)&&(sessionStorage.removeItem("campus.pick"),Wy(n))}})();
+ let n=_t.get(gr),e=st("#pname").value.trim()||n.name;Rs=Cu.cfg,Ke.set("avatar",Rs),en&&(nn.niveau=Po(nn),Ru()),_t.update(gr,{name:e,kids:en?!1:st("#kidsMode").checked,avatar:Us(Rs),icon:Lf,portrait:jc(Rs)||n.portrait}),pe.setAvatar(Rs),Cu.destroy(),Cu=null,st("#welcome").remove(),st("#hud").classList.remove("hidden"),ya=!0,wo("chime"),pe.applyKids?.(),Ce(en?`Bienvenue${e?", "+e:""} ! Niveau ${js[Po(nn)].label.toLowerCase()} : ouvre la carte pour voir les salles.`:`Bienvenue${e?", "+e:""} ! Momiji t'attend \xE0 droite de l'entr\xE9e.`,en?"\u{1F3EB}":"\u{1F338}",4200),Pu||setTimeout(()=>Ce("Z Q S D pour marcher \xB7 glisse la souris pour regarder \xB7 E pour interagir","\u{1F3AE}",5e3),1800),ni.domElement.focus?.(),Pu&&X_(pe,{trigger:Il,nearest:()=>An,openMap:()=>gl(pe),openPassport:()=>pe.openPassport(),toggleEmotes:()=>pe.toggleEmotes(),kidsGames:()=>pe.kidsGames()})};// Carte Campus : un pseudo d'affichage, sans connexion ni restauration de données.
+{
+ const carte=location.hash.match(/^#carte=([^&]{1,180})$/);
+ let pseudo='';
+ if(carte){
+  try{pseudo=decodeURIComponent(carte[1]).normalize('NFC')}catch{}
+  try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}
+ }
+ const reprise=sessionStorage.getItem('campus.pick');
+ if(en && /^[\p{L}\d][\p{L}\d _-]{2,17}$/u.test(pseudo) && pseudo===pseudo.trim()
+     && !sessionStorage.getItem('imc.session') && !localStorage.getItem('imc.session')){
+  sessionStorage.removeItem('campus.pick');
+  const correspondances=_t.list().filter(p=>!p.recovery&&!p.eleve&&p.name?.normalize('NFC').toUpperCase()===pseudo.toUpperCase());
+  if(correspondances.length>1){
+   st('#migNote').textContent='Plusieurs personnages portent ce pseudo. Choisis le tien.';
+  }else{
+   const profil=correspondances[0]||_t.add(pseudo,'🦊');
+   zf(); Wy(profil.id);
+   const aide=document.createElement('p');
+   aide.className='small';aide.id='imcCarte';
+   aide.textContent=correspondances.length?'Carte reconnue sur cet appareil. Vérifie ton personnage avant d’entrer.':'Pseudo de ta carte renseigné. Choisis ton niveau et ton personnage.';
+   st('#pname').after(aide);
+   st('#wBack').addEventListener('click',()=>aide.remove(),{once:true});
+  }
+ }else if(reprise&&_t.get(reprise)){
+  sessionStorage.removeItem('campus.pick');Wy(reprise);
+ }
+}
+})();
 </script>
 <script type="module" src="modules/chargeur.js"></script>
 </body>

@@ -12,7 +12,14 @@ export function etat(c, jour = jourISO()) {
   if (debut && jour >= debut) { const n = fin ? ecart(jour, fin) : 99; return { rang: 0, texte: n <= 10 && !c.enCours ? (n ? `Plus que ${n} jour${n > 1 ? 's' : ''} !` : 'Dernier jour !') : t ? `${t[0]} en cours` : c.enCours || 'En ce moment', quand }; }
   const n = debut ? ecart(jour, debut) : 0; return { rang: 1, texte: n > 0 && n <= 45 ? dans(n) : 'À venir', quand };
 }
-const tries = () => fiches.map((c) => ({ c, e: etat(c) })).sort((a, b) => a.e.rang - b.e.rang);
+// Les échéances les plus proches passent en premier, y compris entre deux tours.
+export function tries(jour = jourISO()) {
+  return fiches.map(c => {
+    const e = etat(c, jour), tour = c.tours?.find(([, , fin]) => jour <= fin);
+    const date = e.rang === 0 ? (tour?.[2] || c.fin) : e.rang === 1 ? (tour?.[1] || c.debut) : (c.tours?.at(-1)?.[2] || c.fin);
+    return { c, e, date: date || '9999-12-31' };
+  }).sort((a, b) => a.e.rang - b.e.rang || (a.e.rang === 2 ? -1 : 1) * a.date.localeCompare(b.date));
+}
 
 function style() { if (document.getElementById('champions-css')) return; const l = el('link', { id: 'champions-css', rel: 'stylesheet', href: new URL('champions.css', import.meta.url).href }); document.head.append(l); }
 export function ouvrirConcours() {
@@ -47,7 +54,12 @@ export function poserVitrine(monde, { racine = null, x, z, angle, sombre = false
   const ecran = O.toile(720, 600, () => {}), E = O.tableau(ecran, 1.92, 1.6, [-1.07, 1.78, -0.1]); b('Box', [2.02, 1.7, 0.08], M.socle, [-1.07, 1.78, -0.16]); f.push(E); let page = 0;
   function lignes(t, texte, l) { const r = ['']; for (const m of texte.split(' ')) { const s = r.at(-1) ? r.at(-1) + ' ' + m : m; if (t.measureText(s).width > l && r.at(-1)) r.push(m); else r[r.length - 1] = s; } return r; }
   function peindre() {
-    const l = tries().filter((k) => k.e.rang < 2), k = l[page % (l.length || 1)]; if (!k) return; const { c, e } = k, t = ecran.getContext('2d'), g = t.createLinearGradient(0, 0, 720, 600); g.addColorStop(0, c.couleurs[0]); g.addColorStop(1, c.couleurs[1]); t.fillStyle = g; t.fillRect(0, 0, 720, 600); t.fillStyle = 'rgba(255,255,255,.09)'; for (const [a, d, q] of [[640, 70, 130], [60, 560, 150]]) { t.beginPath(); t.arc(a, d, q, 0, 7); t.fill(); }
+    const l = tries().filter(k => k.e.rang < 2);
+    const k = l.length ? l[page % l.length] : {
+      c: { titre: 'Bravo aux participants !', icone: '🏆', couleurs: ['#47224c', '#20546a'], accroche: 'Retrouve le palmarès et les ateliers pour continuer à t’entraîner.' },
+      e: { rang: 2, texte: 'Voir le palmarès' }
+    };
+    const { c, e } = k, t = ecran.getContext('2d'), g = t.createLinearGradient(0, 0, 720, 600); g.addColorStop(0, c.couleurs[0]); g.addColorStop(1, c.couleurs[1]); t.fillStyle = g; t.fillRect(0, 0, 720, 600); t.fillStyle = 'rgba(255,255,255,.09)'; for (const [a, d, q] of [[640, 70, 130], [60, 560, 150]]) { t.beginPath(); t.arc(a, d, q, 0, 7); t.fill(); }
     t.textAlign = 'center'; t.font = '170px sans-serif'; t.fillStyle = '#fff'; t.fillText(c.icone, 360, 196); O.ecrire(t, c.titre, 360, 292, 70, 660, '#ffffff'); t.font = "800 34px Nunito, sans-serif"; t.fillStyle = '#ffffff'; lignes(t, c.accroche.replaceAll('\u00a0', ' '), 630).slice(0, 3).forEach((s, i) => t.fillText(s, 360, 356 + i * 44));
     t.fillStyle = e.rang ? '#ffffff' : '#ffe07a'; t.beginPath(); t.roundRect ? t.roundRect(130, 494, 460, 70, 35) : t.rect(130, 494, 460, 70); t.fill(); O.ecrire(t, e.texte, 360, 542, 38, 420, '#22304a'); E.material.map.needsUpdate = true;
   }
@@ -55,6 +67,6 @@ export function poserVitrine(monde, { racine = null, x, z, angle, sombre = false
   const titre = O.tableau(O.enseigne('Le coin des champions', '', sombre ? '#101c3d' : '#7e2f3c', 'Hall of Fame · チャンピオン'), 2.5, 0.78, [0, 3.36, 0.1]); f.push(titre); const lampes = Array.from({ length: 13 }, (_, i) => sansOmbre(monde.forme('Sphere', [0.045, 10, 8], mat('#fff3c4', { lueur: '#ffd27a', force: 0.9 }), [-1.98 + i * 0.33, 2.93, 0.32]))).filter(Boolean); f.push(...lampes);
   O.poser(x, 0, z, angle, ...f); const fx = Math.sin(angle), fz = Math.cos(angle), dx = Math.abs(fz) * 2.2 + Math.abs(fx) * 0.32, dz = Math.abs(fz) * 0.32 + Math.abs(fx) * 2.2; monde.bloc(x - dx, x + dx, z - dz, z + dz);
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches; let temps = 0, reste = 5;
-  monde.animer((dt) => { if (Math.hypot(monde.joueur.pos.x - x, monde.joueur.pos.z - z) > 22) return; reste -= dt; if (reste <= 0) { reste = 5; page++; peindre(); } if (calme) return; temps += dt; for (const c of tourne) c.rotation.y = temps * 0.7; meds.forEach((m, i) => { m.rotation.z = Math.sin(temps * 1.6 + i) * 0.07; }); etoile.position.y = 1.28 + Math.sin(temps * 2) * 0.05; lampes.forEach((l, i) => { l.material.emissiveIntensity = (Math.floor(temps * 2.5) + i) % 3 ? 0.35 : 1.2; }); });
+  monde.animer((dt) => { if (Math.hypot(monde.joueur.pos.x - x, monde.joueur.pos.z - z) > 22) return; reste -= dt; if (reste <= 0) { reste = calme ? 60 : 5; if (!calme) page++; peindre(); } if (calme) return; temps += dt; for (const c of tourne) c.rotation.y = temps * 0.7; meds.forEach((m, i) => { m.rotation.z = Math.sin(temps * 1.6 + i) * 0.07; }); etoile.position.y = 1.28 + Math.sin(temps * 2) * 0.05; lampes.forEach((l, i) => { l.material.emissiveIntensity = (Math.floor(temps * 2.5) + i) % 3 ? 0.35 : 1.2; }); });
   monde.interaction({ id: 'champions' + (sombre ? '-cyber' : ''), x: x + fx * 1.35, z: z + fz * 1.35, rayon: 2.1, texte: 'Le coin des champions : concours et trophées', icone: '🏆', salle, action: ouvrirConcours });
 }
