@@ -5,7 +5,7 @@ import { jouer, ACTIONS } from './monde.js';
 import * as Pr from './programme.js';
 import { plateau } from './plateau.js';
 import { editeur, editeurPython } from './editeur.js';
-import { jouerPython, preparer } from './python.js';
+import { jouerPython, preparer, diagnostic, telecharger, FICHIERS } from './python.js';
 import { ENTRAINEMENTS, SEUILS } from './concours-algorea.js';
 import { CONCOURS } from '../cyberlab/concours.js';
 import { etat as etatConcours } from '../cyberlab/champions.js';
@@ -53,7 +53,7 @@ export async function demarrer() {
       if (occupe) return; stop(); suite.replaceChildren(); const vide = langue === 'blocs' ? !M.blocs.principal.length : !(M.python || '').replace(/^\s*(from|import|#).*$/gm, '').trim(); if (vide) { dit.className = 'dit non'; dit.textContent = 'Ton programme est vide. Commence par un premier geste.'; return; }
       occupe = true; boutons(); let l = [], instructions = 0;
       if (langue === 'blocs') { l = N.grilles.map((g) => jouer(g, (m) => Pr.executer(M.blocs, m, N))); instructions = Pr.compter(M.blocs); }
-      else { dit.className = 'dit'; dit.textContent = 'Python travaille… Le premier lancement peut prendre quelques secondes.'; for (const g of N.grilles) { const r = await jouerPython(M.python, g); if (r.panne) { occupe = false; boutons(); dit.className = 'dit non'; dit.textContent = 'Python n’a pas pu démarrer ici. ' + (N.python ? 'Recharge la page, ou essaie sur un ordinateur.' : 'Tu peux continuer avec les blocs.'); console.warn('[labo-algo] python', r.panne); return; } l.push(r); instructions = r.instructions || instructions; if (!r.trace.length) { l = N.grilles.map(() => r); break; } } }
+      else { dit.className = 'dit'; dit.textContent = 'Python travaille… Le premier lancement peut prendre une minute avec un Wi-Fi lent.'; for (const g of N.grilles) { const r = await jouerPython(M.python, g); if (r.panne) { occupe = false; boutons(); console.warn('[labo-algo] python', r.panne); if (main.contains(zone)) enPanne(dit, () => executer(manuel), N.blocs ? () => { langue = S.langue = 'blocs'; garder(); dit.className = 'dit'; dit.textContent = ''; programme(); } : null); return; } l.push(r); instructions = r.instructions || instructions; if (!r.trace.length) { l = N.grilles.map(() => r); break; } } }
       occupe = false; if (!main.contains(zone)) return; f.essais = Math.min(9999, f.essais + 1); campus.journal(1); etats = l; const rate = l.findIndex((r) => !r.ok), i = rate >= 0 ? rate : gi; dit.className = 'dit'; dit.textContent = '';
       if (!l[i].trace.length) { gi = i; dessinerGrilles(); boutons(); dire(i); garder(); return; }
       lire(i, l[i], () => { if (rate >= 0) { dire(i); if (f.essais >= 3 && f.indices < 4) dit.append(el('p', {}, 'Besoin d’un coup de main ? Prends un indice, il ne coûte rien.')); } else gagne(instructions); garder(); }, manuel);
@@ -74,12 +74,24 @@ export async function demarrer() {
       else {
         const caps = N.python ? ['obstacleDevant', 'surArrivee', 'surNombre'] : N.capteurs || [], gestes = N.python ? ['avancer', 'pivoterDroite', 'pivoterGauche', 'allumer'] : N.blocs.filter((b) => Pr.SIMPLES[b]).map((b) => Pr.SIMPLES[b]), autres = [...(N.python || N.lire || N.id === 'jaune-5' ? ['lireNombre()'] : []), ...(N.grilles.some((g) => g.annonces) ? ['annoncer()'] : []), ...(N.grilles.some((g) => g.plan) ? ['lirePlan()'] : []), ...(N.grilles.some((g) => g.pasMax) ? ['lireCarte()'] : [])];
         M.python ??= N.depart || 'from robot import *\n\n'; py = editeurPython({ code: M.python, mots: ['    ', ...gestes.map((g) => `${g}()\n`), ...caps.map((x) => `${x}()`), ...autres, 'for loop in range():', 'while not ', 'if ', 'else:'], changer: (t) => { M.python = t; change(); } });
-        zone.replaceChildren(...[choix, el('p', { class: 'alg-discret' }, 'Les commandes à toucher s’écrivent à l’endroit du curseur. Touche Échap puis Tab pour sortir de la zone au clavier.'), py.noeud, taille, el('div', { class: 'rang' }, N.blocs ? bouton('Partir de mes blocs', () => { if (Pr.compter(M.blocs)) py.remplacer(Pr.enPython(M.blocs, N)); }, 'leger') : null, bouton('Recommencer', () => py.remplacer(N.depart || 'from robot import *\n\n'), 'leger'))].filter(Boolean)); preparer();
+        zone.replaceChildren(...[choix, el('p', { class: 'alg-discret' }, 'Les commandes à toucher s’écrivent à l’endroit du curseur. Touche Échap puis Tab pour sortir de la zone au clavier.'), py.noeud, taille, el('div', { class: 'rang' }, N.blocs ? bouton('Partir de mes blocs', () => { if (Pr.compter(M.blocs)) py.remplacer(Pr.enPython(M.blocs, N)); }, 'leger') : null, bouton('Recommencer', () => py.remplacer(N.depart || 'from robot import *\n\n'), 'leger'), bouton('Python ne marche pas ?', python, 'leger'))].filter(Boolean)); preparer();
       }
       compter(); boutons();
     }
     ecran(el('div', { class: 'rang alg-fil' }, bouton('← Les défis', accueil, 'leger'), ceinture(c, true), el('span', {}, `${c.titre} · ${rang + 1} sur ${liste.length}`)), el('section', { class: 'carte' }, el('h2', {}, N.titre), el('p', {}, N.texte), el('div', { class: 'alg-deux' }, el('div', { class: 'alg-gauche' }, grilles, T.noeud, el('div', { class: 'rang' }, bJouer, bPas, bZero, bVite), pas, dit, suite, el('div', { class: 'rang' }, bIndice), aide), el('div', { class: 'alg-droite' }, zone)), fiche(c)));
     arreter = () => { clearTimeout(minuterie); lecture = null; arreter = () => {}; }; dessinerGrilles(); programme();
+  }
+
+  // ---------------------------------------------------------------- Python ne démarre pas
+  async function enPanne(ou, encore, blocs) {
+    ou.className = 'dit non'; ou.replaceChildren(el('b', {}, 'Python n’a pas démarré.'), el('p', {}, 'Ton programme est gardé. Je cherche pourquoi…')); const l = await diagnostic(), k = l.find((x) => !x.ok);
+    ou.replaceChildren(el('b', {}, 'Python n’a pas démarré.'), el('p', {}, 'Ton programme est gardé.'), el('ul', { class: 'alg-controles' }, l.map((x) => el('li', {}, `${x.ok ? '✓' : '✗'} ${x.nom}`))), el('p', {}, k.aide), el('div', { class: 'rang' }, bouton('Réessayer', encore, 'fort'), blocs ? bouton('🧩 Continuer en blocs', blocs) : bouton('🧩 Un défi en blocs', () => { S.langue = 'blocs'; garder(); accueil(); })));
+  }
+  /** Charge Python à l'avance et vérifie qu'il répond. Sert aussi à préparer un poste avant une séance. */
+  function python() {
+    const barre = el('progress', { max: 1, value: 0, 'aria-label': 'Téléchargement de Python' }), dit = el('div', { class: 'dit', role: 'status' }), mo = Math.round(FICHIERS.reduce((s, f) => s + f[1], 0)); let marche = false;
+    const go = async () => { if (marche) return; marche = true; dit.className = 'dit'; dit.textContent = 'Téléchargement…'; const t = performance.now(); try { await telecharger((x) => { barre.value = x; }); dit.textContent = 'Python démarre…'; const r = await jouerPython('from robot import *\navancer()\nprint(6 * 7)', { carte: ['>A'] }); if (r.panne || !r.ok || !/42/.test(r.sortie)) throw new Error(r.panne || 'réponse inattendue'); if (!main.contains(dit)) return; dit.className = 'dit ok'; dit.replaceChildren(el('b', {}, 'Python est prêt sur cet appareil.'), el('p', {}, `En ${Math.round((performance.now() - t) / 1000)} secondes. Boulon a avancé d’une case et 6 × 7 donne bien 42.`), bouton('Voir les défis', accueil, 'fort')); } catch (e) { console.warn('[labo-algo] python', e); if (main.contains(dit)) await enPanne(dit, go, null); } marche = false; };
+    ecran(el('div', { class: 'rang' }, bouton('← Les défis', accueil, 'leger')), el('section', { class: 'carte' }, el('h2', {}, 'Préparer Python'), el('p', {}, `Python pèse environ ${mo} Mo. Une fois chargé, il démarre plus vite.`), barre, dit)); go();
   }
 
   // ---------------------------------------------------------------- le vrai concours
@@ -90,5 +102,5 @@ export async function demarrer() {
       el('section', { class: 'carte' }, el('h2', {}, 'S’entraîner comme au concours'), el('p', {}, 'Ces liens s’ouvrent sur les sites des organisateurs. Les blocs s’y assemblent en les faisant glisser : essaie au moins une fois avant le jour J.'), el('div', { class: 'alg-liens' }, ENTRAINEMENTS.map(lien))),
       el('section', { class: 'carte' }, el('h2', {}, 'Le jour J'), el('ul', {}, ['Garde ton code de participant : il sert pendant tout le concours, et il est secret.', 'N’utilise jamais deux codes : c’est un motif de disqualification.', 'Lis tous les sujets, puis commence par la version la plus facile de chacun.', 'Avant de coder, raconte la solution à voix basse, avec des mots simples.', 'Teste souvent, après chaque petit ajout.'].map((t) => el('li', {}, t)))));
   }
-  const p = new URLSearchParams(location.search), voulu = trouver(p.get('defi')); voulu ? defi(voulu) : p.get('partie') === 'concours' ? concours() : accueil();
+  const p = new URLSearchParams(location.search), voulu = trouver(p.get('defi')); voulu ? defi(voulu) : p.get('partie') === 'concours' ? concours() : p.get('partie') === 'python' ? python() : accueil();
 }

@@ -14,3 +14,5 @@
 .chp-liens{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chp-liens a{flex:1 1 auto;display:grid;place-items:center;min-height:46px;padding:6px 14px;border-radius:13px;font-weight:800;font-size:15.5px;text-align:center;text-decoration:none;color:var(--a);background:#fff;border:2px solid var(--a)}.chp-liens a:first-child{background:var(--a);color:#fff}
 .chp-carte.fini header{filter:saturate(.55)}
 @media(prefers-reduced-motion:reduce){.chp-carte{transition:none}.chp-carte:hover{transform:none}}
+
+.chp-sceau{font-size:14.5px;font-weight:800;color:#3a6350;margin-top:2px;margin-bottom:4px}.chp-pas{margin:0 0 8px;padding-left:38px;font-size:15.5px}.chp-pas li{margin:3px 0}.chp-pas a{color:var(--a);font-weight:800;line-height:1.7}.chp-liens a:first-child{flex-basis:100%}

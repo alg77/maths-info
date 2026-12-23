@@ -1,0 +1,463 @@
+{
+  "schema": "concours-public/v1",
+  "demo": false,
+  "school_year": "2026-2027",
+  "exported_on": "2026-12-23",
+  "contests": [
+    {
+      "contest_id": "castor",
+      "edition_id": "castor-2026-2027",
+      "stages": [
+        {
+          "stage_id": "epreuve",
+          "label": "Épreuve",
+          "facts": [
+            {
+              "field": "debut",
+              "value": "2026-11-08",
+              "certainty": "official",
+              "checked_at": "2026-12-22",
+              "source_url": "https://castor-informatique.fr/"
+            },
+            {
+              "field": "fin",
+              "value": "2026-12-19",
+              "certainty": "official",
+              "checked_at": "2026-12-22",
+              "source_url": "https://castor-informatique.fr/"
+            }
+          ]
+        }
+      ],
+      "official_links": [
+        {
+          "label": "Site officiel",
+          "url": "https://castor-informatique.fr/"
+        },
+        {
+          "label": "Anciens sujets",
+          "url": "https://concours.castor-informatique.fr/"
+        }
+      ],
+      "resources": [
+        "https://concours.castor-informatique.fr/"
+      ]
+    },
+    {
+      "contest_id": "algorea",
+      "edition_id": "algorea-2026-2027",
+      "stages": [
+        {
+          "stage_id": "tour-1",
+          "label": "1er tour",
+          "facts": [
+            {
+              "field": "debut",
+              "value": "2027-01-04",
+              "certainty": "official",
+              "checked_at": "2026-12-23",
+              "source_url": "https://www.algorea.org/"
+            },
+            {
+              "field": "fin",
+              "value": "2027-02-26",
+              "certainty": "official",
+              "checked_at": "2026-12-23",
+              "source_url": "https://www.algorea.org/"
+            }
+          ]
+        },
+        {
+          "stage_id": "tour-2",
+          "label": "2e tour",
+          "facts": [
+            {
+              "field": "debut",
+              "value": "2027-03-01",
+              "certainty": "official",
+              "checked_at": "2026-12-23",
+              "source_url": "https://www.algorea.org/"
+            },
+            {
+              "field": "fin",
+              "value": "2027-05-02",
+              "certainty": "official",
+              "checked_at": "2026-12-23",
+              "source_url": "https://www.algorea.org/"
+            }
+          ]
+        },
+        {
+          "stage_id": "quart",
+          "label": "Quart de finale",
+          "facts": [
+            {
+              "field": "debut",
+              "value": "2027-05-06",
+              "certainty": "official",
+              "checked_at": "2026-12-23",
+              "source_url": "https://www.algorea.org/"
+            },
+            {
+              "field": "fin",
+              "value": "2027-05-21",
+              "certainty": "official",
+              "checked_at": "2026-12-23",
+              "source_url": "https://www.algorea.org/"
+            }
+          ]
+        },
+        {
+          "stage_id": "demi-finale",
+          "label": "Demi-finale",
+          "facts": [
+            {
+              "field": "debut",
+              "value": "2027-05-24",
+              "certainty": "official",
+              "checked_at": "2026-12-23",
+              "source_url": "https://www.algorea.org/"
+            },
+            {
+              "field": "fin",
+              "value": "2027-06-06",
+              "certainty": "official",
+              "checked_at": "2026-12-23",
+              "source_url": "https://www.algorea.org/"
+            }
+          ]
+        }
+      ],
+      "official_links": [
+        {
+          "label": "Site officiel",
+          "url": "https://www.algorea.org/"
+        },
+        {
+          "label": "Anciennes épreuves",
+          "url": "https://concours.castor-informatique.fr/?team=prepalgo"
+        }
+      ],
+      "resources": [
+        "ateliers/labo-algo/",
+        "https://concours.castor-informatique.fr/?team=prepalgo"
+      ]
+    },
+    {
+      "contest_id": "passe-ton-hack",
+      "edition_id": "passe-ton-hack-2026-2027",
+      "stages": [
+        {
+          "stage_id": "inscription",
+          "label": "Inscription des équipes",
+          "facts": [
+            {
+              "field": "limite",
+              "value": "2026-12-18",
+              "certainty": "official",
+              "checked_at": "2026-12-21",
+              "source_url": "https://eduscol.education.gouv.fr/sites/default/files/document/reglementctfpasse-ton-hack-2027pdf-130114.pdf"
+            }
+          ]
+        },
+        {
+          "stage_id": "challenge",
+          "label": "Challenge en ligne",
+          "facts": [
+            {
+              "field": "debut",
+              "value": "2027-01-18T08:00:00+01:00",
+              "certainty": "official",
+              "checked_at": "2026-12-21",
+              "source_url": "https://eduscol.education.gouv.fr/sites/default/files/document/reglementctfpasse-ton-hack-2027pdf-130114.pdf"
+            }
+          ]
+        }
+      ],
+      "official_links": [
+        {
+          "label": "Page Éduscol",
+          "url": "https://eduscol.education.gouv.fr/6738/education-et-cybersecurite"
+        }
+      ],
+      "resources": [
+        "ateliers/parcours-cyber/",
+        "https://www.challenges-kids.fr/"
+      ]
+    },
+    {
+      "contest_id": "alkindi",
+      "edition_id": "alkindi-2026-2027",
+      "stages": [
+        {
+          "stage_id": "tour-1",
+          "label": "1er tour",
+          "facts": [
+            {
+              "field": "debut",
+              "value": "2026-12-07",
+              "certainty": "official",
+              "checked_at": "2026-12-22",
+              "source_url": "https://concours-alkindi.fr/"
+            },
+            {
+              "field": "fin",
+              "value": "2027-01-22",
+              "certainty": "official",
+              "checked_at": "2026-12-22",
+              "source_url": "https://concours-alkindi.fr/"
+            }
+          ]
+        },
+        {
+          "stage_id": "tour-2",
+          "label": "2e tour",
+          "facts": [
+            {
+              "field": "debut",
+              "value": "2027-02-01",
+              "certainty": "official",
+              "checked_at": "2026-12-22",
+              "source_url": "https://concours-alkindi.fr/"
+            },
+            {
+              "field": "fin",
+              "value": "2027-02-26",
+              "certainty": "official",
+              "checked_at": "2026-12-22",
+              "source_url": "https://concours-alkindi.fr/"
+            }
+          ]
+        },
+        {
+          "stage_id": "preparation",
+          "label": "Préparation du 3e tour",
+          "facts": [
+            {
+              "field": "debut",
+              "value": "2027-03-01",
+              "certainty": "official",
+              "checked_at": "2026-12-22",
+              "source_url": "https://concours-alkindi.fr/"
+            },
+            {
+              "field": "fin",
+              "value": "2027-04-09",
+              "certainty": "official",
+              "checked_at": "2026-12-22",
+              "source_url": "https://concours-alkindi.fr/"
+            }
+          ]
+        },
+        {
+          "stage_id": "tour-3",
+          "label": "3e tour",
+          "facts": [
+            {
+              "field": "debut",
+              "value": "2027-03-22T08:00:00+01:00",
+              "certainty": "official",
+              "checked_at": "2026-12-22",
+              "source_url": "https://concours-alkindi.fr/manuel.html"
+            },
+            {
+              "field": "fin",
+              "value": "2027-04-09T20:00:00+02:00",
+              "certainty": "official",
+              "checked_at": "2026-12-22",
+              "source_url": "https://concours-alkindi.fr/manuel.html"
+            }
+          ]
+        },
+        {
+          "stage_id": "finale",
+          "label": "Finale",
+          "facts": [
+            {
+              "field": "debut",
+              "value": "2027-05-12",
+              "certainty": "official",
+              "checked_at": "2026-12-22",
+              "source_url": "https://concours-alkindi.fr/"
+            }
+          ]
+        }
+      ],
+      "official_links": [
+        {
+          "label": "Site officiel",
+          "url": "https://concours-alkindi.fr/"
+        },
+        {
+          "label": "Manuel",
+          "url": "https://concours-alkindi.fr/manuel.html"
+        }
+      ],
+      "resources": [
+        "ateliers/cabinet-crypto/",
+        "https://epreuve.concours-alkindi.fr/"
+      ]
+    },
+    {
+      "contest_id": "trophees-nsi",
+      "edition_id": "trophees-nsi-2026-2027",
+      "stages": [
+        {
+          "stage_id": "inscription",
+          "label": "Inscription des équipes",
+          "facts": [
+            {
+              "field": "debut",
+              "value": "2026-10-12",
+              "certainty": "official",
+              "checked_at": "2026-12-23",
+              "source_url": "https://eduscol.education.gouv.fr/3077/les-trophees-nsi"
+            },
+            {
+              "field": "fin",
+              "value": "2027-03-23",
+              "certainty": "official",
+              "checked_at": "2026-12-23",
+              "source_url": "https://eduscol.education.gouv.fr/3077/les-trophees-nsi"
+            }
+          ]
+        },
+        {
+          "stage_id": "depot",
+          "label": "Dépôt par les élèves",
+          "facts": [
+            {
+              "field": "limite",
+              "value": "2027-03-23T20:00:00+01:00",
+              "certainty": "official",
+              "checked_at": "2026-12-23",
+              "source_url": "https://trophees-nsi.fr/"
+            }
+          ]
+        },
+        {
+          "stage_id": "validation-prof",
+          "label": "Validation par le professeur",
+          "facts": [
+            {
+              "field": "limite",
+              "value": "2027-03-25T20:00:00+01:00",
+              "certainty": "official",
+              "checked_at": "2026-12-23",
+              "source_url": "https://eduscol.education.gouv.fr/3077/les-trophees-nsi"
+            }
+          ]
+        },
+        {
+          "stage_id": "territorial",
+          "label": "Sélections territoriales",
+          "facts": [
+            {
+              "field": "debut",
+              "value": "2027-04-01",
+              "certainty": "official",
+              "checked_at": "2026-12-23",
+              "source_url": "https://eduscol.education.gouv.fr/3077/les-trophees-nsi"
+            },
+            {
+              "field": "fin",
+              "value": "2027-05-10",
+              "certainty": "official",
+              "checked_at": "2026-12-23",
+              "source_url": "https://eduscol.education.gouv.fr/3077/les-trophees-nsi"
+            }
+          ]
+        },
+        {
+          "stage_id": "national",
+          "label": "Sélection nationale",
+          "facts": [
+            {
+              "field": "debut",
+              "value": "2027-05-25",
+              "certainty": "official",
+              "checked_at": "2026-12-23",
+              "source_url": "https://eduscol.education.gouv.fr/3077/les-trophees-nsi"
+            },
+            {
+              "field": "fin",
+              "value": "2027-06-01",
+              "certainty": "official",
+              "checked_at": "2026-12-23",
+              "source_url": "https://eduscol.education.gouv.fr/3077/les-trophees-nsi"
+            }
+          ]
+        },
+        {
+          "stage_id": "ceremonie",
+          "label": "Cérémonie",
+          "facts": [
+            {
+              "field": "debut",
+              "value": "2027-06-02T14:00:00+02:00",
+              "certainty": "official",
+              "checked_at": "2026-12-23",
+              "source_url": "https://eduscol.education.gouv.fr/3077/les-trophees-nsi"
+            }
+          ]
+        }
+      ],
+      "official_links": [
+        {
+          "label": "Site officiel",
+          "url": "https://trophees-nsi.fr/"
+        },
+        {
+          "label": "Page Éduscol",
+          "url": "https://eduscol.education.gouv.fr/3077/les-trophees-nsi"
+        }
+      ],
+      "resources": [
+        "https://trophees-nsi.fr/se-preparer"
+      ]
+    },
+    {
+      "contest_id": "nuit-du-code",
+      "edition_id": "nuit-du-code-2026-2027",
+      "stages": [
+        {
+          "stage_id": "fenetre",
+          "label": "Période possible",
+          "facts": [
+            {
+              "field": "debut",
+              "value": "2027-05-03",
+              "certainty": "official",
+              "checked_at": "2026-12-23",
+              "source_url": "https://www.nuitducode.net/"
+            },
+            {
+              "field": "fin",
+              "value": "2027-05-28",
+              "certainty": "official",
+              "checked_at": "2026-12-23",
+              "source_url": "https://www.nuitducode.net/"
+            }
+          ]
+        }
+      ],
+      "official_links": [
+        {
+          "label": "Site officiel",
+          "url": "https://www.nuitducode.net/"
+        },
+        {
+          "label": "Tutos Python",
+          "url": "https://nuitducode.forge.apps.education.fr/docs/PYTHON/"
+        },
+        {
+          "label": "Tutos Scratch",
+          "url": "https://nuitducode.forge.apps.education.fr/docs/SCRATCH/"
+        }
+      ],
+      "resources": [
+        "https://nuitducode.forge.apps.education.fr/docs/PYTHON/"
+      ]
+    }
+  ]
+}

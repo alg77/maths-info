@@ -4,8 +4,10 @@ import { el, dialogue } from '../noyau/ui.js';
 import { outillage } from '../lieux/formes.js';
 import { CONCOURS, PALMARES } from './concours.js';
 import config from '../config.js';
+import { charger, enClair } from './dates-publiques.js';
 
-const fiches = CONCOURS.filter((c) => c.visible), jourISO = () => new Date().toLocaleDateString('fr-CA'), ecart = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5), dans = (n) => (n === 1 ? 'Demain !' : `Dans ${n} jours`);
+const fiches = CONCOURS.filter((c) => c.visible); charger(fiches);
+const jourISO = () => new Date().toLocaleDateString('fr-CA'), ecart = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5), dans = (n) => (n === 1 ? 'Demain !' : `Dans ${n} jours`);
 /** Où en est un concours : rang 0 en cours, 1 à venir, 2 terminé ; texte de l'étiquette ; dates à afficher. */
 export function etat(c, jour = jourISO()) {
   const t = c.tours && (c.tours.find(([, , z]) => jour <= z) || null), debut = t ? t[1] : c.debut, fin = t ? t[2] : c.fin, quand = c.dates || (t ? `${t[0]} : ${t[3]}` : '');
@@ -25,12 +27,13 @@ export function tries(jour = jourISO()) {
 function style() { if (document.getElementById('champions-css')) return; const l = el('link', { id: 'champions-css', rel: 'stylesheet', href: new URL('champions.css', import.meta.url).href }); document.head.append(l); }
 export function ouvrirConcours() {
   style();
-  const sur = (u) => /^https:\/\//.test(u) || (/^ateliers\/[a-z-]+\/$/.test(u) && (config.laboAlgo || !u.includes('labo-algo'))), carte = ({ c, e }) => el('article', { class: 'chp-carte' + (e.rang === 2 ? ' fini' : ''), 'data-concours': c.id, style: { cssText: `--a:${c.couleurs[0]};--b:${c.couleurs[1]}` } },
+  const sur = (u) => /^https:\/\//.test(u) || (/^ateliers\/[a-z-]+\/(\?module=[a-z]+)?$/.test(u) && (config.laboAlgo || !u.includes('labo-algo'))), lien = (t, u, c) => el('a', { href: u, class: c || null, target: '_blank', rel: 'noopener noreferrer' }, t), carte = ({ c, e }) => el('article', { class: 'chp-carte' + (e.rang === 2 ? ' fini' : ''), 'data-concours': c.id, style: { cssText: `--a:${c.couleurs[0]};--b:${c.couleurs[1]}` } },
     el('header', {}, el('span', { class: 'chp-icone', 'aria-hidden': 'true' }, c.icone), el('div', {}, el('h3', {}, c.titre), el('span', { class: `chp-etat e${e.rang}` }, e.texte))),
     el('p', { class: 'chp-accroche' }, c.accroche), c.ceintures ? el('div', { class: 'chp-ceintures', role: 'img', 'aria-label': 'Couleurs : ' + c.ceintures.map((x) => x[0]).join(', ') }, c.ceintures.map(([n, k]) => el('span', { style: { background: k } }, n))) : null,
-    el('p', { class: 'chp-info' }, el('b', {}, '👥 '), c.public), e.quand ? el('p', { class: 'chp-info' }, el('b', {}, '📅 '), e.quand[0].toUpperCase() + e.quand.slice(1)) : null, c.note ? el('p', { class: 'chp-info' }, el('b', {}, '📌 '), c.note) : null,
+    el('p', { class: 'chp-info' }, el('b', {}, '👥 '), c.public), e.quand ? el('p', { class: 'chp-info' }, el('b', {}, '📅 '), e.quand[0].toUpperCase() + e.quand.slice(1)) : null, c.verifie && e.rang < 2 ? el('p', { class: 'chp-sceau' }, c.verifie.estime ? 'Date à confirmer' : `✓ ${c.verifie.fin ? 'Dates vérifiées' : 'Début vérifié'} le ${enClair(c.verifie.le || jourISO(), false)}${c.verifie.fin ? '' : ', fin à vérifier'}`) : null, c.note ? el('p', { class: 'chp-info' }, el('b', {}, '📌 '), c.note) : null,
     c.details ? el('details', {}, el('summary', {}, 'Comment ça marche ?'), c.details.map(([a, b]) => el('p', {}, el('b', {}, a), b))) : null,
-    (c.liens || []).length ? el('div', { class: 'chp-liens' }, c.liens.filter(([, u]) => sur(u)).map(([t, u]) => el('a', { href: u, target: '_blank', rel: 'noopener noreferrer' }, t))) : null);
+    c.conseil ? el('details', {}, el('summary', {}, 'Parcours conseillé'), el('ol', { class: 'chp-pas' }, c.conseil.filter(([, u]) => !u || sur(u)).map(([t, u]) => el('li', {}, u ? lien(t, u) : t)))) : null,
+    el('div', { class: 'chp-liens' }, (c.entrainement && sur(c.entrainement[1]) ? [lien(...c.entrainement)] : []).concat((c.liens || []).filter(([, u]) => sur(u)).map(([t, u]) => lien(t, u)))));
   dialogue({ id: 'champions', titre: 'Le coin des champions', sousTitre: 'チャンピオン · Hall of Fame', largeur: 1020, couleur: '#e5a92e' },
     el('section', { class: 'chp-palmares', 'aria-label': 'Palmarès' }, el('h3', {}, '✨ Ils l’ont fait !'), el('div', { class: 'chp-prix' }, PALMARES.map((p) => el('div', { class: 'chp-lot', 'data-prix': p.id }, el('span', { 'aria-hidden': 'true' }, p.objet === 'coupe' ? '🏆' : '🏅'.repeat(p.nombre || 1)), el('b', {}, p.prix), el('i', {}, `${p.concours} ${p.annee}`), p.noms ? el('small', {}, p.noms) : null)), el('div', { class: 'chp-lot vide' }, el('span', { 'aria-hidden': 'true' }, '⭐'), el('b', {}, 'Et la prochaine ?'), el('i', {}, 'La place est libre.'), el('small', {}, 'Elle t’attend !')))),
     el('h3', { class: 'chp-titre' }, '🚀 À toi de jouer !'), el('div', { class: 'chp-grille' }, tries().map(carte)));

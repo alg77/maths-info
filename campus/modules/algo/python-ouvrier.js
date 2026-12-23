@@ -38,12 +38,17 @@ def __lancer(code):
         return json.dumps({'erreur': 'python', 'type': type(e).__name__, 'texte': str(e), 'ligne': l})
     return json.dumps({'erreur': None, 'instructions': __compter(code)})
 `;
+// Un fichier manquant bloquerait le chargement sans erreur : on le signale tout de suite.
+const fatal = (e) => postMessage({ fatal: String(e?.message || e).slice(0, 200) }); let charge = true;
+self.addEventListener('unhandledrejection', (e) => { if (charge) fatal(e.reason); });
+const demande = self.fetch.bind(self); self.fetch = async (...a) => { try { const r = await demande(...a); if (!r.ok && charge) fatal(`${r.status} ${r.url}`); return r; } catch (e) { if (charge) fatal(e); throw e; } };
 async function demarrer() {
   M = await import('./monde.js'); importScripts(BASE + 'pyodide.js', BASE + 'python_stdlib.js'); const b = atob(self.__PY_STDLIB_B64), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); self.__PY_STDLIB_B64 = null;
   py = await loadPyodide({ indexURL: BASE, stdLibURL: URL.createObjectURL(new Blob([u], { type: 'application/zip' })) });
   const noms = [...M.ACTIONS, ...M.CAPTEURS, ...M.LECTURES];
   py.registerJsModule('__pont', { noms: () => JSON.stringify(noms), arite: (nom) => M.Monde.prototype[nom].length, appeler(nom, args, ligne) { monde.ligne = ligne; try { const v = monde[nom](...JSON.parse(args)); return JSON.stringify({ valeur: v ?? null }); } catch (e) { if (e instanceof M.ErreurRobot) return JSON.stringify({ erreur: e.message }); throw e; } } });
   py.runPython(PRET);
+  charge = false;
   // Python est chargé : la tâche n'a plus besoin du réseau. On le lui retire.
   for (const n of ['fetch', 'XMLHttpRequest', 'WebSocket', 'WebSocketStream', 'WebTransport', 'EventSource', 'Worker', 'importScripts', 'indexedDB', 'caches']) try { Object.defineProperty(self, n, { value: undefined, configurable: false, writable: false }); } catch { /* absent */ }
   for (const m of ['js', 'pyodide_js']) try { py.unregisterJsModule(m); } catch { /* absent */ }
